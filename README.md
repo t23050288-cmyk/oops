@@ -59,3 +59,24 @@ java UsePack
 
 Everything was compiled and run on JDK 17. Where an output is machine dependent, the answer
 says so instead of pretending it is fixed.
+
+## What each module folder contains
+
+Every module from 2 to 5 now carries the same four things that Module 1 had.
+
+| Item | File | What it is |
+|---|---|---|
+| Topic notes | `ModuleN-Notes.md` | The syllabus topics explained simply, one section per topic |
+| Cheat sheet | `ModuleN-Definitions-CheatSheet.md` | Every definition with points to remember and one-line syntax, for last-minute revision |
+| Full answer set | `ModuleN-Answers.md` | Every PYQ of that module answered, grouped by topic |
+| Paper-wise answers | `ModuleN-Question-Answers/` | One file per paper, questions in the paper's own order |
+| Programs | `programs/Q<n>/` | One folder per question, compiled and run on JDK 17 |
+
+| Module | Notes | Cheat sheet | PYQ answers | Paper files | Programs |
+|---|---|---|---|---|---|
+| Module 2 | 16 sections | 15 definitions | 22 | 8 | 22 |
+| Module 3 | 20 sections | 15 definitions | 25 | 8 | 35 |
+| Module 4 | 19 sections | 19 definitions | 39 | 8 | 33 |
+| Module 5 | 18 sections | 14 definitions | 24 | 8 | 25 |
+
+Total: 110 PYQ answers, 115 programs, 32 paper-wise files across the four modules.
