@@ -8,27 +8,30 @@ Questions from this paper that belong to Module 2, with full answers.
 ## Q.3a Define Constructor. Explain two types of constructors with an example.
 
 ### Definition
-A constructor is a special method that is called automatically when an object is
-created with `new`. Its job is to put the object into a valid starting state. The
-two common types are the default (no-argument) constructor and the parameterized
-constructor.
+A constructor sets up objects. It runs when `new` makes an object. The two types are the default constructor and the parameterized constructor.
 
 ### Points
-1. A constructor has the same name as the class.
+1. A constructor has the same name as its class.
 2. It has no return type, not even `void`.
-3. It is called once, automatically, by the `new` operator. It is never called by name like a normal method.
+3. `new` calls it once, and nothing calls it by name.
 4. Default constructor: takes no arguments and sets fixed starting values.
-5. Default constructor: if the programmer writes no constructor at all, the compiler adds an empty one.
-6. Parameterized constructor: takes arguments and copies them into the instance variables.
-7. Parameterized constructor: lets different objects start with different values.
-8. A class can have many constructors. This is constructor overloading, and the call is matched by the argument list.
-9. A constructor cannot be `static`, `final`, `abstract` or `synchronized`, and it is not inherited by subclasses.
-10. `this(...)` can call another constructor of the same class, and it must be the first statement in the body.
+5. Default constructor: the compiler adds one when none is written.
+6. Parameterized constructor: takes arguments and copies them into the fields.
+7. Parameterized: different objects can start with different values.
+8. Many constructors in one class are constructor overloading.
+9. It cannot be `static`, `final`, `abstract` or `synchronized`.
+10. It is never inherited by a subclass.
+
+```java
+Student() { name = "Unknown"; }                    // default
+Student(String n, int m) { name = n; marks = m; }  // parameterized
+new Student();   new Student("Rita", 85);          // two ways
+```
 
 ### Syntax
 ```java
-ClassName() { }                            // default constructor
-ClassName(dataType p1, dataType p2) { }    // parameterized constructor
+ClassName() { }                            // default
+ClassName(dataType p1, dataType p2) { }    // parameterized
 ```
 
 ### Program
@@ -42,10 +45,6 @@ Unknown 0
 Rita 85
 ```
 
-### Conclusion
-The default constructor gives safe starting values and the parameterized
-constructor gives the values the programmer wants at creation.
-
 ---
 
 ---
@@ -53,29 +52,31 @@ constructor gives the values the programmer wants at creation.
 ## Q.3b Define recursion. Write a recursive program to find nth Fibonacci number.
 
 ### Definition
-Recursion is a method calling itself on a smaller input. The nth Fibonacci number
-is the sum of the two numbers before it, so `fib(n) = fib(n-1) + fib(n-2)`, with
-`fib(0) = 0` and `fib(1) = 1`.
+Recursion is a method calling itself on a smaller input. The nth Fibonacci number is the sum of the two before it. So `fib(n) = fib(n-1) + fib(n-2)`, and `fib(0) = 0`, `fib(1) = 1`.
 
 ### Points
-1. Two base cases are needed here, because the series starts with two fixed values.
-2. `fib(0) = 0` and `fib(1) = 1`. Every other value is the sum of the two before it.
-3. The method makes two recursive calls, so the calls form a tree and not a straight line.
-4. `fib(4)` calls `fib(3)` and `fib(2)`, and each of those calls two more.
-5. This repeats work. `fib(2)` is computed again and again, so the time grows very fast.
-6. The time complexity is about O(2^n), which is why plain recursion is slow for large n.
-7. A simple loop does the same job in O(n) time and is used when the whole series is needed.
-8. Recursion is still useful, because the code matches the definition in one line.
-9. Memory use is O(n), because of the depth of the call stack.
-10. The values grow quickly, so `int` is fine only for small n. `long` or `BigInteger` is needed for bigger values.
+1. Two base cases are needed, since the series has two starts.
+2. `fib(0) = 0` and `fib(1) = 1` stop the calls.
+3. Each other value is the sum of the two before it.
+4. Two recursive calls make a tree, not a straight line.
+5. `fib(4)` calls `fib(3)` and `fib(2)`, and each calls more.
+6. The same small sums are computed again and again.
+7. So the time grows about as O(2^n), which is slow.
+8. A simple loop does the same job in O(n) time.
+9. Memory use is O(n), because of the call stack depth.
+10. `int` is fine only for small n, so use `long`.
+
+```java
+static int fib(int n) {
+    if (n == 0) return 0;               // base case 1
+    if (n == 1) return 1;               // base case 2
+    return fib(n - 1) + fib(n - 2);     // two calls
+}
+```
 
 ### Syntax
 ```java
-static int fib(int n) {
-    if (n == 0) return 0;
-    if (n == 1) return 1;
-    return fib(n - 1) + fib(n - 2);
-}
+static int fib(int n) { return (n < 2) ? n : fib(n - 1) + fib(n - 2); }
 ```
 
 ### Program
@@ -106,10 +107,6 @@ Fibonacci series: 0 1 1 2 3 5 8 13 21 34
 fib(8) = 21
 ```
 
-### Conclusion
-The recursive Fibonacci method is short and correct but slow, because it solves
-the same small problems many times.
-
 ---
 
 ---
@@ -117,28 +114,30 @@ the same small problems many times.
 ## Q.3c Explain different access specifiers in Java with example program.
 
 ### Definition
-Access specifiers, also called access modifiers, decide which part of a program
-can see and use a class, a variable, a constructor or a method. Java has four:
-`private`, default (no keyword), `protected` and `public`.
+Access specifiers control who sees a member. Java has four: `private`, default, `protected` and `public`. Default means no keyword, and it stays inside one package (a class group).
 
 ### Points
-1. `private`: visible only inside the same class. This is the strictest level, used for data hiding.
-2. default: written by writing no modifier at all. Visible only inside the same package.
-3. `protected`: visible inside the same package and also inside subclasses in other packages.
-4. `public`: visible everywhere. This is the loosest level.
-5. A top level class can be only `public` or default. `private` and `protected` are not allowed on a top level class.
+1. `private` works only inside the same class and is the strictest.
+2. Default (no keyword) works only inside the same package.
+3. `protected` adds subclasses in other packages.
+4. `public` works everywhere and is the loosest level.
+5. A top level class can be only `public` or default.
 6. Members inside a class can use all four levels.
-7. A `private` member cannot be used even by a subclass. That is the main difference from `protected`.
-8. `private` data is normally reached through `public` getter and setter methods. This is encapsulation.
-9. The order from narrow to wide is `private`, default, `protected`, `public`.
-10. In the program the `private` field can be printed only by `showAll()`, which is inside the class. A line printing it from `main()` would not compile.
+7. A `private` member is hidden even from a subclass.
+8. Getter and setter methods give safe access to private data.
+9. Narrow to wide: private, default, protected, public.
+10. In the program `showAll()` prints the private field from inside.
+
+```java
+private int pri = 4;        // same class only
+int def = 3;                // same package
+protected int pro = 2;      // package and subclasses
+public int pub = 1;         // everywhere
+```
 
 ### Syntax
 ```java
-private int a;      // same class only
-int b;              // default, same package
-protected int c;    // package plus subclasses
-public int d;       // everywhere
+private int a;    int b;    protected int c;    public int d;
 ```
 
 ### Program
@@ -176,10 +175,6 @@ default = 3
 Inside same class: 1 2 3 4
 ```
 
-### Conclusion
-`private` protects data, default and `protected` open it to the package, and
-`public` opens it to the whole program.
-
 ---
 
 ---
@@ -187,25 +182,29 @@ Inside same class: 1 2 3 4
 ## Q.4c Explain the use of this keyword in java with an example.
 
 ### Definition
-`this` is a keyword that holds the reference of the current object. It is used
-inside a method or a constructor when the code has to talk about the object that
-called it.
+`this` is a keyword that holds the current object. It is used inside a method or a constructor. It names the object that made the call.
 
 ### Points
-1. `this` is available only in a non-static context. A static method has no current object, so `this` cannot be used there.
-2. Use 1, to refer to an instance variable when a parameter hides it: `this.salary = salary;`
-3. Use 2, to call another constructor of the same class: `this("Not Assigned", 0.0);` and it must be the first line.
-4. Use 3, to call a method of the same object: `this.display();`
-5. Use 4, to return the current object from a method, which allows method chaining: `return this;`
-6. Use 5, to pass the current object as an argument to another method: `obj.compare(this);`
-7. `this` is a final reference. It cannot be pointed to another object, but the fields of that object can be changed.
-8. `this` cannot be used inside a static block either, for the same reason as a static method.
-9. In the program `setSalary()` returns `this`, so `e2.setSalary(35000).display()` works in one line.
-10. Using `this` keeps the code clear when field names and parameter names are the same.
+1. `this` is not allowed inside a static method or block.
+2. Use 1: point to a field when a parameter hides it.
+3. Use 2: call another constructor of the same class.
+4. Use 3: call a method of the same object.
+5. Use 4: return the current object for method chaining.
+6. Use 5: pass the current object to another method.
+7. `this` is final, so it cannot point to another object.
+8. The fields of that object can still change.
+9. In the program `setSalary()` returns `this`, so calls chain.
+10. Clear names come when fields and parameters match.
+
+```java
+Employee(String name) { this.name = name; }        // field vs parameter
+Employee setSalary(double s) { this.salary = s; return this; }
+e.setSalary(35000).display();                      // chaining
+```
 
 ### Syntax
 ```java
-this.field = field;     this(arguments);     return this;
+this.field = field;    this(arguments);    return this;
 ```
 
 ### Program
@@ -218,10 +217,6 @@ Ravi 30000.0
 Ravi 35000.0
 ```
 
-### Conclusion
-`this` removes the confusion between fields and parameters, links constructors,
-and makes chaining possible.
-
 ---
 
 ---
@@ -229,27 +224,29 @@ and makes chaining possible.
 ## Q.4a Define class. Explain call by value and call by reference with an example program.
 
 ### Definition
-A class is a blueprint for objects. Java always passes arguments by value, which
-means a copy of the variable is given to the method. When that variable is an
-object, the copy is a copy of the reference, so the method can change the object
-but not the caller's reference.
+A class is a blueprint for objects. Java always passes arguments by value, so the method gets a copy. For an object the copy is a reference, so the object can change.
 
 ### Points
-1. A class groups data and methods. An object is created from it with `new`.
-2. Call by value: the method receives a copy of the actual value, so changing the copy does not touch the original.
-3. Call by value is used for all primitive types such as `int`, `double`, `char` and `boolean`.
-4. In the program `changePrimitive(a)` makes `x = 110` inside the method, but `a` is still 10 after the call.
-5. Call by reference in the C sense does not exist in Java. There is no `&` operator and no pointer.
-6. For an object, the reference is copied. Now the caller and the method both point to one object.
-7. `changeObject(num)` changes `n.value`, and the caller sees 110 because it is the same object.
-8. `reassign(num)` makes `n` point to a new `Number(999)`. The caller's `num` still points to the old object, so it prints 110.
-9. So Java is pass by value of the reference. The contents of the object can change, the reference cannot.
-10. Arrays behave like objects. A method can change the elements, but it cannot make the caller's array name point elsewhere.
+1. A class groups data and methods, and `new` makes objects.
+2. Call by value: the method gets a copy of the value.
+3. Primitive types such as `int` and `char` are always copied.
+4. `changePrimitive(a)` changes only its copy, so `a` stays 10.
+5. Java has no `&` operator and no pointers.
+6. For an object, the copied value is a reference.
+7. `changeObject(num)` changes `n.value`, and the caller sees 110.
+8. `reassign(num)` points the copy elsewhere, so the caller is unchanged.
+9. So Java is pass by value, even for objects.
+10. Arrays act like objects: elements can change, the name cannot.
+
+```java
+static void changePrimitive(int x) { x = x + 100; }               // copy only
+static void changeObject(Number n) { n.value = n.value + 100; }   // same object
+changePrimitive(a);   changeObject(num);
+```
 
 ### Syntax
 ```java
-static void changePrimitive(int x) { x = x + 100; }
-static void changeObject(Number n) { n.value = n.value + 100; }
+static void methodName(int x) { }    static void methodName(ClassName n) { }
 ```
 
 ### Program
@@ -262,10 +259,6 @@ After method, a = 10
 After changeObject, value = 110
 After reassign, value = 110
 ```
-
-### Conclusion
-Java is always call by value. For objects the value is a reference, so the object
-changes but the caller's reference does not.
 
 ---
 

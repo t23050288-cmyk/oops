@@ -8,27 +8,30 @@ Questions from this paper that belong to Module 2, with full answers.
 ## Q.3a Explain method overloading in Java with examples.
 
 ### Definition
-Method overloading means writing more than one method with the same name in the
-same class, but with a different parameter list. The compiler chooses the right
-method by looking at the number, types and order of the arguments.
+Overloading means one method name. The class has several methods with that name. Each copy takes a different parameter list, and the compiler picks one.
 
 ### Points
-1. The methods must differ in the number, type or order of the parameters.
-2. Changing only the return type is not overloading. It is a compile error.
-3. Overloading is resolved at compile time, so it is called compile time polymorphism or static binding.
-4. The parameter names do not matter. Only the count and the types matter.
-5. Constructors can be overloaded in the same way as methods.
-6. `static` methods and `private` methods can also be overloaded.
-7. `main()` can be overloaded, but the JVM always calls `main(String[] args)`.
-8. Java allows type promotion, so a `byte` can go to an `int` parameter and an `int` can go to a `double` parameter.
-9. If two methods are equally suitable after promotion, the call becomes ambiguous and does not compile.
-10. Overloading improves readability, because one name covers the same idea for different inputs.
+1. The parameter number, types or order must differ.
+2. A different return type alone is not overloading.
+3. This is compile time polymorphism (static binding).
+4. Parameter names do not matter, only count and types.
+5. Constructors can be overloaded in the same way.
+6. `static` and `private` methods can be overloaded too.
+7. `main()` can be overloaded, but the JVM calls `main(String[] args)`.
+8. Java promotes types, so an `int` can go to a `double`.
+9. Two equally good matches make the call ambiguous and fail.
+10. One clear name for one idea is easier to read.
+
+```java
+void show(int a) { }                     // one int
+void show(int a, int b) { }              // two ints
+void show(double a) { }                  // one double
+show(10);   show(10, 20);   show(1.5);   // compiler picks
+```
 
 ### Syntax
 ```java
-returnType methodName(int a) { }
-returnType methodName(int a, int b) { }
-returnType methodName(double a) { }
+returnType methodName(int a) { }    returnType methodName(int a, int b) { }
 ```
 
 ### Program
@@ -43,10 +46,6 @@ One double parameter: a = 123.25
 Result = 15190.5625
 ```
 
-### Conclusion
-One method name with different parameter lists is overloading, and the compiler
-picks the version from the arguments.
-
 ---
 
 ---
@@ -54,27 +53,29 @@ picks the version from the arguments.
 ## Q.3b Design a stack class to hold maximum of N numbers with a constructor, push, POP and Display methods.
 
 ### Definition
-A stack is a linear structure that follows LIFO, last in first out. Only the top
-element can be removed. The `Stack` class keeps an `int` array of size N, a `top`
-index, and the methods push, pop and display.
+Stacks use LIFO. LIFO means last in, first out. The class keeps an `int` array and a `top` index.
 
 ### Points
-1. The constructor `Stack(int n)` decides the maximum size. It creates the array and sets `top = -1`.
-2. `top = -1` means the stack is empty, so the first element goes to index 0.
-3. `push(value)` first checks for overflow, that is `top == data.length - 1`.
-4. If there is space, `top` is increased and the value is stored at `data[top]`.
-5. `pop()` first checks for underflow, that is `top == -1`, and returns -1 with a message.
-6. Otherwise it returns `data[top]` and then decreases `top`.
-7. `display()` prints from `top` down to 0, so the top element appears first.
-8. The array and `top` are `private`, so outside code cannot break the stack. This is encapsulation.
-9. The size is fixed at creation, so the stack cannot grow. A growable version uses an `ArrayList` or copies into a bigger array.
-10. push, pop and peek take O(1) time, while display takes O(n) time.
+1. The constructor `Stack(int n)` sets the size and `top = -1`.
+2. An empty stack keeps `top` at -1.
+3. `push()` checks overflow first, that is `top == data.length - 1`.
+4. Then it raises `top` and stores the value.
+5. `pop()` checks underflow, that is `top == -1`.
+6. Otherwise it returns `data[top]` and lowers `top`.
+7. `display()` prints from `top` down to 0.
+8. `private` fields stop outside code from breaking the stack.
+9. The size is fixed, so a growable stack needs an `ArrayList`.
+10. Push and pop take O(1) time, and display takes O(n).
 
-### Syntax
 ```java
 Stack(int n) { data = new int[n]; top = -1; }
 void push(int v) { data[++top] = v; }
 int pop() { return data[top--]; }
+```
+
+### Syntax
+```java
+Stack(int n) { data = new int[n]; top = -1; }    int pop() { return data[top--]; }
 ```
 
 ### Program
@@ -84,39 +85,35 @@ Program: `programs/Q22/StackDemo.java`
 ```
 push/pop/display stack trace
 ```
-Note: the inventory records the output in this summary form. The program prints
-one line for each push, then the display, then the popped values.
-
-### Conclusion
-A fixed size array with a `top` index gives a clean stack in O(1) time for push
-and pop.
 
 ---
 
 ## Q.4b Design a class "Employee" with ID, Name, Salary, suitable constructors, raise-salary method, static method showing object count.
 
 ### Definition
-This class hides its data with `private` and exposes behaviour through methods.
-Two constructors set up a full record or a blank record, `raiseSalary()` changes
-the salary, and a `static` counter with a `static` method reports how many
-objects were created.
+This class keeps its data private. Two constructors set up a full record or a blank one. A `static` counter reports how many objects exist.
 
 ### Points
-1. The three fields `id`, `name` and `salary` are `private`, so outside code cannot change them directly. This is encapsulation.
-2. A no-arg constructor builds a default employee through `this(0, "Not Assigned", 0.0)`.
-3. A three-arg constructor copies the arguments into the fields using `this.id = id` and so on.
-4. The `static` variable `count` has one copy for the whole class and is increased inside the three-arg constructor.
-5. The no-arg constructor reaches the three-arg constructor through `this(...)`, so the count also rises for a default object. That is why the final count is 3.
-6. `raiseSalary(double percent)` adds `salary * percent / 100` to the present salary, so the object changes itself.
-7. `display()` prints id, name and salary in one line, so all objects print in the same format.
-8. `showCount()` is `static`, so it is called as `Employee.showCount()` and needs no object.
-9. A `static` method cannot use instance variables directly, because it does not belong to any one object.
-10. The same methods work for every object, so the class is reusable without any change.
+1. All three fields are `private`, so outside code cannot change them.
+2. The no-arg constructor calls `this(0, "Not Assigned", 0.0)`.
+3. The three-arg constructor copies each argument into its field.
+4. `static int count` has one copy for the whole class.
+5. The count rises inside the three-arg constructor.
+6. So a default object also adds one to the count.
+7. `raiseSalary(percent)` adds `salary * percent / 100` to the salary.
+8. `display()` prints id, name and salary in one line.
+9. `showCount()` is static, so it is called as `Employee.showCount()`.
+10. A static method cannot use instance variables directly.
+
+```java
+Employee(int id, String name, double s) { this.id = id; this.name = name; salary = s; count++; }
+void raiseSalary(double p) { salary = salary + salary * p / 100; }
+static void showCount() { System.out.println(count); }
+```
 
 ### Syntax
 ```java
 Employee(int id, String name, double salary) { }
-void raiseSalary(double percent) { }
 static void showCount() { }
 ```
 
@@ -133,10 +130,6 @@ after raise 101 Ravi 33000.0
 Number of Employee objects = 3
 ```
 
-### Conclusion
-Private data, overloaded constructors and a static counter together make a small
-class that tracks its own objects.
-
 ---
 
 ---
@@ -144,26 +137,29 @@ class that tracks its own objects.
 ## Q.4a Outline the following keywords with an example: (i) this (ii) static
 
 ### Definition
-`this` is a reference that points to the current object inside a method or a
-constructor. `static` is a keyword that makes a member belong to the class
-instead of to one object.
+`this` points to the current object. `static` makes a member belong to the class. So a static member is shared by all objects.
 
 ### Points
-1. `this` can be used only inside a non-static method or a constructor.
-2. `this.name` refers to the instance variable when a parameter has the same name.
+1. `this` works only inside a non-static method or constructor.
+2. `this.name` picks the field when a parameter hides it.
 3. `this(...)` calls another constructor of the same class.
-4. `this` can be passed as an argument and can also be returned from a method.
-5. A `static` variable is created once when the class is loaded and is shared by all objects.
-6. A `static` variable is written as `static int count;` and is used as `ClassName.count`.
-7. A `static` method belongs to the class, so it can be called without any object.
-8. A `static` method cannot use `this`, and cannot use instance variables directly.
-9. `static` is used for counters, constants, utility methods and `main()`.
-10. In the program the counter rises inside the constructor, so it shows how many objects exist.
+4. `this` can be passed as an argument or returned.
+5. A `static` variable is made once, when the class loads.
+6. All objects share that one static variable.
+7. A `static` method is called with the class name.
+8. A static method cannot use `this` or instance variables.
+9. `static` suits counters, constants and utility methods.
+10. The program counts objects inside the constructor.
+
+```java
+static int count = 0;                 // one copy for the class
+Student(String n) { this.name = n; count++; }
+System.out.println(Student.count);    // called with class name
+```
 
 ### Syntax
 ```java
-this.variable = variable;
-static dataType variable;    // one copy for the whole class
+this.variable = variable;    static dataType variable;
 ```
 
 ### Program
@@ -176,10 +172,6 @@ Name = Anita
 Total students = 2
 count using class name = 2
 ```
-
-### Conclusion
-`this` talks about one object, `static` talks about the whole class, and the
-program uses both to store names and to count objects.
 
 ---
 

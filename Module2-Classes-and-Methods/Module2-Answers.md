@@ -1,40 +1,40 @@
 # JAVA - Module 2 College IMP Questions (with Answers)
 
-> The 22 questions below are from the Module 2 syllabus (Introducing Classes,
-> Methods and Classes), in the same order as the verified inventory. Each answer
-> follows: **Definition -> Points -> Syntax -> Program -> Output -> Conclusion**.
-> All programs are in [programs/](programs/) and were compiled and run. The
-> output shown is the verified output recorded in `INVENTORY.md`.
+> Module 2 covers classes. The 22 questions follow the verified inventory order.
+> Each answer has Definition, Points, Syntax, Program and Output. All programs
+> are in [programs/](programs/) and were compiled and run. Some outputs are
+> shortened, because the inventory records them that way.
 
 ---
 
 ## Q1. Interpret the general form of a class with example. [Dec2023/Jan2024 Q.3c; June/July2025-Makeup Q.3b]
 
 ### Definition
-A class is a template that keeps data and the methods that work on that data in
-one place. The general form of a class is the fixed order in which the parts of
-a class are written: modifier, the keyword `class`, the class name, and then the
-class body. Everything a program knows about an object is decided by this form.
+A class is a template for objects. It keeps data and the methods that work on that data. The general form is the fixed order of the parts of a class.
 
 ### Points
-1. A class starts with an optional access modifier such as `public`, then the keyword `class`, then the class name.
-2. The class name should be a noun and should start with a capital letter. The file name must match a public class name.
-3. The body of the class is written inside a pair of curly braces `{ }`.
-4. Inside the body the first items are usually the instance variables, also called fields or data members.
-5. Instance variables hold the state of the object. Each object made from the class gets its own copy of them.
-6. After the variables come the constructors. A constructor has the same name as the class and sets up the object when `new` is used.
-7. Then come the methods. Methods are the behaviour of the object. They read or change the instance variables.
-8. A class may also hold `static` variables and `static` methods, which belong to the class and not to one object.
-9. A class can contain nested classes, interfaces and initializer blocks, but a simple class needs only variables, a constructor and methods.
-10. No statement can be written directly inside a class body. All code must sit inside a method, a constructor or an initializer block.
+1. A class starts with a modifier, then the word `class`.
+2. The class name starts with a capital letter.
+3. The body sits inside a pair of curly braces.
+4. Instance variables (object data) come first in the body.
+5. Each object gets its own copy of those variables.
+6. Constructors come next and set up the new object.
+7. Methods come last and do the work of the object.
+8. Static members (one copy per class) may also be added.
+9. No plain statement can sit directly inside the body.
+10. A simple class needs variables, a constructor and methods.
+
+```java
+class Box {
+    double width;                        // data member
+    Box(double w) { width = w; }         // constructor
+    double volume() { return width * width * width; }   // method
+}
+```
 
 ### Syntax
 ```java
-[modifier] class ClassName {
-    dataType variable;                     // data member
-    ClassName(parameters) { }              // constructor
-    returnType methodName(parameters) { }  // method
-}
+class ClassName { dataType variable; ClassName(parameters) { } returnType methodName(parameters) { } }
 ```
 
 ### Program
@@ -75,36 +75,34 @@ Volume of b2 = 3000.0
 b1 and b2 point to the same object: true
 ```
 
-### Conclusion
-The general form is variables, constructor and methods inside one body, and an
-object is a live copy of that body made with `new`.
-
 ---
 
 ## Q2. Define class, object, new, constructor and garbage collection in Java. [June/July2025-Makeup Q.3a]
 
 ### Definition
-A **class** is a user defined blueprint that describes the variables and methods
-of an object. An **object** is a real instance of a class that lives in memory.
-**new** is the operator that creates that object. A **constructor** is a special
-method that runs once at creation. **Garbage collection** is the automatic
-removal of objects that no part of the program can use any more.
+A class is a plan for objects. An object is a real copy of that plan in memory. `new` builds it, a constructor sets it up, and garbage collection clears it.
 
 ### Points
-1. Class: a template. It is only a logical idea, so it does not occupy memory by itself.
-2. Class: it decides what data an object will hold and what the object can do.
-3. Object: a physical copy of the class, with its own values for the instance variables.
-4. Object: two objects of the same class are separate. Changing one does not change the other.
-5. new: allocates memory for the object on the heap.
-6. new: after allocating, it calls the matching constructor, and then gives back the reference of the new object.
-7. `Student s = new Student("Ravi", 85);` creates one object and stores its address in `s`.
-8. Constructor: same name as the class, no return type, runs automatically, used to give first values.
-9. Constructor: it can be overloaded, so one class can create objects in more than one way.
-10. Garbage collection: the JVM finds objects that no reference points to and takes their memory back, so the programmer never calls `free()` as in C.
+1. Class: a template that decides the data and the methods.
+2. Class: a logical idea only, so it takes no memory itself.
+3. Object: a real copy with its own values for the variables.
+4. Object: two objects of one class are always separate.
+5. `new`: gives memory for the object on the heap (object area).
+6. `new`: then calls the constructor and returns a reference.
+7. Constructor: same name as the class and no return type.
+8. Constructor: runs once at creation and can be overloaded.
+9. Garbage collection: the JVM (Java Virtual Machine) frees unused objects.
+10. So the programmer never calls `free()` as in C.
+
+```java
+class Student { String name; Student(String n) { name = n; } }
+Student s = new Student("Ravi");    // new plus constructor
+System.out.println(s.name);         // reference used
+```
 
 ### Syntax
 ```java
-ClassName reference = new ClassName(arguments);   // class, new, object
+ClassName reference = new ClassName(arguments);
 ```
 
 ### Program
@@ -119,31 +117,32 @@ Anita scored 92
 Both references are null, objects are garbage
 ```
 
-### Conclusion
-A class is the design, an object is the built copy, `new` builds it, the
-constructor prepares it, and garbage collection clears it when it is unused.
-
 ---
 
 ## Q3. Develop a Java program to create a class 'Employee' with name, designation, empid, basic salary and read()/write(); read and write five employees from main(). [Dec2023/Jan2024 Q.4b]
 
 ### Definition
-An array of objects is a group of objects of the same class kept under one name.
-Here the class `Employee` holds name, designation, empid and basic salary, and the
-methods `read()` and `write()` do the input and output for one employee. `main()`
-repeats the same two methods for five employees.
+An array of objects keeps many objects under one name. Here `Employee` holds four fields, and `read()` and `write()` handle input and output. `main()` repeats both methods five times.
 
 ### Points
-1. The class `Employee` has four instance variables: `name`, `designation`, `empid`, `basicSalary`.
-2. `read()` takes a `Scanner` object as parameter, so all input work stays inside the class.
-3. `read()` reads in a fixed order: name, designation, empid, basic salary. The typed input must follow this order.
-4. `write()` prints one row in a fixed column order, so the output looks like a table.
-5. `main()` creates `Employee[] e = new Employee[5]`. At this stage the array holds only null references.
-6. Each element must be created with `new Employee()` before `read()` is called. Otherwise a `NullPointerException` comes.
-7. `write()` is called in a second loop, so the header line prints once and then the five rows print.
-8. Keeping the data inside the class is encapsulation. `main()` never touches the fields directly.
-9. Storing objects in an array keeps the code short. More employees only need a bigger array size.
-10. Closing the `Scanner` at the end releases the input stream.
+1. The class has four fields: name, designation, empid and salary.
+2. `read(Scanner sc)` keeps all input work inside the class.
+3. `read()` takes input in a fixed order: name, designation, id, salary.
+4. `write()` prints one row, so the output looks like a table.
+5. `main()` makes `Employee[] e = new Employee[5]`.
+6. At first the array holds only null references (empty slots).
+7. Each element needs `new Employee()` before `read()` is called.
+8. A second loop calls `write()` for all five objects.
+9. Private fields with public methods give data hiding.
+10. Closing the `Scanner` at the end frees the input stream.
+
+```java
+Employee[] e = new Employee[5];
+for (int i = 0; i < 5; i++) {
+    e[i] = new Employee();
+    e[i].read(sc);
+}
+```
 
 ### Syntax
 ```java
@@ -161,39 +160,35 @@ EmpID  Name   Designation  BasicSalary
 ...
 105 Kiran Developer 61000.0
 ```
-Note: the program reads five records from the keyboard. The inventory records
-this output with the header, the first row and the last row.
-
-### Conclusion
-A class with `read()` and `write()` methods plus an array of objects handles a
-list of records with very little code in `main()`.
 
 ---
 
 ## Q4. Design a class "Employee" with ID, Name, Salary, suitable constructors, raise-salary method, static method showing object count. [June/July2024 Q.4b; BCS306A11 Q.4b; June/July2025-Makeup Q.4c]
 
 ### Definition
-This class hides its data with `private` and exposes behaviour through methods.
-Two constructors set up a full record or a blank record, `raiseSalary()` changes
-the salary, and a `static` counter with a `static` method reports how many
-objects were created.
+This class keeps its data private. Two constructors set up a full record or a blank one. A `static` counter reports how many objects exist.
 
 ### Points
-1. The three fields `id`, `name` and `salary` are `private`, so outside code cannot change them directly. This is encapsulation.
-2. A no-arg constructor builds a default employee through `this(0, "Not Assigned", 0.0)`.
-3. A three-arg constructor copies the arguments into the fields using `this.id = id` and so on.
-4. The `static` variable `count` has one copy for the whole class and is increased inside the three-arg constructor.
-5. The no-arg constructor reaches the three-arg constructor through `this(...)`, so the count also rises for a default object. That is why the final count is 3.
-6. `raiseSalary(double percent)` adds `salary * percent / 100` to the present salary, so the object changes itself.
-7. `display()` prints id, name and salary in one line, so all objects print in the same format.
-8. `showCount()` is `static`, so it is called as `Employee.showCount()` and needs no object.
-9. A `static` method cannot use instance variables directly, because it does not belong to any one object.
-10. The same methods work for every object, so the class is reusable without any change.
+1. All three fields are `private`, so outside code cannot change them.
+2. The no-arg constructor calls `this(0, "Not Assigned", 0.0)`.
+3. The three-arg constructor copies each argument into its field.
+4. `static int count` has one copy for the whole class.
+5. The count rises inside the three-arg constructor.
+6. So a default object also adds one to the count.
+7. `raiseSalary(percent)` adds `salary * percent / 100` to the salary.
+8. `display()` prints id, name and salary in one line.
+9. `showCount()` is static, so it is called as `Employee.showCount()`.
+10. A static method cannot use instance variables directly.
+
+```java
+Employee(int id, String name, double s) { this.id = id; this.name = name; salary = s; count++; }
+void raiseSalary(double p) { salary = salary + salary * p / 100; }
+static void showCount() { System.out.println(count); }
+```
 
 ### Syntax
 ```java
 Employee(int id, String name, double salary) { }
-void raiseSalary(double percent) { }
 static void showCount() { }
 ```
 
@@ -210,36 +205,35 @@ after raise 101 Ravi 33000.0
 Number of Employee objects = 3
 ```
 
-### Conclusion
-Private data, overloaded constructors and a static counter together make a small
-class that tracks its own objects.
-
 ---
 
 ## Q5. Define Constructor. Explain two types of constructors with an example. [Dec2025/Jan2026 Q.3a; ModelSet1 Q.3a; Dec2023 Q.4c; BCS306A11 Q.3a]
 
 ### Definition
-A constructor is a special method that is called automatically when an object is
-created with `new`. Its job is to put the object into a valid starting state. The
-two common types are the default (no-argument) constructor and the parameterized
-constructor.
+A constructor sets up objects. It runs when `new` makes an object. The two types are the default constructor and the parameterized constructor.
 
 ### Points
-1. A constructor has the same name as the class.
+1. A constructor has the same name as its class.
 2. It has no return type, not even `void`.
-3. It is called once, automatically, by the `new` operator. It is never called by name like a normal method.
+3. `new` calls it once, and nothing calls it by name.
 4. Default constructor: takes no arguments and sets fixed starting values.
-5. Default constructor: if the programmer writes no constructor at all, the compiler adds an empty one.
-6. Parameterized constructor: takes arguments and copies them into the instance variables.
-7. Parameterized constructor: lets different objects start with different values.
-8. A class can have many constructors. This is constructor overloading, and the call is matched by the argument list.
-9. A constructor cannot be `static`, `final`, `abstract` or `synchronized`, and it is not inherited by subclasses.
-10. `this(...)` can call another constructor of the same class, and it must be the first statement in the body.
+5. Default constructor: the compiler adds one when none is written.
+6. Parameterized constructor: takes arguments and copies them into the fields.
+7. Parameterized: different objects can start with different values.
+8. Many constructors in one class are constructor overloading.
+9. It cannot be `static`, `final`, `abstract` or `synchronized`.
+10. It is never inherited by a subclass.
+
+```java
+Student() { name = "Unknown"; }                    // default
+Student(String n, int m) { name = n; marks = m; }  // parameterized
+new Student();   new Student("Rita", 85);          // two ways
+```
 
 ### Syntax
 ```java
-ClassName() { }                            // default constructor
-ClassName(dataType p1, dataType p2) { }    // parameterized constructor
+ClassName() { }                            // default
+ClassName(dataType p1, dataType p2) { }    // parameterized
 ```
 
 ### Program
@@ -253,36 +247,34 @@ Unknown 0
 Rita 85
 ```
 
-### Conclusion
-The default constructor gives safe starting values and the parameterized
-constructor gives the values the programmer wants at creation.
-
 ---
 
 ## Q6. What are constructors? Give the types and explain the properties of constructors. [Dec2024/Jan2025 Q.3b]
 
 ### Definition
-Constructors are special methods that run at the moment an object is created and
-set the first values of that object. They are of two types, default and
-parameterized, and they follow a fixed set of rules called the properties of
-constructors.
+Constructors are special methods that run when an object is created. They set the first values of that object. The two types are default and parameterized.
 
 ### Points
-1. The name of a constructor must be exactly the class name.
-2. A constructor has no return type. If a return type is written, it becomes an ordinary method.
-3. A constructor is called by `new`, not by a normal statement.
-4. A constructor can be overloaded. Any number of constructors can exist if their parameter lists differ.
-5. A constructor is not inherited, so a subclass does not receive the constructors of its parent.
+1. The constructor name must match the class name exactly.
+2. A written return type turns it into an ordinary method.
+3. `new` calls the constructor, not a normal statement.
+4. Constructors can be overloaded if their parameter lists differ.
+5. Constructors are not inherited by subclasses.
 6. A constructor cannot be `static`, `final`, `abstract` or `synchronized`.
-7. If no constructor is written, the compiler supplies a default no-arg constructor that does nothing.
-8. If even one constructor is written, the compiler stops supplying the default one.
-9. `this(...)` calls another constructor of the same class and must be the first statement. `super(...)` calls a parent constructor.
-10. A constructor can change instance variables and call methods, but a method cannot call a constructor directly.
+7. With no constructor written, the compiler adds an empty one.
+8. With one constructor written, the compiler adds nothing.
+9. `this(...)` must be the first statement in the body.
+10. A method cannot call a constructor directly.
+
+```java
+Account() { this(0, "Unknown", 0.0); }   // chains to the next one
+Account(int no, String name, double bal) { this.no = no; this.name = name; }
+Account a = new Account();               // no-arg version runs
+```
 
 ### Syntax
 ```java
-Account() { this(0, "Unknown", 0.0); }             // chains to the other one
-Account(int no, String name, double bal) { }
+ClassName() { this(arguments); }    // one constructor calls another
 ```
 
 ### Program
@@ -297,35 +289,34 @@ Three-arg constructor for account 101
 101 Ravi 5000.0
 ```
 
-### Conclusion
-A constructor always runs by itself at creation, has no return type, and can be
-overloaded but never inherited.
-
 ---
 
 ## Q7. Outline the following keywords with an example: (i) this (ii) static [Dec2023/Jan2024 Q.4a; June/July2024 Q.4a; BCS306A11 Q.3b]
 
 ### Definition
-`this` is a reference that points to the current object inside a method or a
-constructor. `static` is a keyword that makes a member belong to the class
-instead of to one object.
+`this` points to the current object. `static` makes a member belong to the class. So a static member is shared by all objects.
 
 ### Points
-1. `this` can be used only inside a non-static method or a constructor.
-2. `this.name` refers to the instance variable when a parameter has the same name.
+1. `this` works only inside a non-static method or constructor.
+2. `this.name` picks the field when a parameter hides it.
 3. `this(...)` calls another constructor of the same class.
-4. `this` can be passed as an argument and can also be returned from a method.
-5. A `static` variable is created once when the class is loaded and is shared by all objects.
-6. A `static` variable is written as `static int count;` and is used as `ClassName.count`.
-7. A `static` method belongs to the class, so it can be called without any object.
-8. A `static` method cannot use `this`, and cannot use instance variables directly.
-9. `static` is used for counters, constants, utility methods and `main()`.
-10. In the program the counter rises inside the constructor, so it shows how many objects exist.
+4. `this` can be passed as an argument or returned.
+5. A `static` variable is made once, when the class loads.
+6. All objects share that one static variable.
+7. A `static` method is called with the class name.
+8. A static method cannot use `this` or instance variables.
+9. `static` suits counters, constants and utility methods.
+10. The program counts objects inside the constructor.
+
+```java
+static int count = 0;                 // one copy for the class
+Student(String n) { this.name = n; count++; }
+System.out.println(Student.count);    // called with class name
+```
 
 ### Syntax
 ```java
-this.variable = variable;
-static dataType variable;    // one copy for the whole class
+this.variable = variable;    static dataType variable;
 ```
 
 ### Program
@@ -339,34 +330,34 @@ Total students = 2
 count using class name = 2
 ```
 
-### Conclusion
-`this` talks about one object, `static` talks about the whole class, and the
-program uses both to store names and to count objects.
-
 ---
 
 ## Q8. Explain the use of this keyword in java with an example. [Dec2025/Jan2026 Q.4c; ModelSet1 Q.4c]
 
 ### Definition
-`this` is a keyword that holds the reference of the current object. It is used
-inside a method or a constructor when the code has to talk about the object that
-called it.
+`this` is a keyword that holds the current object. It is used inside a method or a constructor. It names the object that made the call.
 
 ### Points
-1. `this` is available only in a non-static context. A static method has no current object, so `this` cannot be used there.
-2. Use 1, to refer to an instance variable when a parameter hides it: `this.salary = salary;`
-3. Use 2, to call another constructor of the same class: `this("Not Assigned", 0.0);` and it must be the first line.
-4. Use 3, to call a method of the same object: `this.display();`
-5. Use 4, to return the current object from a method, which allows method chaining: `return this;`
-6. Use 5, to pass the current object as an argument to another method: `obj.compare(this);`
-7. `this` is a final reference. It cannot be pointed to another object, but the fields of that object can be changed.
-8. `this` cannot be used inside a static block either, for the same reason as a static method.
-9. In the program `setSalary()` returns `this`, so `e2.setSalary(35000).display()` works in one line.
-10. Using `this` keeps the code clear when field names and parameter names are the same.
+1. `this` is not allowed inside a static method or block.
+2. Use 1: point to a field when a parameter hides it.
+3. Use 2: call another constructor of the same class.
+4. Use 3: call a method of the same object.
+5. Use 4: return the current object for method chaining.
+6. Use 5: pass the current object to another method.
+7. `this` is final, so it cannot point to another object.
+8. The fields of that object can still change.
+9. In the program `setSalary()` returns `this`, so calls chain.
+10. Clear names come when fields and parameters match.
+
+```java
+Employee(String name) { this.name = name; }        // field vs parameter
+Employee setSalary(double s) { this.salary = s; return this; }
+e.setSalary(35000).display();                      // chaining
+```
 
 ### Syntax
 ```java
-this.field = field;     this(arguments);     return this;
+this.field = field;    this(arguments);    return this;
 ```
 
 ### Program
@@ -379,37 +370,34 @@ Ravi 30000.0
 Ravi 35000.0
 ```
 
-### Conclusion
-`this` removes the confusion between fields and parameters, links constructors,
-and makes chaining possible.
-
 ---
 
 ## Q9. Define static, final, this keywords and access control in Java. [June/July2025-Makeup Q.4a]
 
 ### Definition
-`static` makes a member belong to the class. `final` makes a value or a member
-unchangeable. `this` points to the current object. Access control, done with
-`private`, default, `protected` and `public`, decides who is allowed to see a
-member.
+`static` makes a member belong to the class. `final` makes a value fixed. `this` points to the current object, and access control limits who sees it.
 
 ### Points
-1. `static` variable: one copy per class, shared by all objects, created when the class is loaded.
-2. `static` method: called with the class name, cannot use `this` or instance variables directly.
-3. `static` is used for constants, counters and utility methods such as `main()`.
-4. `final` variable: once a value is given it cannot be changed, so it behaves like a constant.
-5. `final` method: cannot be overridden by a subclass.
-6. `final` class: cannot be extended by any other class.
-7. `static final` together make a class level constant such as `PI`.
-8. `this` refers to the current object, and `this(...)` calls another constructor of the same class.
-9. Access control from narrow to wide: `private`, default, `protected`, `public`.
-10. `private` is only inside the class, default is only inside the package, `protected` adds subclasses, `public` is everywhere.
+1. `static` variable: one copy per class, shared by all objects.
+2. `static` method: called with the class name and no `this`.
+3. `static` suits constants, counters and utility methods like `main()`.
+4. `final` variable: once set, the value cannot change.
+5. `final` method: a subclass cannot override it.
+6. `final` class: no other class can extend it.
+7. `static final` makes a class level constant such as `PI`.
+8. `this` points to the current object of the call.
+9. Access control from narrow to wide: private, default, protected, public.
+10. Public is open everywhere, and private stays inside the class.
+
+```java
+static final double PI = 3.14159;    // class constant
+private int a;    public int b;      // narrow and wide access
+this.radius = radius;                // current object field
+```
 
 ### Syntax
 ```java
-static final double PI = 3.14159;
-this.radius = radius;
-private int a;   public int b;
+static final double PI = 3.14159;    private int a;    public int b;
 ```
 
 ### Program
@@ -423,38 +411,34 @@ PI = 3.14159
 Objects created = 2
 ```
 
-### Conclusion
-`static` shares one value, `final` protects a value, `this` names the current
-object, and access control decides who can use them.
-
 ---
 
 ## Q10. Examine Java Garbage collection mechanism by classifying the 3 generations of Java heap. [Dec2023/Jan2024 Q.3a]
 
 ### Definition
-Garbage collection is the automatic process by which the JVM removes objects that
-can no longer be reached and takes their memory back. The heap is divided into
-three parts called generations: the young generation, the old (tenured)
-generation and the permanent generation, which from Java 8 is called metaspace.
+Garbage collection frees objects that nothing can reach. The JVM (Java Virtual Machine) does this by itself. The heap (the memory area for objects) has three generations: young, old and permanent.
 
 ### Points
-1. An object becomes garbage when no live reference points to it, for example after `ref = null`.
-2. The JVM does not free memory object by object. It collects in groups called generations.
-3. Young generation: every new object is created here, first inside a space called Eden.
-4. The young generation also has two survivor spaces, S0 and S1.
-5. When Eden fills up, a minor GC runs. Live objects are copied to a survivor space and the dead ones are cleared.
-6. On every minor GC the age of a surviving object increases, and it is copied between S0 and S1.
-7. After a fixed age, usually 15, the object is promoted, that is moved into the old generation.
-8. Old generation: holds long lived objects. It is cleaned by a major or full GC, which is slower and less frequent.
-9. Permanent generation: in older Java it held class metadata. From Java 8 metaspace replaces it and sits outside the heap.
-10. A GC first stops the application threads for a short time (stop the world), then marks live objects, clears dead ones and compacts the free space.
-11. The programmer can only request a collection with `System.gc()`. The JVM decides when to run it.
+1. An object is garbage when no live reference points to it.
+2. The JVM frees memory in groups called generations.
+3. Young generation: new objects start in Eden (the first space).
+4. When Eden fills up, a minor GC (collection) runs.
+5. Live objects move to a survivor space; dead ones are cleared.
+6. Each minor GC raises the age of a surviving object.
+7. After age 15 the object moves to the old generation.
+8. Old generation: long lived objects, cleaned by a slower major GC.
+9. Metaspace holds class data and sits outside the heap.
+10. `System.gc()` only asks for a collection; the JVM decides.
 
-### Syntax
 ```java
 Runtime rt = Runtime.getRuntime();
 long used = (rt.totalMemory() - rt.freeMemory()) / (1024 * 1024);
-System.gc();     // only a request
+System.gc();                       // only a request
+```
+
+### Syntax
+```java
+System.gc();    // request only, the JVM decides when
 ```
 
 ### Program
@@ -467,38 +451,36 @@ After 20000 short lived objects = 19 MB
 After 20000 long lived objects = 27 MB
 After System.gc() = 16 MB
 ```
-Note: the MB values are machine dependent. On another machine or JVM the numbers
-will be different, but the pattern stays the same.
-
-### Conclusion
-Short lived objects die in the young generation, long lived ones are promoted to
-the old generation, and metaspace holds class data outside the heap.
 
 ---
 
 ## Q11. Explain the Garbage collection and finalize() method in Java. [June/July2025 Q.3b; Dec2025/Jan2026 Q.3c]
 
 ### Definition
-Garbage collection frees the memory of objects that can no longer be used.
-`finalize()` is a method of the `Object` class that the garbage collector calls
-once on an object just before removing it, so the object can close its resources.
+Garbage collection frees unused objects. `finalize()` is a method of `Object` that runs once before removal. It is a last chance to close resources.
 
 ### Points
-1. An object is eligible for garbage collection when no reference variable points to it.
-2. Setting a reference to `null`, or letting it go out of scope, makes the object eligible.
-3. The JVM runs the collector automatically when free memory becomes low.
-4. `System.gc()` and `Runtime.getRuntime().gc()` only request a collection. They do not force it.
-5. `finalize()` is declared as `protected void finalize()` and is inherited from `Object`.
-6. It is called by the garbage collector thread, not by the program, and only once for each object.
-7. There is no guarantee that `finalize()` runs at all. If the program ends first, it may never run.
-8. The order of the `finalize()` calls is not fixed, so the output can change between runs.
-9. Code inside `finalize()` should be short, because it delays the collection of that object.
-10. `finalize()` is deprecated since Java 9 and later removed. `close()` or try-with-resources should be used instead.
+1. An object can be collected when no reference points to it.
+2. Setting `ref = null` makes that object eligible for collection.
+3. The JVM runs the collector when free memory gets low.
+4. `System.gc()` only requests a collection, it cannot force one.
+5. `finalize()` is `protected void finalize()` from the `Object` class.
+6. The collector thread calls it, not the program, and only once.
+7. There is no promise that `finalize()` ever runs.
+8. The call order is not fixed, so the output can change.
+9. Long work inside `finalize()` delays the removal of the object.
+10. It is deprecated (old) from Java 9, so use `close()`.
+
+```java
+class Demo {
+    protected void finalize() { System.out.println("removed"); }
+}
+System.gc();                       // only a request
+```
 
 ### Syntax
 ```java
-protected void finalize() { }   // called by the GC before removal
-System.gc();
+protected void finalize() { }    // called by the collector
 ```
 
 ### Program
@@ -513,39 +495,36 @@ d2 is still in use: B
 End of main method
 finalize() called for B
 ```
-Note: the ordering varies. The `finalize()` line for B can come before or after
-the end of `main()` on a different run.
-
-### Conclusion
-Garbage collection is automatic and cannot be forced, and `finalize()` is only a
-last chance to clean up, not a reliable method.
 
 ---
 
 ## Q12. Explain method overloading in Java with examples. [June/July2024 Q.3a; June/July2025 Q.4a; BCS306A11 Q.3c; June/July2025-Makeup Q.4b]
 
 ### Definition
-Method overloading means writing more than one method with the same name in the
-same class, but with a different parameter list. The compiler chooses the right
-method by looking at the number, types and order of the arguments.
+Overloading means one method name. The class has several methods with that name. Each copy takes a different parameter list, and the compiler picks one.
 
 ### Points
-1. The methods must differ in the number, type or order of the parameters.
-2. Changing only the return type is not overloading. It is a compile error.
-3. Overloading is resolved at compile time, so it is called compile time polymorphism or static binding.
-4. The parameter names do not matter. Only the count and the types matter.
-5. Constructors can be overloaded in the same way as methods.
-6. `static` methods and `private` methods can also be overloaded.
-7. `main()` can be overloaded, but the JVM always calls `main(String[] args)`.
-8. Java allows type promotion, so a `byte` can go to an `int` parameter and an `int` can go to a `double` parameter.
-9. If two methods are equally suitable after promotion, the call becomes ambiguous and does not compile.
-10. Overloading improves readability, because one name covers the same idea for different inputs.
+1. The parameter number, types or order must differ.
+2. A different return type alone is not overloading.
+3. This is compile time polymorphism (static binding).
+4. Parameter names do not matter, only count and types.
+5. Constructors can be overloaded in the same way.
+6. `static` and `private` methods can be overloaded too.
+7. `main()` can be overloaded, but the JVM calls `main(String[] args)`.
+8. Java promotes types, so an `int` can go to a `double`.
+9. Two equally good matches make the call ambiguous and fail.
+10. One clear name for one idea is easier to read.
+
+```java
+void show(int a) { }                     // one int
+void show(int a, int b) { }              // two ints
+void show(double a) { }                  // one double
+show(10);   show(10, 20);   show(1.5);   // compiler picks
+```
 
 ### Syntax
 ```java
-returnType methodName(int a) { }
-returnType methodName(int a, int b) { }
-returnType methodName(double a) { }
+returnType methodName(int a) { }    returnType methodName(int a, int b) { }
 ```
 
 ### Program
@@ -560,35 +539,35 @@ One double parameter: a = 123.25
 Result = 15190.5625
 ```
 
-### Conclusion
-One method name with different parameter lists is overloading, and the compiler
-picks the version from the arguments.
-
 ---
 
 ## Q13. Develop a Java program to find area of rectangle, circle, triangle using method overloading. [Dec2023/Jan2024 Q.3b]
 
 ### Definition
-The same method name `area()` is written three times in the class `Area`, with
-one, two and three parameters. The compiler chooses the circle, rectangle or
-triangle version from the arguments passed at the call.
+The method name `area()` appears three times in the class `Area`. The versions take one, two or three parameters. The compiler picks the right shape from the call.
 
 ### Points
-1. One `double` parameter means radius, so the circle formula `3.14159 * r * r` is used.
-2. Two `double` parameters mean length and breadth, so the rectangle formula `length * breadth` is used.
-3. Three `double` parameters mean the three sides of a triangle, so Heron's formula is used.
-4. Heron's formula: `s = (a + b + c) / 2`, then area is the square root of `s(s-a)(s-b)(s-c)`.
-5. All three methods have the same name and the same return type, but different parameter lists, so this is valid overloading.
-6. `Math.sqrt()` from `java.lang` is used for the square root, so no import is needed.
-7. `main()` calls the same name three times with different arguments, and each call is bound to one method.
-8. The version is fixed at compile time from the argument count, not at run time.
-9. Overloading keeps one clear name instead of `areaCircle`, `areaRect` and `areaTriangle`.
-10. If no parameter list matches exactly, Java tries type promotion before it reports an error.
+1. One `double` means radius, so the circle formula is used.
+2. Two `double` values mean length and breadth, so multiply them.
+3. Three `double` values are the sides of a triangle.
+4. Heron's formula first needs the half sum `s`.
+5. The area is the square root of `s(s-a)(s-b)(s-c)`.
+6. `Math.sqrt()` gives the square root and needs no import.
+7. All three methods share one name and one return type.
+8. The argument count decides the method at compile time.
+9. So one name replaces `areaCircle`, `areaRect` and `areaTriangle`.
+10. Without an exact match, Java tries type promotion first.
+
+```java
+double area(double r) { return 3.14159 * r * r; }    // circle
+double area(double l, double b) { return l * b; }    // rectangle
+double s = (a + b + c) / 2;                          // Heron's half sum
+ar.area(5);   ar.area(8, 6);                         // compiler picks
+```
 
 ### Syntax
 ```java
-double area(double r) { }
-double area(double length, double breadth) { }
+double area(double r) { }    double area(double length, double breadth) { }
 ```
 
 ### Program
@@ -627,35 +606,34 @@ Area of rectangle = 48.0
 Area of triangle = 6.0
 ```
 
-### Conclusion
-The number of arguments decides which `area()` runs, so one method name handles
-three shapes.
-
 ---
 
 ## Q14. Illustrate with an example program to pass objects as arguments. [Dec2024/Jan2025 Q.4a; BCS306A11 Q.4a]
 
 ### Definition
-A method can take an object as a parameter, just like a simple variable. What is
-copied is the reference of the object, so the method works on the same object
-that the caller created.
+A method can take an object as a parameter. What is copied is the reference (the address of the object). So the method works on the same object as the caller.
 
 ### Points
-1. The parameter type is the class name, for example `boolean isSame(Box other)`.
-2. Only the reference is copied, not the whole object. Copying the object would be expensive.
-3. Because the reference points to the same object, changes made to the fields inside the method are seen by the caller.
-4. Reassigning the parameter to a new object inside the method does not change the caller's variable.
-5. A method can take more than one object and compare them.
-6. A method can also return an object. The return type is then the class name.
-7. In the program `isSame()` compares the volumes of two `Box` objects and returns a `boolean`.
-8. `bigger()` returns the object with the larger volume, so the method returns a reference to an object.
-9. `this` is used for the calling object and `other` for the parameter object, which keeps the code readable.
-10. This idea is used for linked lists and trees, where one object holds a reference to another object of the same class.
+1. The parameter type is the class name, such as `Box other`.
+2. Only the reference is copied, not the whole object.
+3. Changes to fields inside the method are seen by the caller.
+4. Pointing the parameter at a new object changes nothing outside.
+5. A method can take two objects and compare them.
+6. A method can also return an object of the class.
+7. `isSame()` compares the volumes of two `Box` objects.
+8. `bigger()` returns the object with the larger volume.
+9. `this` means the calling object and `other` means the parameter.
+10. Linked lists and trees use this idea for their nodes.
+
+```java
+boolean isSame(Box other) { return this.volume() == other.volume(); }
+Box bigger(Box other) { return this.volume() >= other.volume() ? this : other; }
+System.out.println(b1.isSame(b2));      // object as argument
+```
 
 ### Syntax
 ```java
 returnType methodName(ClassName other) { }
-ClassName methodName(ClassName other) { return this; }
 ```
 
 ### Program
@@ -669,36 +647,34 @@ b1 and b2 have same volume: true
 Bigger box volume = 120.0
 ```
 
-### Conclusion
-Passing an object passes its reference, so the method can read and change the
-same object the caller holds.
-
 ---
 
 ## Q15. Define class. Explain call by value and call by reference with an example program. [Dec2025/Jan2026 Q.4a; ModelSet1 Q.4a]
 
 ### Definition
-A class is a blueprint for objects. Java always passes arguments by value, which
-means a copy of the variable is given to the method. When that variable is an
-object, the copy is a copy of the reference, so the method can change the object
-but not the caller's reference.
+A class is a blueprint for objects. Java always passes arguments by value, so the method gets a copy. For an object the copy is a reference, so the object can change.
 
 ### Points
-1. A class groups data and methods. An object is created from it with `new`.
-2. Call by value: the method receives a copy of the actual value, so changing the copy does not touch the original.
-3. Call by value is used for all primitive types such as `int`, `double`, `char` and `boolean`.
-4. In the program `changePrimitive(a)` makes `x = 110` inside the method, but `a` is still 10 after the call.
-5. Call by reference in the C sense does not exist in Java. There is no `&` operator and no pointer.
-6. For an object, the reference is copied. Now the caller and the method both point to one object.
-7. `changeObject(num)` changes `n.value`, and the caller sees 110 because it is the same object.
-8. `reassign(num)` makes `n` point to a new `Number(999)`. The caller's `num` still points to the old object, so it prints 110.
-9. So Java is pass by value of the reference. The contents of the object can change, the reference cannot.
-10. Arrays behave like objects. A method can change the elements, but it cannot make the caller's array name point elsewhere.
+1. A class groups data and methods, and `new` makes objects.
+2. Call by value: the method gets a copy of the value.
+3. Primitive types such as `int` and `char` are always copied.
+4. `changePrimitive(a)` changes only its copy, so `a` stays 10.
+5. Java has no `&` operator and no pointers.
+6. For an object, the copied value is a reference.
+7. `changeObject(num)` changes `n.value`, and the caller sees 110.
+8. `reassign(num)` points the copy elsewhere, so the caller is unchanged.
+9. So Java is pass by value, even for objects.
+10. Arrays act like objects: elements can change, the name cannot.
+
+```java
+static void changePrimitive(int x) { x = x + 100; }               // copy only
+static void changeObject(Number n) { n.value = n.value + 100; }   // same object
+changePrimitive(a);   changeObject(num);
+```
 
 ### Syntax
 ```java
-static void changePrimitive(int x) { x = x + 100; }
-static void changeObject(Number n) { n.value = n.value + 100; }
+static void methodName(int x) { }    static void methodName(ClassName n) { }
 ```
 
 ### Program
@@ -712,37 +688,35 @@ After changeObject, value = 110
 After reassign, value = 110
 ```
 
-### Conclusion
-Java is always call by value. For objects the value is a reference, so the object
-changes but the caller's reference does not.
-
 ---
 
 ## Q16. Define Recursion. Write a recursive program to find factorial. [Dec2025/Jan2026 Q.3b]
 
 ### Definition
-Recursion is a technique in which a method calls itself to solve a smaller
-version of the same problem. Every recursive method needs a base case that stops
-the calls, and a recursive case that moves closer to that base case.
+Recursion is a method that calls itself on a smaller input. Every recursive method needs a base case (the stop point) and a recursive case. Factorial of n is n times the factorial of n minus one.
 
 ### Points
-1. A recursive method must have a base case, otherwise the calls never stop.
-2. Factorial is defined as `n! = n * (n-1)!`, and `0! = 1! = 1`. So the base case is `n == 0` or `n == 1`.
-3. Each call is placed on the call stack with its own copy of the parameter and local variables.
-4. When the base case returns, the stack unwinds and the multiplications happen from the bottom up.
-5. `fact(5)` calls `fact(4)`, which calls `fact(3)`, and so on until `fact(1)` returns 1.
-6. Then 2*1, 3*2, 4*6 and 5*24 give 120.
-7. Recursion keeps the code short and close to the mathematical definition.
-8. The cost is memory, because every pending call holds a stack frame.
-9. If the base case is missing or the input is too large, a `StackOverflowError` is thrown.
-10. `long` is used for the return type, because factorial grows very fast and `int` overflows after 12!.
+1. A recursive method needs a base case, or it never stops.
+2. So `n!` is `n` times `(n-1)!`.
+3. The base case returns 1 for 0 and 1.
+4. Each call keeps its own parameter on the call stack.
+5. The stack unwinds when the base case returns 1.
+6. `fact(5)` calls `fact(4)`, then `fact(3)`, down to `fact(1)`.
+7. Then 2*1, 3*2, 4*6 and 5*24 give 120.
+8. The code stays short and close to the maths.
+9. Every waiting call uses memory on the stack.
+10. A missing base case throws `StackOverflowError`, so use `long`.
+
+```java
+static long fact(int n) {
+    if (n <= 1) return 1;          // base case
+    return n * fact(n - 1);        // recursive case
+}
+```
 
 ### Syntax
 ```java
-static long fact(int n) {
-    if (n == 0 || n == 1) return 1;   // base case
-    return n * fact(n - 1);           // recursive case
-}
+static long fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); }
 ```
 
 ### Program
@@ -768,41 +742,37 @@ public class RecursionFactorial {
 ```
 Factorial of 1 = 1 ... Factorial of 6 = 720
 ```
-Note: the inventory records this output in shortened form. The loop prints one
-line for each value from 1 to 6.
-
-### Conclusion
-Recursion solves factorial by breaking it into `n * (n-1)!` and stops at the base
-case 1.
 
 ---
 
 ## Q17. Define recursion. Write a recursive program to find nth Fibonacci number. [ModelSet1 Q.3b]
 
 ### Definition
-Recursion is a method calling itself on a smaller input. The nth Fibonacci number
-is the sum of the two numbers before it, so `fib(n) = fib(n-1) + fib(n-2)`, with
-`fib(0) = 0` and `fib(1) = 1`.
+Recursion is a method calling itself on a smaller input. The nth Fibonacci number is the sum of the two before it. So `fib(n) = fib(n-1) + fib(n-2)`, and `fib(0) = 0`, `fib(1) = 1`.
 
 ### Points
-1. Two base cases are needed here, because the series starts with two fixed values.
-2. `fib(0) = 0` and `fib(1) = 1`. Every other value is the sum of the two before it.
-3. The method makes two recursive calls, so the calls form a tree and not a straight line.
-4. `fib(4)` calls `fib(3)` and `fib(2)`, and each of those calls two more.
-5. This repeats work. `fib(2)` is computed again and again, so the time grows very fast.
-6. The time complexity is about O(2^n), which is why plain recursion is slow for large n.
-7. A simple loop does the same job in O(n) time and is used when the whole series is needed.
-8. Recursion is still useful, because the code matches the definition in one line.
-9. Memory use is O(n), because of the depth of the call stack.
-10. The values grow quickly, so `int` is fine only for small n. `long` or `BigInteger` is needed for bigger values.
+1. Two base cases are needed, since the series has two starts.
+2. `fib(0) = 0` and `fib(1) = 1` stop the calls.
+3. Each other value is the sum of the two before it.
+4. Two recursive calls make a tree, not a straight line.
+5. `fib(4)` calls `fib(3)` and `fib(2)`, and each calls more.
+6. The same small sums are computed again and again.
+7. So the time grows about as O(2^n), which is slow.
+8. A simple loop does the same job in O(n) time.
+9. Memory use is O(n), because of the call stack depth.
+10. `int` is fine only for small n, so use `long`.
+
+```java
+static int fib(int n) {
+    if (n == 0) return 0;               // base case 1
+    if (n == 1) return 1;               // base case 2
+    return fib(n - 1) + fib(n - 2);     // two calls
+}
+```
 
 ### Syntax
 ```java
-static int fib(int n) {
-    if (n == 0) return 0;
-    if (n == 1) return 1;
-    return fib(n - 1) + fib(n - 2);
-}
+static int fib(int n) { return (n < 2) ? n : fib(n - 1) + fib(n - 2); }
 ```
 
 ### Program
@@ -833,37 +803,35 @@ Fibonacci series: 0 1 1 2 3 5 8 13 21 34
 fib(8) = 21
 ```
 
-### Conclusion
-The recursive Fibonacci method is short and correct but slow, because it solves
-the same small problems many times.
-
 ---
 
 ## Q18. Explain different access specifiers in Java with example program. [Dec2024/Jan2025 Q.4b; June/July2025 Q.3a; ModelSet1 Q.3c]
 
 ### Definition
-Access specifiers, also called access modifiers, decide which part of a program
-can see and use a class, a variable, a constructor or a method. Java has four:
-`private`, default (no keyword), `protected` and `public`.
+Access specifiers control who sees a member. Java has four: `private`, default, `protected` and `public`. Default means no keyword, and it stays inside one package (a class group).
 
 ### Points
-1. `private`: visible only inside the same class. This is the strictest level, used for data hiding.
-2. default: written by writing no modifier at all. Visible only inside the same package.
-3. `protected`: visible inside the same package and also inside subclasses in other packages.
-4. `public`: visible everywhere. This is the loosest level.
-5. A top level class can be only `public` or default. `private` and `protected` are not allowed on a top level class.
+1. `private` works only inside the same class and is the strictest.
+2. Default (no keyword) works only inside the same package.
+3. `protected` adds subclasses in other packages.
+4. `public` works everywhere and is the loosest level.
+5. A top level class can be only `public` or default.
 6. Members inside a class can use all four levels.
-7. A `private` member cannot be used even by a subclass. That is the main difference from `protected`.
-8. `private` data is normally reached through `public` getter and setter methods. This is encapsulation.
-9. The order from narrow to wide is `private`, default, `protected`, `public`.
-10. In the program the `private` field can be printed only by `showAll()`, which is inside the class. A line printing it from `main()` would not compile.
+7. A `private` member is hidden even from a subclass.
+8. Getter and setter methods give safe access to private data.
+9. Narrow to wide: private, default, protected, public.
+10. In the program `showAll()` prints the private field from inside.
+
+```java
+private int pri = 4;        // same class only
+int def = 3;                // same package
+protected int pro = 2;      // package and subclasses
+public int pub = 1;         // everywhere
+```
 
 ### Syntax
 ```java
-private int a;      // same class only
-int b;              // default, same package
-protected int c;    // package plus subclasses
-public int d;       // everywhere
+private int a;    int b;    protected int c;    public int d;
 ```
 
 ### Program
@@ -901,36 +869,34 @@ default = 3
 Inside same class: 1 2 3 4
 ```
 
-### Conclusion
-`private` protects data, default and `protected` open it to the package, and
-`public` opens it to the whole program.
-
 ---
 
 ## Q19. List the different uses of final and demonstrate each with the help of code snippets. [Dec2024/Jan2025 Q.6b]
 
 ### Definition
-`final` is a keyword that means "cannot be changed". It can be used in four
-places: a variable, a method, a class and a method parameter, and each use stops
-a different kind of change.
+`final` is a keyword that means "cannot be changed". It can mark a variable, a method, a class or a parameter. Each use blocks a different kind of change.
 
 ### Points
-1. `final` variable: once a value is assigned it cannot be assigned again, so it becomes a constant.
-2. A `final` local variable must be given a value before it is used, for example `final int MAX = 100;`.
-3. A `final` instance variable must be assigned in the declaration or in every constructor.
-4. `final` method: a subclass cannot override it. It can still be inherited and called.
-5. `final` class: no class can extend it. `String` and `Integer` are final for this reason.
-6. `final` parameter: the method cannot give a new value to the parameter.
-7. `static final`: one copy for the class and the value never changes. Used for constants such as `PI`.
-8. `final` on an object reference stops the reference from pointing to another object, but the fields of that object can still change.
-9. `final` gives safety, because a value or a behaviour cannot be changed by mistake.
-10. `final` also helps the compiler and the JVM, because the value or the method is known and fixed.
+1. `final` variable: once a value is given, it cannot change.
+2. A final local variable needs a value before use.
+3. A final field is set at declaration or in a constructor.
+4. `final` method: a subclass cannot override it.
+5. `final` class: no other class can extend it.
+6. `String` and `Integer` are final for safety.
+7. `final` parameter: the method cannot give it a new value.
+8. `static final` is one class level constant, such as `PI`.
+9. A final reference cannot move, but its object's fields can change.
+10. Fixed values also help the compiler and the JVM.
+
+```java
+final int MAX = 100;                 // constant
+final void show() { }                // cannot be overridden
+final class Locked { }               // cannot be extended
+```
 
 ### Syntax
 ```java
-final int MAX = 100;
-final void show() { }
-final class Locked { }
+final int MAX = 100;    final void methodName() { }    final class ClassName { }
 ```
 
 ### Program
@@ -944,35 +910,34 @@ final method called, cannot be overridden
 final class used, cannot be extended
 ```
 
-### Conclusion
-`final` locks a value, a method or a whole class, and the program shows each of
-these uses in one file.
-
 ---
 
 ## Q20. Explain with a java code snippet how inheritance can be prevented? [June/July2025-Makeup Q.5b]
 
 ### Definition
-Inheritance is prevented by marking the class as `final`. A `final` class cannot
-be extended by any other class, and if a subclass is written anyway, the compiler
-reports an error.
+Inheritance is prevented by marking the class as `final`. A final class cannot be extended by any other class. If a subclass is written anyway, the compiler reports an error.
 
 ### Points
-1. The keyword `final` before `class` closes the whole class for inheritance.
-2. The general form is `final class FinalClass { }`.
-3. A class that tries `class Child extends FinalClass` gets a compile error: cannot inherit from final FinalClass.
-4. Objects of a final class can still be created and used in the normal way.
-5. A final class can still extend another class. Only the role of parent is stopped.
-6. Every method of a final class becomes effectively final, because no subclass can override it.
-7. A second way is a `final` method. The class can be extended, but that one method cannot be overridden.
-8. A class with only `private` constructors also cannot be extended, because a subclass cannot call `super()`.
-9. A class with only static members is often made final, to show that it is only a utility class.
-10. The reason to use final is security and fixed behaviour. `String` and the wrapper classes are final for the same reason.
+1. `final` before `class` closes the whole class.
+2. The general form is `final class ClassName { }`.
+3. `class Child extends ClassName` then fails to compile.
+4. Objects of a final class can still be created and used.
+5. A final class can still extend another class itself.
+6. All its methods become effectively final, because no one can override.
+7. A `final` method is a second way: the class stays open.
+8. Only `private` constructors also block extension, because `super()` fails.
+9. Utility classes with only static members are often final.
+10. `String` and the wrapper classes are final for safety.
+
+```java
+final class Locked { }              // cannot be a parent
+// class Child extends Locked { }   // compile error
+Locked l = new Locked();            // objects still work
+```
 
 ### Syntax
 ```java
-final class ClassName { }
-// class Child extends ClassName { }   // compile error
+final class ClassName { }    // class Child extends ClassName { } fails
 ```
 
 ### Program
@@ -982,42 +947,36 @@ Program: `programs/Q20/PreventInheritance.java`
 ```
 class marked final cannot be extended; compile error shown in comment
 ```
-Note: the inventory records the result in this form. The program itself prints
-its two messages, and the compile error appears when the commented `extends` line
-is uncommented.
-
-### Conclusion
-`final` on a class stops inheritance completely, and `final` on a method stops
-only overriding.
 
 ---
 
 ## Q21. Define interface. With suitable program explain nested interface in java. [Dec2025/Jan2026 Q.5b]
 
 ### Definition
-An interface is a reference type that holds constants and abstract methods, and
-it says what a class must do without saying how. An interface written inside
-another class or interface is called a nested interface, and it is used with the
-outer name, for example `Outer.Greeting`.
+An interface is a reference type with constants and abstract methods. It says what a class must do, not how. An interface inside another type is nested, and it is used as `Outer.Greeting`.
 
 ### Points
-1. An interface is declared with the keyword `interface`. Its methods are `public` and `abstract` by default.
-2. All variables in an interface are `public static final`, even when the keywords are not written.
-3. A class `implements` an interface and must give bodies for all its methods.
-4. A nested interface is declared inside a class or inside another interface.
-5. It is used as `Outer.Greeting`, so the name is qualified by the outer type.
-6. A nested interface is implicitly `static`, so it can be used without an object of the outer class.
-7. It can be `public`, `protected`, `private` or default, which lets the outer class keep it hidden.
-8. A class implements it with `class GreetImpl implements Outer.Greeting`.
-9. A class can implement several interfaces at once, which gives multiple inheritance of type.
-10. A nested interface is different from an inner class. A `static` nested class needs no outer object, while an inner class needs `outer.new Inner()`.
+1. The keyword `interface` declares it, and its methods are abstract.
+2. All interface variables are `public static final`.
+3. A class `implements` the interface and gives every method a body.
+4. A nested interface sits inside a class or another interface.
+5. Its full name is `Outer.Greeting`, with the outer name first.
+6. A nested interface is implicitly `static`, so no object is needed.
+7. It can be `public`, `protected`, `private` or default.
+8. `class GreetImpl implements Outer.Greeting` uses it.
+9. One class can implement several interfaces at once.
+10. An inner class needs `outer.new Inner()`; a static one does not.
+
+```java
+class Outer {
+    interface Greeting { void greet(); }        // nested interface
+}
+class Impl implements Outer.Greeting { public void greet() { } }
+```
 
 ### Syntax
 ```java
-class Outer {
-    interface Greeting { void greet(); }   // nested interface
-}
-class Impl implements Outer.Greeting { public void greet() { } }
+class Outer { interface Inner { void methodName(); } }
 ```
 
 ### Program
@@ -1027,39 +986,35 @@ Program: `programs/Q21/NestedInnerClasses.java`
 ```
 nested interface method implemented
 ```
-Note: the inventory records the output in this summary form. The exact strings
-printed are visible in the program source.
-
-### Conclusion
-A nested interface groups a small contract inside the class that owns it, and
-another class implements it as `Outer.Greeting`.
 
 ---
 
 ## Q22. Design a stack class to hold maximum of N numbers with a constructor, push, POP and Display methods. [June/July2024 Q.3b; Dec2024/Jan2025 Q.3a; June/July2025 Q.4b; June/July2025-Makeup Q.3c; Dec2025/Jan2026 Q.4b]
 
 ### Definition
-A stack is a linear structure that follows LIFO, last in first out. Only the top
-element can be removed. The `Stack` class keeps an `int` array of size N, a `top`
-index, and the methods push, pop and display.
+Stacks use LIFO. LIFO means last in, first out. The class keeps an `int` array and a `top` index.
 
 ### Points
-1. The constructor `Stack(int n)` decides the maximum size. It creates the array and sets `top = -1`.
-2. `top = -1` means the stack is empty, so the first element goes to index 0.
-3. `push(value)` first checks for overflow, that is `top == data.length - 1`.
-4. If there is space, `top` is increased and the value is stored at `data[top]`.
-5. `pop()` first checks for underflow, that is `top == -1`, and returns -1 with a message.
-6. Otherwise it returns `data[top]` and then decreases `top`.
-7. `display()` prints from `top` down to 0, so the top element appears first.
-8. The array and `top` are `private`, so outside code cannot break the stack. This is encapsulation.
-9. The size is fixed at creation, so the stack cannot grow. A growable version uses an `ArrayList` or copies into a bigger array.
-10. push, pop and peek take O(1) time, while display takes O(n) time.
+1. The constructor `Stack(int n)` sets the size and `top = -1`.
+2. An empty stack keeps `top` at -1.
+3. `push()` checks overflow first, that is `top == data.length - 1`.
+4. Then it raises `top` and stores the value.
+5. `pop()` checks underflow, that is `top == -1`.
+6. Otherwise it returns `data[top]` and lowers `top`.
+7. `display()` prints from `top` down to 0.
+8. `private` fields stop outside code from breaking the stack.
+9. The size is fixed, so a growable stack needs an `ArrayList`.
+10. Push and pop take O(1) time, and display takes O(n).
 
-### Syntax
 ```java
 Stack(int n) { data = new int[n]; top = -1; }
 void push(int v) { data[++top] = v; }
 int pop() { return data[top--]; }
+```
+
+### Syntax
+```java
+Stack(int n) { data = new int[n]; top = -1; }    int pop() { return data[top--]; }
 ```
 
 ### Program
@@ -1069,9 +1024,3 @@ Program: `programs/Q22/StackDemo.java`
 ```
 push/pop/display stack trace
 ```
-Note: the inventory records the output in this summary form. The program prints
-one line for each push, then the display, then the popped values.
-
-### Conclusion
-A fixed size array with a `top` index gives a clean stack in O(1) time for push
-and pop.

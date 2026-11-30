@@ -10,31 +10,32 @@ Questions from this paper that belong to Module 4, with full answers.
 *June/July 2024, Q.7(b), 7 marks.*
 
 ### Definition
-A **multiple catch** block is a single try followed by two or more catch
-clauses, where each clause handles a different exception type.
+A **multiple catch** block is one try with two or more catch clauses. Each clause
+handles a different exception type.
 
 ### Points
-1. One try can have any number of catch blocks.
-2. When an exception is thrown, Java checks the catch clauses **top to bottom**
-   and runs the first one whose type matches.
-3. Only one catch block runs. The remaining catches are skipped.
-4. Order matters. A specific exception must come before its superclass.
-   Writing `catch (Exception e)` first makes the later blocks unreachable and
-   the compiler reports an error.
-5. A final `catch (Exception e)` acts as a safety net for anything not listed.
-6. If the exception type does not match any catch, it propagates to the caller.
+1. One try block can have any number of catch blocks.
+2. Java checks the catch clauses from top to bottom.
+3. The first matching clause runs and the rest are skipped.
+4. Only one catch block runs for one exception.
+5. A specific exception must come before its parent class.
+6. If `catch (Exception e)` comes first, the code will not compile.
+7. A final `catch (Exception e)` works as a safety net.
+8. If nothing matches, the exception goes to the caller.
+
+```java
+try {
+    int a = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("math error");
+} catch (Exception e) {
+    System.out.println("other error");
+}
+```
 
 ### Syntax
 ```java
-try {
-    // code
-} catch (ExceptionType1 e1) {
-    // handler 1
-} catch (ExceptionType2 e2) {
-    // handler 2
-} catch (Exception e) {
-    // last resort
-}
+try { statements; } catch (Type1 e) { handler1; } catch (Type2 e) { handler2; }
 ```
 
 ### Program (`programs/Q06/MultipleCatchDemo.java`)
@@ -76,8 +77,8 @@ ArrayIndexOutOfBoundsException: bad index 5
 ```
 
 ### Conclusion
-Multiple catch blocks let one try handle several different failures, each with
-its own message, and only the first matching block runs.
+Multiple catch blocks let one try handle several failures. Each block prints its
+own message, and only the first match runs.
 
 ---
 
@@ -89,25 +90,29 @@ its own message, and only the first matching block runs.
 
 ### Definition
 `LessMarksException` is a user defined checked exception. It is raised when the
-valuator enters marks between 30 and 34, because that range needs revaluation.
+valuator enters marks between 30 and 34. That range needs revaluation.
 
 ### Points
 1. The class extends `Exception`, so it is checked.
-2. The constructor takes the message and passes it to `super`.
-3. The condition uses `marks >= 30 && marks <= 34`, which is the closed range
-   [30-34].
-4. Marks below 30 are a plain fail, marks above 34 are a plain pass, so the
-   exception is only for the borderline band.
-5. The method declares `throws LessMarksException`.
-6. The caller catches it and prints the reason.
-7. Using a loop lets us test several values in one run.
+2. The constructor takes the message and calls `super`.
+3. The condition is `marks >= 30 && marks <= 34`.
+4. That condition is the closed range [30-34].
+5. Marks below 30 are a plain fail.
+6. Marks above 34 are a plain pass.
+7. The method declares `throws LessMarksException` in its header.
+8. The caller catches it and prints the reason.
+9. A loop lets us test several values in one run.
 
-### Syntax
 ```java
 class LessMarksException extends Exception {
     LessMarksException(String msg) { super(msg); }
 }
-if (marks >= 30 && marks <= 34) throw new LessMarksException("...");
+if (marks >= 30 && marks <= 34) throw new LessMarksException("needs revaluation");
+```
+
+### Syntax
+```java
+void check(int marks) throws LessMarksException { if (marks >= 30 && marks <= 34) throw new LessMarksException("msg"); }
 ```
 
 ### Program (`programs/Q19/LessMarksDemo.java`)
@@ -147,8 +152,8 @@ Marks 25: fail
 ```
 
 ### Conclusion
-The exception fires only for the 30 to 34 band and the other values take their
-normal path.
+The exception fires only for the 30 to 34 band. Other values take their normal
+path.
 
 ---
 
@@ -158,36 +163,32 @@ normal path.
 
 *June/July 2024, Q.8(b), 7 marks.*
 
-The printed line in the paper is damaged in the scan and reads "is Null Pointer
-Exception and its cause Arithmetic Exception". The topic is clearly these two
-built in exceptions.
-
 ### Definition
-- **NullPointerException**: thrown when you try to use an object reference that
-  holds `null`.
-- **ArithmeticException**: thrown when an illegal arithmetic operation is done,
-  such as integer division by zero.
+A **NullPointerException** happens when we use a reference that holds `null`. An
+**ArithmeticException** happens when an integer is divided by zero. Both are
+unchecked exceptions.
 
-### Points on NullPointerException
-1. It is a `RuntimeException`, so it is unchecked.
-2. It occurs when a method is called on null, a field is read from null, or an
-   array of a null reference is used.
-3. Common causes: a variable never assigned, a method that returned null, a
-   wrong field name in a lookup.
-4. Fix: check for null before use, or initialize the reference.
+### Points
+1. **NullPointerException** is unchecked, a child of `RuntimeException`.
+2. It happens when a method is called on `null`.
+3. It also happens when a field is read from `null`.
+4. Fix: check for null before use, or initialize it.
+5. **ArithmeticException** is also unchecked.
+6. Integer division by zero causes it, as in `10 / 0`.
+7. Floating point division by zero gives `Infinity`, not an exception.
+8. The modulus operator `%` with zero also throws it.
+9. Fix: check the divisor before dividing.
 
-### Points on ArithmeticException
-1. Also unchecked.
-2. Integer division by zero causes it. `10 / 0` fails.
-3. Floating point division by zero does **not** throw. It gives `Infinity` or
-   `NaN`.
-4. The modulus operator `%` with zero also throws it.
-5. Fix: check the divisor before dividing.
+```java
+String s = null;
+try { System.out.println(s.length()); } catch (NullPointerException e) { System.out.println("null object"); }
+try { System.out.println(10 / 0); } catch (ArithmeticException e) { System.out.println("divide by zero"); }
+```
 
 ### Syntax
 ```java
-try { int q = a / b; } catch (ArithmeticException e) { }
-try { s.length(); } catch (NullPointerException e) { }
+try { object.methodName(); } catch (NullPointerException e) { handler; }
+try { int result = number / divisor; } catch (ArithmeticException e) { handler; }
 ```
 
 ### Program (`programs/Q15/NullArithmeticDemo.java`)
@@ -222,9 +223,8 @@ program continues
 ```
 
 ### Conclusion
-NullPointerException means "you used nothing as if it were an object" and
-ArithmeticException means "you divided an integer by zero". Both are unchecked
-and both are easy to catch.
+NullPointerException means we used nothing as an object. ArithmeticException means
+we divided an integer by zero. Both are unchecked and easy to catch.
 
 ---
 
@@ -235,26 +235,29 @@ and both are easy to catch.
 *June/July 2024, Q.8(c), 7 marks.*
 
 ### Definition
-A number is a negative odd number when it is less than zero and its remainder
-on division by 2 is not zero, for example -3, -7, -11. The program rejects such
-numbers with a custom exception.
+A negative odd number is below zero and not divisible by 2. Examples are -3, -7
+and -11. The program rejects such numbers with a custom exception.
 
 ### Points
-1. Condition: `n < 0 && n % 2 != 0`.
-2. In Java, `-3 % 2` gives `-1`, which is not zero, so the test works for
-   negative values also.
-3. The custom class `NegativeOddException` extends `Exception`.
-4. The message is built inside the constructor from the number.
-5. Negative even numbers such as -8 and positive numbers are accepted.
-6. The loop tests several values and each one is guarded by its own try-catch,
-   so one rejection does not stop the rest.
+1. The condition is `n < 0 && n % 2 != 0`.
+2. In Java, `-3 % 2` gives `-1`, which is not zero.
+3. So the same test works for negative values.
+4. `NegativeOddException` extends `Exception`, so it is checked.
+5. The message is built inside the constructor from the number.
+6. Negative even numbers like -8 are accepted.
+7. Positive numbers are also accepted.
+8. Each value has its own try-catch, so the loop continues.
+
+```java
+class NegativeOddException extends Exception {
+    NegativeOddException(int n) { super(n + " is negative odd"); }
+}
+if (n < 0 && n % 2 != 0) throw new NegativeOddException(n);
+```
 
 ### Syntax
 ```java
-class NegativeOddException extends Exception {
-    NegativeOddException(int n) { super(n + " is a negative odd number"); }
-}
-if (n < 0 && n % 2 != 0) throw new NegativeOddException(n);
+class NegativeOddException extends Exception { NegativeOddException(int n) { super("message"); } }
 ```
 
 ### Program (`programs/Q20/NegativeOddDemo.java`)
@@ -292,8 +295,8 @@ Caught: -3 is a negative odd number
 ```
 
 ### Conclusion
-The custom exception cleanly separates "value not allowed" from "value fine",
-and the loop keeps running after the rejection.
+The custom exception separates a bad value from a good one. The loop keeps running
+after each rejection.
 
 ---
 
@@ -304,24 +307,30 @@ and the loop keeps running after the rejection.
 *June/July 2024, Q.9(b), 8 marks.*
 
 ### Definition
-The program creates four thread objects. Each one sleeps for 500 ms and then
-prints its own name followed by the words "Before Quitting".
+The program creates four thread objects. Each one sleeps for 500 milliseconds.
+Then it prints its name and the words "Before Quitting".
 
 ### Points
-1. The thread name is passed through `super(name)` in the constructor.
-2. `Thread.sleep(500)` pauses the thread for 500 milliseconds, which is half a
-   second.
-3. `sleep()` throws `InterruptedException`, so it is kept inside try-catch.
-4. All four threads start almost together, so all four wake up almost together
-   and the print order is not fixed.
-5. An array of threads keeps the code short and lets us join them in a loop.
-6. `join()` makes main wait, so "All four threads have quit" is always the last
-   line.
+1. The thread name is passed through `super(name)`.
+2. `Thread.sleep(500)` pauses the thread for half a second.
+3. `sleep()` throws `InterruptedException`, so it sits in try-catch.
+4. All four threads start almost together.
+5. So all four wake almost together and the order varies.
+6. An array of threads keeps the code short.
+7. `join()` in a loop makes `main` wait for all four.
+
+```java
+class T extends Thread {
+    public void run() { try { Thread.sleep(500); } catch (InterruptedException e) { }
+        System.out.println(getName() + " Before Quitting"); }
+}
+new T().start();
+```
 
 ### Syntax
 ```java
-Thread.sleep(500);                 // pause 500 ms
-getName();                         // thread name
+try { Thread.sleep(500); } catch (InterruptedException e) { }
+threadObject.start();
 ```
 
 ### Program (`programs/Q33/FourThreadsSleep.java`)
@@ -359,12 +368,8 @@ Thread-1 Before Quitting
 All four threads have quit
 ```
 
-The order of the four lines is different in each run, because all four threads
-sleep for the same time and wake up together.
-
 ### Conclusion
-Four threads, 500 ms of sleep each, and each one prints its name just before it
-quits.
+Four threads sleep for 500 ms each. Each one prints its name just before it quits.
 
 ---
 
@@ -375,35 +380,34 @@ quits.
 *June/July 2024, Q.9(a), 6 marks.*
 
 ### Definition
-The `Thread` class in `java.lang` provides methods to create, control and
-inspect a thread. Most of them are called on a `Thread` object, and a few are
-static and act on the currently running thread.
+The `Thread` class in `java.lang` has methods to create, control and inspect a
+thread. Most are called on a thread object. A few are static and act on the
+current thread.
 
 ### Points
-| Method | What it does |
-|---|---|
-| `start()` | Starts the thread, JVM calls `run()` in a new stack |
-| `run()` | Holds the work of the thread, must be overridden |
-| `sleep(long ms)` | Pauses the current thread for the given time (static) |
-| `join()` | Waits for the thread to die |
-| `join(long ms)` | Waits at most the given time |
-| `isAlive()` | Returns true if the thread has started and not yet finished |
-| `getName()` / `setName()` | Read or change the thread name |
-| `getPriority()` / `setPriority(int)` | Read or change priority, 1 to 10 |
-| `currentThread()` | Static, returns the running thread object |
-| `getId()` | Returns the unique id of the thread |
-| `getState()` | Returns the state, for example NEW, RUNNABLE, TERMINATED |
-| `yield()` | Hints the scheduler to give the CPU to another thread |
-| `interrupt()` | Interrupts a sleeping or waiting thread |
-| `isDaemon()` / `setDaemon()` | Read or set the daemon flag |
-| `isInterrupted()` | Tests the interrupt flag |
-| `setDaemon`, `suspend`, `resume`, `stop` | Older methods, `suspend`, `resume` and `stop` are deprecated |
+1. `start()` starts the thread and the JVM calls `run()`.
+2. `run()` holds the work of the thread.
+3. `sleep(long ms)` pauses the current thread for that time.
+4. `join()` waits until the thread dies.
+5. `isAlive()` is true while the thread runs.
+6. `getName()` and `setName()` read or change the name.
+7. `getPriority()` and `setPriority(int)` handle priority, 1 to 10.
+8. `currentThread()` returns the running thread object.
+9. `getState()` returns NEW, RUNNABLE, TERMINATED and so on.
+10. `yield()` gives the CPU away, `interrupt()` wakes a sleeping thread.
+
+```java
+Thread t = new Thread(() -> System.out.println("work"));
+t.start();
+System.out.println(t.getName() + " " + t.isAlive());
+t.join();
+System.out.println(t.isAlive());
+```
 
 ### Syntax
 ```java
-Thread t = new Thread(task, "Worker");
-t.start();  t.join();  t.isAlive();  t.getState();
-Thread.sleep(100);   Thread.currentThread().getName();
+threadObject.start(); threadObject.join();
+boolean alive = threadObject.isAlive();
 ```
 
 ### Program (`programs/Q37/ThreadMethodsDemo.java`)
@@ -458,11 +462,9 @@ isDaemon()      : false
 sleep() done, main ends
 ```
 
-The id 13 is the JVM's number for that thread and will differ on another run.
-
 ### Conclusion
-The Thread class has a method for every need: start it, name it, pause it, check
-it, wait for it and see its state.
+The Thread class has a method for every need. Start it, name it, pause it, check
+it, wait for it and read its state.
 
 ---
 
@@ -473,24 +475,29 @@ it, wait for it and see its state.
 *June/July 2024, Q.10(b), 8 marks.*
 
 ### Definition
-Four threads are created. Each thread generates a random number, prints it,
-sleeps for 800 milliseconds and then ends.
+Four threads are created here. Each thread makes a random number and prints it.
+Then it sleeps for 800 milliseconds and ends.
 
 ### Points
-1. `java.util.Random` is used to generate the number.
-2. `nextInt(100) + 1` gives a number from 1 to 100.
-3. Every thread creates its own `Random` object, so the numbers differ.
-4. `sleep(800)` pauses the thread after printing, then the thread quits
-   naturally when `run()` returns.
-5. A quitting line is printed after the sleep, so the delay is visible in the
-   output.
-6. The random values and the order of the lines change on every run.
+1. `java.util.Random` is used to make the number.
+2. `nextInt(100) + 1` gives a value from 1 to 100.
+3. Each thread creates its own `Random` object, so values differ.
+4. `sleep(800)` pauses the thread after printing.
+5. The thread quits by itself when `run()` returns.
+6. A quitting line after the sleep shows the delay.
+7. The numbers and the order change on every run.
+
+```java
+Random r = new Random();
+int n = r.nextInt(100) + 1;        // 1 to 100
+System.out.println("number " + n);
+Thread.sleep(800);                 // pause 800 ms
+```
 
 ### Syntax
 ```java
-Random r = new Random();
-int n = r.nextInt(100) + 1;
-Thread.sleep(800);
+int n = new Random().nextInt(100) + 1;
+try { Thread.sleep(800); } catch (InterruptedException e) { }
 ```
 
 ### Program (`programs/Q34/FourThreadsRandom.java`)
@@ -537,11 +544,9 @@ T3 quitting
 main ends
 ```
 
-The generated numbers will be different when you run it, since they are random.
-
 ### Conclusion
-Each thread prints one random number, waits 800 ms and quits, and the four
-numbers appear together before any quitting line.
+Each thread prints one random number, waits 800 ms and quits. The four numbers
+appear before any quitting line.
 
 ---
 
@@ -549,32 +554,35 @@ numbers appear together before any quitting line.
 
 ## Q.10(a) Explain isAlive() and join() methods of Thread with example code snippet.
 
-*June/July 2024, Q.10(a), 6 marks. Also BCS306A set 11, Q.9(b), 6 marks ("With syntax, explain the use of isAlive() and join() methods").*
+*June/July 2024, Q.10(a), 6 marks. Also BCS306A set 11, Q.9(b), 6 marks.*
 
 ### Definition
-- `isAlive()` tells whether a thread has started and is still running.
-- `join()` makes the calling thread wait until the other thread finishes.
+`isAlive()` tells whether a thread has started and is still running. `join()`
+makes the calling thread wait until another thread finishes.
 
 ### Points
-1. `final boolean isAlive()` returns `true` if the thread has been started and
-   has not yet terminated. Before `start()` it returns `false`.
-2. It is useful to check whether a child thread is still working.
-3. `final void join() throws InterruptedException` waits until that thread dies.
-4. `join(long ms)` waits at most the given number of milliseconds.
-5. `join()` is the standard way to stop main from finishing before its children.
-   If main ends early, the child may be cut off.
-6. `join()` throws `InterruptedException`, so it needs try-catch or a `throws`
-   clause.
-7. The name comes from the idea that the calling thread waits until the other
-   thread "joins" it.
-8. Typical use: start all threads, call `join()` on each, then print the final
-   summary.
+1. `isAlive()` returns `true` after `start()` and before the end.
+2. Before `start()` it returns `false`.
+3. It is useful to check whether a child is still working.
+4. `join()` waits until that thread dies.
+5. `join(long ms)` waits at most the given time.
+6. `join()` stops `main` from finishing before its children.
+7. `join()` throws `InterruptedException`, so it needs try-catch.
+8. Typical use: start all threads, then join each one.
+9. After the joins, print the final summary.
+
+```java
+Thread t = new Thread(() -> System.out.println("child"));
+t.start();
+System.out.println(t.isAlive());     // true
+t.join();
+System.out.println(t.isAlive());     // false
+```
 
 ### Syntax
 ```java
-final boolean isAlive();
-final void join() throws InterruptedException;
-final void join(long milliseconds) throws InterruptedException;
+boolean alive = threadObject.isAlive();
+threadObject.join();   // waits until it finishes
 ```
 
 ### Program (`programs/Q38/IsAliveJoinDemo.java`)
@@ -625,13 +633,9 @@ Two alive? false
 main thread exiting
 ```
 
-`isAlive()` is `true` right after `start()`. After the two `join()` calls it is
-`false`, because both threads have finished. The countdown order may differ
-between runs.
-
 ### Conclusion
-`isAlive()` answers "is it still running" and `join()` answers "wait until it is
-done", and together they keep main in step with its children.
+`isAlive()` answers "is it still running". `join()` answers "wait until it is
+done". Together they keep main in step.
 
 ---
 

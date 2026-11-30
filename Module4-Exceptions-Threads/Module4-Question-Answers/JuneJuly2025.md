@@ -7,37 +7,34 @@ Questions from this paper that belong to Module 4, with full answers.
 
 ## Q.7(b) Define an exception, with syntax explain all five keywords used in exception handling.
 
-*Dec2025/Jan2026, Q.7(c), 6 marks. Also June/July 2025, Q.7(b), 10 marks ("What is an exception? Explain the followings: (i) try (ii) catch (iii) throw (iv) throws (v) finally").*
+*Dec2025/Jan2026, Q.7(c), 6 marks. Also June/July 2025, Q.7(b), 10 marks.*
 
 ### Definition
-An exception is an abnormal event that occurs during program execution and
-disturbs the normal flow. It is represented as an object of a class derived from
-`Throwable`.
+An exception is an unusual event during program execution. It disturbs the normal
+flow of the program. In Java it is an object of a class under `Throwable`.
 
 ### Points
-1. `try` holds the code that may fail. It must be followed by catch or finally.
-2. `catch` receives the exception object and handles it. The parameter type
-   decides which exception it can catch.
-3. `throw` is used by the programmer to raise an exception on purpose. It takes
-   one object: `throw new ExceptionType("message");`
-4. `throws` is written in a method signature. It informs the caller that this
-   method may pass some exception upward.
-5. `finally` is the cleanup block. It runs in every case: normal exit, caught
-   exception, uncaught exception, even a `return`.
-6. `try` and `catch` go together in the method body. `throws` goes in the
-   declaration. `throw` goes inside a statement.
+1. `try` holds code that may fail.
+2. A `try` block needs a `catch` or a `finally`.
+3. `catch` receives the exception object and handles it.
+4. The catch parameter type decides what it can catch.
+5. `throw` raises an exception on purpose from inside a method.
+6. It takes one object: `throw new Type("message");`
+7. `throws` is written in the method header.
+8. It warns the caller about possible exceptions.
+9. `finally` is the cleanup block and it always runs.
+10. `finally` runs even after a `return` statement.
+
+```java
+static void check(int age) throws IllegalArgumentException {
+    if (age < 18) throw new IllegalArgumentException("too young");
+}
+try { check(15); } catch (IllegalArgumentException e) { System.out.println(e.getMessage()); }
+```
 
 ### Syntax
 ```java
-returnType methodName(params) throws ExceptionType {   // throws
-    try {                                              // try
-        if (bad) throw new ExceptionType("msg");        // throw
-    } catch (ExceptionType e) {                         // catch
-        // handle
-    } finally {                                         // finally
-        // cleanup
-    }
-}
+returnType method(params) throws ExceptionType { try { risky(); } catch (Type e) { handle(); } finally { cleanup(); } }
 ```
 
 ### Program (`programs/Q03/FiveKeywordsDemo.java`)
@@ -74,8 +71,8 @@ checked age 15
 ```
 
 ### Conclusion
-Five keywords, five jobs: try guards, catch handles, throw raises, throws
-warns, finally cleans up.
+Five keywords have five jobs. try guards, catch handles, throw raises, throws
+warns and finally cleans up.
 
 ---
 
@@ -85,44 +82,41 @@ warns, finally cleans up.
 
 *June/July 2025, Q.8(b), 10 marks.*
 
-Part (i) is answered here. Part (ii), access protection, belongs to the
-packages set.
-
 ### Definition
-Built in exceptions are the ready made exception classes supplied by the Java
-class library. They are grouped inside `java.lang` and the other standard
-packages.
+Built in exceptions are ready made exception classes from the Java library. They
+are grouped inside `java.lang` and other standard packages.
+
+Part (i) is answered here. Part (ii), access protection, belongs to the packages
+set.
 
 ### Points
-1. `java.lang` is imported automatically into every program, so its exception
-   classes need no import.
-2. The most general class is `Throwable`. Under it are `Exception` and `Error`.
-3. Most built in exceptions used in daily code are children of
-   `RuntimeException`, which is under `Exception`.
-4. **Unchecked (RuntimeException) list**: `ArithmeticException`,
-   `ArrayIndexOutOfBoundsException`, `ArrayStoreException`,
-   `ClassCastException`, `IllegalArgumentException`,
-   `IllegalMonitorStateException`, `NegativeArraySizeException`,
-   `NullPointerException`, `NumberFormatException`, `SecurityException`,
-   `StringIndexOutOfBoundsException`, `UnsupportedOperationException`.
-5. **Checked list in java.lang**: `ClassNotFoundException`,
-   `CloneNotSupportedException`, `IllegalAccessException`,
-   `InstantiationException`, `InterruptedException`, `NoSuchFieldException`,
-   `NoSuchMethodException`.
-6. Other packages add their own, for example `java.io.IOException` and
-   `java.io.FileNotFoundException`, `java.sql.SQLException`.
-7. Built in exceptions carry a message. Printing the object prints the class
-   name and the message.
+1. `java.lang` is imported automatically, so its classes need no import.
+2. The most general class is `Throwable`.
+3. Under `Throwable` are `Exception` and `Error`.
+4. Most daily exceptions are children of `RuntimeException`.
+5. **Unchecked list**: `ArithmeticException`, `ArrayIndexOutOfBoundsException`, `NullPointerException`.
+6. More unchecked: `NumberFormatException`, `ClassCastException`, `IllegalArgumentException`.
+7. **Checked list in java.lang**: `ClassNotFoundException`, `IllegalAccessException`, `InterruptedException`.
+8. Other packages add their own, like `IOException` and `SQLException`.
+9. Built in exceptions carry a message and a class name.
+
+```java
+try {
+    Object o = "text";
+    Integer n = (Integer) o;
+} catch (ClassCastException e) {
+    System.out.println("wrong cast: " + e.getMessage());
+}
+```
 
 ### Syntax
 ```java
-try { ... } catch (ArithmeticException e) { ... }   // no import needed
-import java.io.IOException;                         // other packages need import
+catch (ExceptionType e) { handler(e); }   // one class per clause
 ```
 
 ### Conclusion
-Knowing the built in exception list saves work, because most common failures
-already have a standard class to catch.
+Knowing the built in exception list saves work. Most common failures already have
+a standard class to catch.
 
 ---
 
@@ -132,40 +126,36 @@ already have a standard class to catch.
 
 ## Q.8(a) How do you create your own exception class? Explain with a program.
 
-*June/July 2025, Q.8(a), 10 marks. Also Dec2025/Jan2026, Q.8(b), 7 marks, and Model Set 1, Q.8(b), 7 marks.*
+*June/July 2025, Q.8(a), 10 marks. Also Dec2025/Jan2026, Q.8(b), 7 marks.*
 
 ### Definition
-A user defined exception, also called a custom exception, is a class written by
-the programmer that extends `Exception` or `RuntimeException`. It is used when
-the built in exceptions cannot describe the error of the application.
+A **user defined exception** is a class that we write ourselves. It extends
+`Exception` or `RuntimeException`. We use it when no built in exception fits our
+error.
 
-### Points (steps)
-1. **Choose the parent.** Extend `Exception` to make a checked exception.
-   Extend `RuntimeException` to make an unchecked one.
-2. **Declare the class.** `class MyException extends Exception { }`
-3. **Add a no argument constructor** if the exception may be thrown without a
-   message.
-4. **Add a constructor that takes a string** and calls `super(msg)`, so
-   `getMessage()` works.
-5. **Add extra fields** if the handler needs more details, for example the wrong
-   value or an error code.
-6. **Override `toString()`** if you want a custom printed form.
-7. **Throw it** with `throw new MyException(...)` where the rule is broken.
-8. **Declare it** with `throws` in the method header if it is checked.
+### Points
+1. **Choose the parent**: `Exception` for checked, `RuntimeException` for unchecked.
+2. **Declare the class**: `class MyException extends Exception { }`.
+3. Add a no argument constructor for exceptions without a message.
+4. Add a constructor that takes a string and calls `super(msg)`.
+5. Add extra fields if the handler needs more details.
+6. Override `toString()` for a custom printed form.
+7. **Throw it** with `throw new MyException(...)` where the rule breaks.
+8. **Declare it** with `throws` in the method header.
 9. **Catch it** with a `catch (MyException e)` block at the caller.
-10. Once thrown it behaves exactly like a built in exception, including
-    propagation and stack trace.
+10. After that it behaves like any built in exception.
+
+```java
+class LowMarksException extends Exception {
+    LowMarksException(String msg) { super(msg); }
+}
+throw new LowMarksException("marks below 35");
+```
 
 ### Syntax
 ```java
-class MyException extends Exception {
-    MyException() { super(); }
-    MyException(String msg) { super(msg); }
-}
-
-void check() throws MyException {
-    if (bad) throw new MyException("message");
-}
+class MyException extends Exception { MyException(String msg) { super(msg); } }
+throw new MyException("message");
 ```
 
 ### Program (`programs/Q17/MyExceptionDemo.java`)
@@ -209,8 +199,8 @@ main ends
 ```
 
 ### Conclusion
-Write the class, extend Exception, pass the message to super, throw it where
-the rule breaks, catch it at the caller. That is the whole recipe.
+Write the class, extend `Exception`, pass the message to `super`. Then throw it
+where the rule breaks and catch it at the caller.
 
 ---
 
@@ -222,46 +212,32 @@ the rule breaks, catch it at the caller. That is the whole recipe.
 
 ### Definition
 **Multithreading** is the ability of a program to run two or more threads at
-the same time. Each thread does a separate job, and all of them share the same
-memory of the program.
+once. Each thread does a separate job. All of them share the memory of the
+program.
 
 ### Points
-1. It is a form of multitasking. Process based multitasking runs several
-   programs, thread based multitasking runs several threads of one program.
-2. Threads are light weight. Context switching between them is cheap because
-   they share one address space.
-3. On a single CPU the threads share time, which looks like parallel work. On a
-   multi core CPU they really run in parallel.
-4. The main uses are: keeping the UI responsive, doing background work, servers
-   handling many clients, and games with animation.
-5. Java supports multithreading in the language itself, through
-   `java.lang.Thread` and `java.lang.Runnable`.
+1. It is a form of multitasking inside one program.
+2. Process based multitasking runs several programs at once.
+3. Thread based multitasking runs several threads of one program.
+4. Threads are light, so context switching is cheap.
+5. On one CPU, threads share time and look parallel.
+6. On many cores, threads really run in parallel.
+7. Common uses: responsive UI, servers, games and background work.
+8. Java supports it with `java.lang.Thread` and `java.lang.Runnable`.
+9. **Extend `Thread`**: write `run()`, then call `start()`.
+10. **Implement `Runnable`**: pass the task to `new Thread(task)`.
 
-### Methods to implement multithreading
-1. **Extending the Thread class**
-   - Write `class MyThread extends Thread`.
-   - Override `public void run()`.
-   - Create the object and call `start()`.
-   - Advantage: short and direct. Disadvantage: no other class can be extended.
-2. **Implementing the Runnable interface**
-   - Write `class MyTask implements Runnable` with `run()`.
-   - Create `Thread t = new Thread(new MyTask())`.
-   - Call `t.start()`.
-   - Advantage: the class can still extend another class, and task is separate
-     from thread. This is the recommended way.
-3. **Using an anonymous class or lambda** (short form of Runnable)
-   - `new Thread(() -> work()).start();`
-4. **Using `ExecutorService`** (thread pool)
-   - `ExecutorService pool = Executors.newFixedThreadPool(3);`
-   - `pool.submit(task);` reuses threads instead of creating new ones.
+```java
+new Thread(() -> System.out.println("lambda task")).start();     // short form
+ExecutorService pool = Executors.newFixedThreadPool(2);          // thread pool
+pool.submit(() -> System.out.println("pool task"));
+pool.shutdown();
+```
 
 ### Syntax
 ```java
-class MyThread extends Thread { public void run() { } }
-new MyThread().start();
-
-class MyTask implements Runnable { public void run() { } }
-new Thread(new MyTask()).start();
+class MyThread extends Thread { public void run() { work(); } }   // method 1
+new Thread(new MyTask()).start();                                 // method 2
 ```
 
 ### Program (`programs/Q28/MultithreadMethodsDemo.java`)
@@ -297,12 +273,9 @@ R1 from Runnable interface
 main ends
 ```
 
-The two lines may swap places on another run, since the two threads are
-independent.
-
 ### Conclusion
-Multithreading means many flows of control in one program, and Java implements
-it through Thread, Runnable, lambdas and thread pools.
+Multithreading means many flows of control in one program. Java gives Thread,
+Runnable, lambdas and thread pools.
 
 ---
 
@@ -313,40 +286,34 @@ it through Thread, Runnable, lambdas and thread pools.
 *June/July 2025, Q.10(a), 10 marks.*
 
 ### Definition
-Multithreading lets one program do several jobs at the same time by running
-several threads inside it.
+Multithreading lets one program do several jobs at the same time. It runs several
+threads inside that program.
 
-### Points (benefits)
-1. **Better CPU use**: when one thread waits for I/O, the CPU runs another
-   thread. Idle time is reduced.
-2. **Responsiveness**: in a GUI, a long job runs in a background thread and the
-   window still reacts to clicks.
-3. **Parallel work on multicore**: threads are distributed across cores, so the
-   total work finishes faster.
-4. **Cheap context switch**: threads share one address space, so switching is
-   much cheaper than switching processes.
-5. **Easy sharing of data**: threads share the heap, so no special IPC
-   mechanism is needed to pass data.
-6. **Lower memory cost**: a thread needs only a stack, not a whole new process
-   image. Thousands of threads are possible.
-7. **Better structure**: a program can be split into independent tasks, each
-   with its own thread, which is easier to design than one big loop.
-8. **Server handling**: a server can give each client its own thread, so many
-   clients are served at once.
-9. **Faster startup than processes**: creating a thread is quicker than creating
-   a process.
-10. **Natural fit for Java**: the language and library support it directly, with
-    `Thread`, `Runnable`, executors and concurrent collections.
+### Points
+1. **Better CPU use**: the CPU works while another thread waits.
+2. **Responsiveness**: a background thread keeps the window active.
+3. **Parallel work**: on many cores the total job finishes faster.
+4. **Cheap switch**: threads share one address space.
+5. **Easy sharing**: threads share the heap, so data passing is simple.
+6. **Low memory cost**: a thread needs only a stack.
+7. **Better design**: a program splits into independent tasks.
+8. **Servers**: each client gets its own thread.
+9. **Fast start**: a thread starts faster than a process.
+10. **Java support**: `Thread`, `Runnable` and executors are built in.
+
+```java
+new Thread(() -> downloadFile()).start();      // long job in background
+System.out.println("window still responds");   // main thread stays free
+```
 
 ### Syntax
 ```java
-Thread t = new Thread(() -> doBackgroundWork());
-t.start();        // UI thread stays free
+Thread worker = new Thread(() -> backgroundJob()); worker.start();
 ```
 
 ### Conclusion
-The benefits come down to three things: better CPU use, faster response, and
-cheaper sharing of data.
+The benefits come down to three things. Better CPU use, faster response and
+cheaper data sharing.
 
 ---
 

@@ -7,46 +7,44 @@ Questions from this paper that belong to Module 5, with full answers.
 
 ## Q.9(b) Explain the followings: (i) Enumeration (ii) Type wrappers
 
-*JuneJuly2025, Q.9(b) - 10 marks*
-
-This question has two parts, so I answer each part separately and give one small
-program for each.
+This question has two parts. I answer each part with its own short program.
 
 ### (i) Enumeration
 
 #### Definition
 
-An enumeration is a list of named constants declared with the `enum` keyword. Java
-treats the list as a class, and each constant is an object of that class. It is
-used when a variable should hold one value out of a small fixed set, like the days
-of a week, the state of an order, or the result of a test.
+An enumeration is a list of named constants. Java
+treats the list as a class, and each constant is an object. We use it for small
+fixed sets of values. The days of a week are one example.
 
 #### Points
 
-1. Introduced in JDK 5. Before that, programmers used `static final int`
-   constants, which were not type safe.
-2. Each constant is `public static final` and self typed, so `Day.WED` has the
-   type `Day`.
-3. Every enum extends `java.lang.Enum` implicitly. It cannot extend another class
-   and cannot be extended.
-4. An enum can have a constructor, fields, methods and interfaces, which makes it
-   much stronger than a plain list of constants.
-5. `values()` returns all constants as an array and `valueOf()` converts a string
-   name into a constant.
-6. `ordinal()` gives the position starting from 0, and `name()` gives the constant
-   name as a string.
-7. An enum works inside `switch`, and the `case` labels are written without the
-   enum type, as in `case WED:`.
-8. An enum cannot be created with `new`. The constants are the only objects.
+1. It arrived in JDK 5, replacing `static final int` constants.
+2. Old `int` constants were not type safe.
+3. Each constant is public, static and final.
+4. Each constant has the enum type, so `Day.WED` is a `Day`.
+5. Every enum extends `java.lang.Enum` in the background.
+6. An enum can have fields, a constructor and methods.
+7. `values()` returns all constants as an array.
+8. `valueOf()` turns a name string into a constant.
+9. `ordinal()` gives the position, and counting starts at 0.
+10. `name()` gives the constant name as text.
 
-#### Syntax
+**Example:**
 
 ```java
 enum Day { MON, TUE, WED, THU, FRI, SAT, SUN }
 
-Day d = Day.WED;                       // refer to a constant
-Day[] all = Day.values();              // all constants
-Day e = Day.valueOf("FRI");            // from a string
+Day d = Day.WED;                 // one constant
+System.out.println(d.ordinal()); // 2
+Day[] all = Day.values();        // all seven constants
+```
+
+**Syntax:**
+
+```java
+enum Day { MON, TUE, WED }        // declaration form
+Day d = Day.valueOf("TUE");       // use form
 ```
 
 #### Program (programs/Q2/EnumBasicDemo.java)
@@ -85,43 +83,42 @@ superclass : java.lang.Enum
 It is a working day
 ```
 
-The output shows three things worth remembering. `name()` returns the same text
-that printing the constant gives. `ordinal()` of `WED` is 2, so counting starts at
-0. The superclass of `Day` is `java.lang.Enum`, which proves that an enum is a
-real class with `Enum` as its parent.
+The output shows three useful facts. `name()` returns the same text as printing
+the constant. The ordinal of `WED` is 2, so counting starts at 0. The parent of
+`Day` is `java.lang.Enum`, which proves an enum is a real class.
 
 ### (ii) Type wrappers
 
 #### Definition
 
-A type wrapper is a class that holds one primitive value inside an object. Java
-gives one wrapper class for each of the eight primitive types. The wrappers are
-`Byte`, `Short`, `Integer`, `Long`, `Float`, `Double`, `Character` and `Boolean`,
-and all of them live in `java.lang`.
+A type wrapper holds one primitive value inside an object. Java has
+one wrapper for each of the eight primitive types. All of them live in `java.lang`.
 
 #### Points
 
-1. The six numeric wrappers extend `java.lang.Number`. `Character` and `Boolean`
-   do not, because they are not numbers.
-2. Each wrapper has a method to take the primitive back out, such as `intValue()`
-   or `charValue()`.
-3. Wrappers are needed wherever Java demands an object and refuses a primitive,
-   mainly generics and the collections framework.
-4. Wrappers carry useful helpers: `parseInt()`, `toBinaryString()`,
-   `Character.isDigit()`, `Boolean.parseBoolean()` and so on.
-5. Wrappers hold constants such as `Integer.MAX_VALUE` and
-   `Integer.MIN_VALUE`.
-6. A wrapper reference can be `null`, which a primitive cannot be. That is handy
-   for a missing value, but it also causes `NullPointerException` if you unbox it
-   without a check.
-7. Wrapper objects are immutable and the classes are `final`, so the value inside
-   never changes after creation.
+1. The six numeric wrappers extend `java.lang.Number`.
+2. `Character` and `Boolean` do not extend `Number`.
+3. Each wrapper has a method to take the value out.
+4. `intValue()` and `charValue()` are two examples.
+5. Generics and collections need objects, so they need wrappers.
+6. Wrappers also give handy helpers like `parseInt()`.
+7. Each wrapper holds the limits, like `Integer.MAX_VALUE`.
+8. A wrapper can be `null`, but a primitive cannot.
+9. Wrapper objects are immutable, so their value never changes.
 
-#### Syntax
+**Example:**
 
 ```java
-Integer iOb = Integer.valueOf(50);   // primitive into a wrapper object
-int i = iOb.intValue();              // value taken back out
+Integer iOb = Integer.valueOf(75);   // wrapper object
+int n = iOb.intValue();              // value back out
+int m = Integer.parseInt("123");     // text to int
+```
+
+**Syntax:**
+
+```java
+WrapperType objectName = WrapperType.valueOf(primitiveValue);
+primitiveType value = objectName.xxxValue();
 ```
 
 #### Program (programs/Q2/WrapperBasicsDemo.java)
@@ -155,11 +152,12 @@ char value     : R
 boolean value  : false
 ```
 
-### Conclusion
+**Conclusion:**
 
-An enumeration gives a fixed set of named objects with automatic `values()` and
-`valueOf()` support, and a type wrapper gives an object form of a primitive so
-that primitives can be used where Java needs objects.
+An enum gives a fixed list of constants. A type wrapper gives a primitive value an
+object form, so generics can use it.
+
+Source: *JuneJuly2025, Q.9(b) - 10 marks*.
 
 ---
 
@@ -167,37 +165,38 @@ that primitives can be used where Java needs objects.
 
 ## Q.10(b) What is Autoboxing? Write a Java Program that demonstrates autoboxing/unboxing occurs inside expressions.
 
-*JuneJuly2025, Q.10(b) - 10 marks*
-
 ### Definition
 
-Autoboxing is the automatic conversion of a primitive value into an object of its
-matching type wrapper. For example an `int` becomes an `Integer` without any
-method call. The reverse process, taking the primitive back out, is called
-auto-unboxing. Both were added in JDK 5.
+Autoboxing turns a primitive value into an object of its wrapper class
+automatically. So an `int` becomes an `Integer` with no method call. The reverse
+step, taking the primitive back out, is auto-unboxing. Both arrived in JDK 5.
 
 ### Points
 
-1. The compiler inserts `Integer.valueOf(10)` for boxing and
-   `iOb.intValue()` for unboxing, so the programmer writes neither.
-2. It works in assignments, expressions, method calls, method returns, array
-   initialisers, `switch` and conditions.
-3. Inside an expression, wrapper operands are unboxed, the arithmetic runs on
-   primitives, and the result is boxed again if it goes into a wrapper.
-4. It removes the old manual code, which was long and easy to get wrong.
-5. It is essential for generics, because a type parameter cannot be a primitive.
-6. It makes the collections framework usable, since a `List` stores objects only.
-7. Small values are cached. For `Integer`, values from -128 to 127 come from a
-   cache, so `==` may be true there and false for larger values. Use `equals()`.
-8. Unboxing a `null` wrapper throws `NullPointerException`, so null checks matter.
-9. In overload resolution, widening beats boxing, and varargs comes last.
+1. The compiler adds `Integer.valueOf(10)` for boxing.
+2. It adds `iOb.intValue()` for unboxing.
+3. It works in assignments, expressions, method calls and returns.
+4. It also works in array initialisers, `switch` and conditions.
+5. Inside an expression, wrapper operands are unboxed first.
+6. The arithmetic runs on primitives.
+7. It removes the old manual code.
+8. Generics need it, because a type parameter cannot be a primitive.
+9. Collections need it, because a `List` stores objects only.
+10. Unboxing a `null` wrapper throws `NullPointerException`.
 
-### Syntax
+**Example:**
 
 ```java
 Integer a = 10;        // auto-boxing
 int b = a;             // auto-unboxing
 Integer c = a + 5;     // unbox, add, box
+```
+
+**Syntax:**
+
+```java
+WrapperType objectName = primitiveValue;   // auto-boxing
+primitiveType value = objectName;          // auto-unboxing
 ```
 
 ### Program (programs/Q16/AutoboxInsideExpressions.java)
@@ -238,17 +237,12 @@ ch = A, next = B
 total = 50
 ```
 
-Every arithmetic line here starts with two `Integer` objects. Java unboxes both,
-adds or multiplies the plain `int` values, and boxes the answer back into an
-`Integer` for `sum`, `diff` and `prod`. The `Boolean big` line boxes the result of
-a comparison. The `Character` line unboxes `ch`, adds one to the character code,
-and stores the cast result in a plain `char`.
+**Conclusion:**
 
-### Conclusion
+Autoboxing is the automatic primitive to wrapper conversion. Inside an expression
+it lets wrapper objects join ordinary arithmetic like plain values.
 
-Autoboxing is the automatic primitive to wrapper conversion, and inside an
-expression it lets wrapper objects take part in ordinary arithmetic as if they
-were plain values.
+Source: *JuneJuly2025, Q.10(b) - 10 marks*.
 
 ---
 

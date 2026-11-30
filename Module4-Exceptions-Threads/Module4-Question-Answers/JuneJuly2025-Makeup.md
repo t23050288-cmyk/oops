@@ -9,35 +9,40 @@ Questions from this paper that belong to Module 4, with full answers.
 
 *June/July 2025 Makeup, Q.7(a), 5 marks.*
 
-Only the last two terms belong to this module. The package terms are answered
-in the packages set.
-
 ### Definition
-- **Exception**: an abnormal run time event, represented by an object of a
-  class derived from `Throwable`, which interrupts the normal flow.
-- **Exception types**: the categories into which all exceptions are divided.
+An **exception** is an unusual run time event. It is an object of a class under
+`Throwable`. **Exception types** are the groups into which all exceptions are
+divided.
 
-### Points on exception types
-1. **Checked exceptions**: the compiler checks them. The method must catch them
-   or declare them with `throws`. Example: `IOException`, `SQLException`,
-   `ClassNotFoundException`, `InterruptedException`.
-2. **Unchecked exceptions**: subclasses of `RuntimeException`. The compiler
-   does not force handling. Example: `ArithmeticException`,
-   `NullPointerException`, `ArrayIndexOutOfBoundsException`.
-3. **Errors**: problems from the JVM itself, not meant to be handled. Example:
-   `OutOfMemoryError`, `StackOverflowError`.
-4. Checked exceptions usually mean an outside resource failed. Unchecked ones
-   usually mean a bug in the logic, like a wrong index or a null reference.
+Package and access protection belong to the packages set. Only the last two terms
+are answered here.
+
+### Points
+1. **Checked exceptions**: the compiler checks them at compile time.
+2. We must catch them or declare them with `throws`.
+3. Examples are `IOException`, `SQLException` and `InterruptedException`.
+4. **Unchecked exceptions** are children of `RuntimeException`.
+5. The compiler does not force handling for these.
+6. Examples are `ArithmeticException`, `NullPointerException` and `ArrayIndexOutOfBoundsException`.
+7. **Errors** come from the JVM itself and are not handled.
+8. Examples are `OutOfMemoryError` and `StackOverflowError`.
+
+```java
+try {
+    int x = 5 / 0;
+} catch (RuntimeException e) {          // unchecked
+    System.out.println("Caught " + e);
+}
+```
 
 ### Syntax
 ```java
-class MyException extends Exception { }          // checked custom exception
-class MyRuntimeException extends RuntimeException { }   // unchecked
+catch (ExceptionType e) { handle(e); }   // checked types also need try-catch or throws
 ```
 
 ### Conclusion
-Exception types decide one thing: whether the compiler forces you to handle
-the exception or not.
+Exception types decide one thing. They decide whether the compiler forces us to
+handle the error.
 
 ---
 
@@ -49,34 +54,29 @@ the exception or not.
 
 ### Definition
 The general form is the standard layout of try, catch and finally. The **throws
-clause** is the part of a method declaration that lists the exceptions the
-method may send back to its caller.
+clause** is part of a method header. It lists the exceptions that the method may
+send back.
 
 ### Points
-1. The block is `try` followed by one or more `catch`, and an optional
-   `finally`.
-2. `throws` is written after the parameter list and before the body.
-3. A method can list more than one exception, separated by commas.
-4. `throws` does not throw anything by itself. It is only a warning to the
-   caller.
-5. For **checked** exceptions the throws clause is compulsory if the method does
-   not handle them. For unchecked exceptions it is optional.
-6. The caller must either catch the declared exception or declare it further
-   up.
+1. The block is `try`, then one or more `catch`, then `finally`.
+2. `finally` is optional in the block.
+3. `throws` comes after the parameter list and before the body.
+4. A method can list many exceptions, separated by commas.
+5. `throws` does not raise anything. It only warns the caller.
+6. For checked exceptions the clause is compulsory.
+7. The caller must catch the exception or declare it again.
+
+```java
+static void read() throws IOException {          // warns the caller
+    throw new IOException("no file");
+}
+try { read(); } catch (IOException e) { System.out.println(e); }
+```
 
 ### Syntax
 ```java
-try {
-    // code
-} catch (Type e) {
-    // handler
-} finally {
-    // cleanup
-}
-
-returnType methodName(params) throws Type1, Type2 {
-    // body
-}
+try { statements; } catch (ExceptionType e) { handler; } finally { cleanup; }
+returnType methodName(parameters) throws ExceptionType1, ExceptionType2 { }
 ```
 
 ### Program (`programs/Q07/ThrowsClauseDemo.java`)
@@ -107,8 +107,8 @@ main ends
 ```
 
 ### Conclusion
-The block handles the error where it happens, and the throws clause tells the
-caller what to be ready for.
+The block handles the error where it happens. The throws clause tells the caller
+what to expect.
 
 ---
 
@@ -121,27 +121,31 @@ caller what to be ready for.
 *Dec2024/Jan2025, Q.7(c), 8 marks. Also June/July 2025 Makeup, Q.8(c), 10 marks.*
 
 ### Definition
-Here the programmer does not depend on the JVM's `ArithmeticException`.
-Instead the code checks the divisor itself and throws a custom
-`DivideByZeroException`. All four keywords are used in one program.
+Here the programmer does not wait for the JVM error. The code checks the divisor
+itself and throws a custom exception. All five keywords appear in one program.
 
 ### Points
 1. `DivideByZeroException` extends `Exception`, so it is checked.
-2. `divide()` checks `b == 0` before dividing and uses `throw` to raise the
-   custom object.
-3. The header declares `throws DivideByZeroException`, so the caller is warned.
-4. `main` wraps the call in `try` and handles it in `catch`.
-5. `finally` prints a line for every attempt, successful or not.
-6. This shows the full flow: check, throw, declare, catch, clean up.
-7. The same logic works for any business rule, not only division.
+2. `divide()` checks `b == 0` before dividing.
+3. It uses `throw` to raise the custom object.
+4. The header declares `throws DivideByZeroException`.
+5. `main` wraps the call in a `try` block.
+6. A `catch` block handles the exception.
+7. `finally` prints a line for every attempt.
+8. This shows the full flow: check, throw, declare, catch, clean up.
+9. The same pattern works for any business rule.
+
+```java
+class DivideByZeroException extends Exception {
+    DivideByZeroException(String msg) { super(msg); }
+}
+static int divide(int a, int b) throws DivideByZeroException { if (b == 0) throw new DivideByZeroException("zero"); return a / b; }
+```
 
 ### Syntax
 ```java
-static int divide(int a, int b) throws DivideByZeroException {
-    if (b == 0) throw new DivideByZeroException("...");
-    return a / b;
-}
-try { divide(a, b); } catch (DivideByZeroException e) { } finally { }
+int divide(int a, int b) throws DivideByZeroException { if (b == 0) throw new DivideByZeroException("msg"); return a / b; }
+try { divide(a, b); } catch (DivideByZeroException e) { handler; } finally { cleanup; }
 ```
 
 ### Program (`programs/Q21/DivisionCustomDemo.java`)
@@ -181,8 +185,8 @@ finally: attempt finished
 ```
 
 ### Conclusion
-try, catch, throw, throws and finally all appear in one small program, and the
-finally line proves the cleanup runs on both paths.
+try, catch, throw, throws and finally appear in one small program. The finally line
+shows the cleanup runs on both paths.
 
 ---
 
@@ -195,50 +199,33 @@ finally line proves the cleanup runs on both paths.
 *June/July 2025 Makeup, Q.9(b), 5 marks.*
 
 ### Definition
-Java offers two standard ways to create a thread, and a third short form using
-an anonymous class or a lambda expression.
+Java has two standard ways to create a thread. Short forms using an anonymous
+class or a lambda also exist.
 
 ### Points
-1. **By extending `Thread`**: override `run()`, create the object, call
-   `start()`. Simple but blocks inheritance.
-2. **By implementing `Runnable`**: write `run()` in a class, pass the object to
-   `new Thread(obj)`, call `start()`. Preferred in practice.
-3. **By anonymous class**: `new Thread() { public void run() { ... } }.start();`
-   No separate class file is needed.
-4. **By lambda**: `new Thread(() -> System.out.println("hi")).start();` This
-   works because `Runnable` has a single abstract method.
-5. **By `ExecutorService`**: `Executors.newFixedThreadPool(3)` and `submit()`
-   for real applications, where threads are reused instead of created fresh.
-6. In every case `run()` holds the code and `start()` launches the thread.
+1. **Extending `Thread`**: override `run()`, create the object, call `start()`.
+2. **Implementing `Runnable`**: write `run()`, wrap it in `new Thread(obj)`.
+3. **Anonymous class**: `new Thread() { public void run() { ... } }.start();`
+4. **Lambda**: `new Thread(() -> work()).start();`
+5. **Executor**: `Executors.newFixedThreadPool(3)` and `submit(task)`.
+6. An executor reuses threads instead of creating new ones.
+7. In every case `run()` holds the code and `start()` launches it.
+
+```java
+new Thread(() -> System.out.println("lambda thread")).start();
+Runnable r = () -> System.out.println("runnable");
+new Thread(r).start();
+```
 
 ### Syntax
 ```java
-new Thread(new MyTask()).start();
-new Thread(() -> { /* work */ }).start();
+new Thread(lambdaOrRunnable).start();
+ExecutorService pool = Executors.newFixedThreadPool(3);
 ```
-
-### Code snippets (all four styles)
-```java
-// 1. extends Thread
-class A extends Thread { public void run() { System.out.println("A"); } }
-new A().start();
-
-// 2. implements Runnable
-class B implements Runnable { public void run() { System.out.println("B"); } }
-new Thread(new B()).start();
-
-// 3. anonymous class
-new Thread() { public void run() { System.out.println("C"); } }.start();
-
-// 4. lambda, Runnable has only one method
-new Thread(() -> System.out.println("D")).start();
-```
-The two standard ways are shown running together in the program for
-question 25 and question 28.
 
 ### Conclusion
-The two textbook methods are Thread and Runnable. The lambda and executor forms
-are shortcuts built on the same Runnable idea.
+The two textbook methods are Thread and Runnable. Lambda and executor forms are
+shortcuts on the same Runnable idea.
 
 ---
 
@@ -248,41 +235,40 @@ are shortcuts built on the same Runnable idea.
 
 *June/July 2025 Makeup, Q.9(a), 5 marks.*
 
-The first, second and fifth terms belong to this module and are answered
-below. Synchronization and messaging are covered in the synchronization
-section of the syllabus.
-
 ### Definition
-- **Multi-threaded programming**: writing a program as several threads that run
-  concurrently and share the same memory, so that work happens in parallel.
-- **Thread priority**: a number from 1 to 10 that hints the scheduler about how
-  important a thread is.
-- **Main thread**: the first thread of every Java program, created by the JVM,
-  which executes `main()` and from which all other threads are created.
+**Multi-threaded programming** means writing a program as several threads that run
+together. **Thread priority** is a number from 1 to 10 that hints importance. The
+**main thread** is the first thread of every Java program.
+
+Synchronization and messaging belong to the synchronization section, so they are
+not answered here.
 
 ### Points
-1. Priorities are constants in `Thread`: `MIN_PRIORITY` is 1, `NORM_PRIORITY` is
-   5, `MAX_PRIORITY` is 10.
-2. A new thread inherits the priority of the thread that created it.
-3. `setPriority(int)` sets it, `getPriority()` reads it.
-4. A higher priority thread is preferred by the scheduler and can preempt a
-   lower priority one. Priority is a hint, not a guarantee.
-5. Setting a value outside 1 to 10 throws `IllegalArgumentException`.
-6. The main thread is important because it creates the child threads, and it is
-   usually the last to finish because it does the shutdown work.
-7. `Thread.currentThread()` gives a reference to the main thread, and then its
-   name, priority and state can be changed like any other thread.
+1. Priorities are constants: `MIN_PRIORITY` 1, `NORM_PRIORITY` 5, `MAX_PRIORITY` 10.
+2. A new thread inherits the priority of its creator.
+3. `setPriority(int)` sets it and `getPriority()` reads it.
+4. A higher priority thread is preferred by the scheduler.
+5. Priority is a hint, not a guarantee.
+6. A value outside 1 to 10 throws `IllegalArgumentException`.
+7. The JVM creates the main thread and calls `main()` inside it.
+8. `Thread.currentThread()` returns a reference to the running thread.
+9. Main is often the last thread to finish, because it starts others.
+
+```java
+Thread t = Thread.currentThread();          // main thread
+System.out.println(t.getName());            // main
+t.setPriority(Thread.MAX_PRIORITY);         // 10
+```
 
 ### Syntax
 ```java
-Thread t = Thread.currentThread();     // main thread
-t.setPriority(Thread.MAX_PRIORITY);
-t.setName("MainThread");
+threadObject.setPriority(Thread.NORM_PRIORITY);
+int p = threadObject.getPriority();
 ```
 
 ### Conclusion
-These definitions are short: many threads in one program, a 1 to 10 priority
-hint, and a main thread that starts everything.
+The definitions are short. Many threads in one program, a 1 to 10 priority hint,
+and a main thread that starts everything.
 
 ---
 
@@ -296,28 +282,31 @@ hint, and a main thread that starts everything.
 
 ### Definition
 Here the task is written in a class that implements `Runnable`. Two `Thread`
-objects are created around that task, and `start()` is called on each. Inside
-`run()`, `sleep(500)` suspends the thread.
+objects are built around that task. Each one is started with `start()`.
 
 ### Points
 1. `Task implements Runnable` and defines `run()`.
 2. `new Thread(new Task("Task-1"))` wraps the task in a thread.
-3. `start()` creates the new stack and calls `run()` there.
+3. `start()` makes a new stack and calls `run()` there.
 4. `Thread.sleep(500)` pauses the running thread for 500 ms.
-5. `sleep()` must be in try-catch because `run()` cannot declare `throws`.
-6. The sleep makes the two tasks interleave, so both print step 1 before either
-   prints step 2.
-7. `join()` makes main wait for both threads.
-8. This design is preferred over extending Thread because `Task` can still
-   extend another class.
+5. `sleep()` must sit in try-catch, because `run()` cannot throw.
+6. The sleep makes the two tasks interleave.
+7. Both tasks print step 1 before either prints step 2.
+8. `join()` makes `main` wait for both threads.
+9. This design is better because `Task` can still extend a class.
+
+```java
+class Task implements Runnable {
+    public void run() { System.out.println("step 1");
+        try { Thread.sleep(500); } catch (InterruptedException e) { }
+        System.out.println("step 2"); }
+}
+new Thread(new Task()).start();
+```
 
 ### Syntax
 ```java
-class Task implements Runnable {
-    public void run() {
-        try { Thread.sleep(500); } catch (InterruptedException e) { }
-    }
-}
+class Task implements Runnable { public void run() { work(); } }
 new Thread(new Task()).start();
 ```
 
@@ -362,12 +351,9 @@ Task-2 completed
 main ends
 ```
 
-Both tasks print step 1 first, then both wake up after 500 ms and print step 2.
-That is the effect of the sleep call.
-
 ### Conclusion
-Runnable plus `new Thread(task)` plus `start()` plus `sleep(500)` gives two
-threads that suspend and resume independently.
+Runnable, `new Thread(task)`, `start()` and `sleep(500)` give two threads. They
+suspend and resume on their own.
 
 ---
 

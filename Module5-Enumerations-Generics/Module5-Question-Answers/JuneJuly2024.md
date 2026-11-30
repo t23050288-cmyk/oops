@@ -7,42 +7,38 @@ Questions from this paper that belong to Module 5, with full answers.
 
 ## Q.9(c) Explain the use of Type wrappers in Java with example.
 
-*JuneJuly2024, Q.9(c) - 6 marks*
-
 ### Definition
 
-A type wrapper is a class that holds a single primitive value as an object. It is
-used whenever Java needs an object in place of a primitive, and it also supplies a
-large set of utility methods for converting and testing values.
+A type wrapper is a class that holds one primitive value as an object. We use it
+when Java needs an object instead of a primitive. It also gives many helper methods
+for converting and testing values.
 
 ### Points
 
-1. Generics accept only reference types, so `ArrayList<Integer>` is legal while
-   `ArrayList<int>` is not. The wrapper makes this possible.
-2. The collections framework stores objects only, so every value kept in a
-   `List`, `Set` or `Map` is boxed first.
-3. Wrappers convert text into numbers: `Integer.parseInt("123")`,
-   `Double.parseDouble("4.75")`, `Boolean.parseBoolean("true")`.
-4. Wrappers convert numbers into other forms: `Integer.toBinaryString(10)`,
-   `Integer.toHexString(255)`, `Integer.toString(50)`.
-5. `Character` supplies tests and changes for single characters, like
-   `isDigit()`, `isLetter()`, `isUpperCase()` and `toUpperCase()`.
-6. Each wrapper holds the limits of its primitive, for example
-   `Integer.MAX_VALUE` is 2147483647.
-7. A wrapper can be `null`, so it can show that a value is missing. A primitive
-   cannot do that.
-8. Wrappers make it possible to pass a primitive by reference, because the object
-   reference is passed and the object can be read by the called method.
-9. The cost is a little memory and speed, and the risk of
-   `NullPointerException` during unboxing.
+1. Generics take reference types only, so `ArrayList<Integer>` is legal.
+2. `ArrayList<int>` does not compile, so the wrapper is required.
+3. Collections store objects only, so every stored value is boxed.
+4. Wrappers turn text into numbers with `Integer.parseInt("123")`.
+5. `Double.parseDouble("4.75")` and `Boolean.parseBoolean("true")` do the same.
+6. Wrappers turn numbers into other forms with `Integer.toBinaryString(10)`.
+7. `Integer.toHexString(255)` gives the hexadecimal text of a number.
+8. `Character` gives tests like `isDigit()` and `isLetter()`.
+9. `Integer.MAX_VALUE` gives the limit of an `int` without hard coding.
+10. A wrapper can be `null`, so it can mean missing.
 
-### Syntax
+**Example:**
 
 ```java
-Integer iOb = Integer.valueOf(100);      // object form of an int
-int n = Integer.parseInt("123");         // text to int
-String s = Integer.toBinaryString(10);   // int to binary text
-char c = Character.toUpperCase('a');     // character helper
+Integer iOb = Integer.valueOf(100);    // object form of an int
+int n = Integer.parseInt("123");       // text to int
+String s = Integer.toBinaryString(10); // int to binary text
+```
+
+**Syntax:**
+
+```java
+WrapperType objectName = WrapperType.valueOf(primitiveValue);
+int number = Integer.parseInt(String text);
 ```
 
 ### Program (programs/Q10/TypeWrapperUseDemo.java)
@@ -82,11 +78,12 @@ parseBoolean  : true
 Integer MAX   : 2147483647
 ```
 
-### Conclusion
+**Conclusion:**
 
-Type wrappers are used to turn primitives into objects for generics and
-collections, and to reach ready made conversion and testing methods that
-primitives do not have.
+Type wrappers turn primitives into objects. They also
+give ready made conversion and testing methods.
+
+Source: *JuneJuly2024, Q.9(c) - 6 marks*.
 
 ---
 
@@ -94,43 +91,40 @@ primitives do not have.
 
 ## Q.10(c) Explain the concept of autoboxing/unboxing in expressions and methods.
 
-*JuneJuly2024, Q.10(c) - 6 marks*
-
 ### Definition
 
-Auto-boxing converts a primitive into a wrapper object automatically, and
-auto-unboxing converts a wrapper object back into a primitive automatically. The
-conversion is inserted by the compiler, so the source code stays clean.
+Auto-boxing turns a primitive into a wrapper object automatically. Auto-unboxing
+turns a wrapper object back into a primitive automatically. The compiler adds the
+conversion, so the source code stays clean.
 
 ### Points
 
-1. In an expression, wrapper operands are unboxed, the operator runs on
-   primitives, and the result is boxed only if it is assigned to a wrapper.
-2. Mixed types are promoted after unboxing, so `Integer` plus `Double` produces a
-   `double`, and the result is boxed into a `Double` if needed.
-3. A method can take a wrapper parameter and receive a plain primitive argument,
-   because the argument is boxed at the call.
-4. A method can declare a wrapper return type and return a primitive expression,
-   because the value is boxed on return.
-5. A method can take a primitive parameter and receive a wrapper argument, because
-   the argument is unboxed at the call.
-6. When a method is overloaded, Java tries widening before boxing. For an `int`
-   argument, `f(long)` is picked before `f(Integer)`.
-7. Overloading with both `f(Integer)` and `f(Long)` and calling it with an `int`
-   is an ambiguity error, because neither boxing step is better than the other.
-8. Auto-boxing is what makes generics usable with numbers, since `Gen<Integer>`
-   works while `Gen<int>` does not compile.
-9. Null is the danger. A wrapper argument or return value may be `null`, and
-   unboxing it throws `NullPointerException`.
+1. In an expression, wrapper operands are unboxed before the operator runs.
+2. The result is boxed only for a wrapper variable.
+3. Mixed types are promoted after unboxing, by the usual numeric rules.
+4. A method can take a wrapper and get a primitive.
+5. The argument is boxed at the call, with no extra code.
+6. A method can declare a wrapper return type.
+7. A method can take a primitive and get a wrapper.
+8. Widening beats boxing when a method is overloaded.
+9. For an `int` argument, `f(long)` is chosen before `f(Integer)`.
+10. A wrapper argument may be `null`.
 
-### Syntax
+**Example:**
 
 ```java
 static int square(Integer v) { return v * v; }   // unboxed inside
 static Integer makeBox(int v) { return v; }      // boxed on return
 
-square(7);        // 7 is boxed to Integer at the call
-int x = makeBox(25);   // Integer is unboxed at the assignment
+square(7);              // 7 is boxed at the call
+int x = makeBox(25);    // result is unboxed
+```
+
+**Syntax:**
+
+```java
+returnType methodName(WrapperType param) { }   // argument boxed at the call
+WrapperType methodName(primitiveType param) { return value; }  // boxed on return
 ```
 
 ### Program (programs/Q15/AutoboxExpressionsMethods.java)
@@ -169,14 +163,12 @@ boxed + 5   : 30
 dOb * 4     : 10.0
 ```
 
-`square(7)` shows boxing on the way in and unboxing inside the method. `makeBox(25)`
-shows boxing on the way out. The last line shows unboxing inside a multiplication
-with a `Double`.
+**Conclusion:**
 
-### Conclusion
+Auto-boxing and auto-unboxing let primitives and wrappers mix freely. The compiler
+inserts every conversion for you.
 
-Auto-boxing and auto-unboxing let primitives and wrappers be mixed freely in
-expressions and method calls, with the compiler inserting every conversion.
+Source: *JuneJuly2024, Q.10(c) - 6 marks*.
 
 ---
 
