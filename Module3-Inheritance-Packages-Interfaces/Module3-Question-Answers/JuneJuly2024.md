@@ -10,19 +10,19 @@ Questions from this paper that belong to Module 3, with full answers.
 **super**.
 
 ### Definition
-`super` refers to the parent class part of the current object. It has two main uses. It calls the superclass constructor, and it reaches a parent member that the child hides.
+Think of `super` as the elder you ask for help. In Java it points to the parent part of the object. It has two jobs: call the parent constructor, and reach a hidden parent member.
 
 ### Points
-1. Use one: `super()` or `super(args)` calls the parent constructor.
-2. Use two: `super.member` reaches a parent field or method.
-3. `super()` must be the very first statement in the child constructor.
-4. If it is not written, Java inserts `super()` automatically.
-5. `super()` and `this()` cannot sit in the same constructor.
-6. If the parent has only an argument constructor, `super(args)` is compulsory.
-7. `super.field` is needed when the child declares the same field name.
-8. `super.method()` is needed when the child still wants parent work.
-9. `super` cannot be used in a static context.
-10. It keeps parent code reusable and avoids copied logic.
+1. Use one: `super()` calls the parent constructor with no values.
+2. Also use one: `super(args)` calls the constructor that takes values.
+3. Use two: `super.member` reaches a parent field or method.
+4. `super()` must be the first line of the child constructor.
+5. If it is not written, Java puts it in for you.
+6. `super()` and `this()` cannot sit in one constructor.
+7. If the parent has only a value constructor, use `super(args)`.
+8. `super.field` is needed when the child repeats the field name.
+9. `super.method()` is used when the child still wants parent work.
+10. It keeps parent code in one place, so nothing is copied.
 
 ### Syntax
 ```java
@@ -64,19 +64,19 @@ Two uses, one keyword.
 **Overriding**.
 
 ### Definition
-Overriding means a child class writes its own version of a parent method. The name, parameters and return type must match the parent method. The real object decides which body runs, so this is run time polymorphism.
+Imagine the father teaches a recipe, and the son cooks it his own way. Same dish name, different taste. In Java the child class writes the same method again with its own body. This is called run time polymorphism (the object picks the method).
 
 ### Points
-1. The method name and the parameter list must be the same.
-2. The return type must match, or be a subtype.
-3. It needs two classes with an IS-A (parent child) relation.
-4. The child cannot reduce visibility, so `public` stays `public`.
+1. The method name and the parameter list must match.
+2. The return type must match, or be a smaller type.
+3. It needs two classes with a parent child link.
+4. The child cannot make the method more private.
 5. `final`, `static` and `private` methods cannot be overridden.
 6. `@Override` is optional, but it catches spelling mistakes.
-7. The child can still call the parent version with `super.method()`.
-8. The child cannot throw a wider checked exception than the parent.
-9. Constructors are not overridden, because they are not inherited.
-10. It gives run time polymorphism, so one call has many forms.
+7. The child can still call the parent copy with `super.method()`.
+8. The child cannot throw a wider checked error than the parent.
+9. Constructors are not overridden, because they are not passed down.
+10. The real object picks the body, which is run time polymorphism.
 
 ### Syntax
 ```java
@@ -104,7 +104,7 @@ Animal makes a sound
 ```
 
 ### Conclusion
-Child body replaces parent body.
+The child body replaces the parent body.
 
 ---
 
@@ -115,18 +115,18 @@ Child body replaces parent body.
 **SHAPE**.
 
 ### Definition
-`SHAPE` is the parent class with `DRAW()`, `ERASE()` and `AREA()`. `CIRCLE`, `TRIANGLE` and `SQUARE` extend it and override these methods. One parent array then calls them, and each object answers its own way.
+Think of a drawing book with one page for each shape. Each page says draw me, and each shape does it its own way. In Java `SHAPE` is the parent class, and three children write its methods again.
 
 ### Points
 1. `SHAPE` holds the common method names for all shapes.
-2. The three children extend `SHAPE`, so this is hierarchical inheritance.
+2. The three children extend `SHAPE`, so one parent has many children.
 3. Each child overrides `DRAW()`, `ERASE()` and `AREA()`.
 4. `AREA()` returns `double`, because areas have decimals.
 5. A `SHAPE[]` array holds objects of three different classes.
 6. The loop uses one reference type and one set of calls.
 7. The real object picks the version at run time.
 8. Circle uses `3.14*r*r` and Triangle uses `0.5*b*h`.
-9. Square uses `side*side`, so the area is a whole number.
+9. Square uses `side*side`, so its area is a whole number.
 10. A new shape needs one new class only.
 
 ### Syntax
@@ -175,19 +175,19 @@ One parent type, many shapes.
 **Order**.
 
 ### Definition
-When a low level object is created, constructors run from the top down. The parent constructor finishes before the child constructor starts. In an A, B, C chain the order is A, then B, then C.
+Think of building a house from the ground up. The base is laid before the first floor. In Java the parent constructor finishes before the child constructor starts. So the order is A, then B, then C.
 
 ### Points
 1. The parent part must be ready before the child part.
 2. `super()` in the child constructor runs the parent first.
-3. That constructor calls its own parent, so the chain moves up.
-4. Execution then returns downward and finishes the child bodies.
+3. That parent constructor calls its own parent, so the chain climbs.
+4. Then control comes back down and the child bodies finish.
 5. In a three level chain the order is A, B, C.
-6. If `super()` is missing, the compiler inserts a no argument one.
-7. Without such a parent constructor, the code will not compile.
-8. Field initialisers run after `super()` and before the constructor body.
-9. Only one object is created, and all parts belong to it.
-10. The last constructor to finish is the lowest child.
+6. If `super()` is missing, Java adds the empty one.
+7. If the parent has no empty constructor, the code fails.
+8. Field values are set after `super()` and before the body.
+9. Only one object is made, and all parts belong to it.
+10. The lowest child constructor finishes last.
 
 ### Syntax
 ```java
@@ -226,18 +226,18 @@ Parents finish before children.
 **Dispatch**.
 
 ### Definition
-Dynamic method dispatch picks an overridden method at run time. The reference is the parent type, but the object is a child. The JVM runs the version of the real object.
+Think of a remote with one button. The same button starts a TV, a fan or a light. In Java a parent reference can hold any child object. The real object then picks the method.
 
 ### Points
 1. It needs a parent reference and a child object.
 2. It needs at least one overridden method.
 3. The compiler checks only the reference type.
-4. The JVM checks the object type at run time.
+4. The JVM checks the real object at run time.
 5. This is also called late binding.
 6. A parent array can hold objects of many children.
-7. One loop then calls different behaviours with no `if`.
+7. One loop then calls different work, with no `if`.
 8. Fields are not dispatched, only instance methods are.
-9. `static` methods are picked at compile time, so no dispatch.
+9. `static` methods are fixed at compile time, so no dispatch.
 10. Abstract methods work only because of dispatch.
 
 ### Syntax
@@ -276,7 +276,7 @@ One call, many behaviours.
 **Two methods**.
 
 ### Definition
-Here `Resizable` declares `resizeWidth(int width)` and `resizeHeight(int height)`. `Rectangle` implements both and changes its own width and height. This shows that an interface can hold many methods.
+Think of a photo you can stretch sideways or up and down. Each direction has its own handle. In Java `Resizable` names two jobs, and `Rectangle` writes both.
 
 ### Points
 1. Two abstract methods mean the class must write both.
@@ -326,19 +326,19 @@ Two methods, one object.
 **Four levels**.
 
 ### Definition
-Java has four access levels for class members. They are `private`, default, `protected` and `public`. The package decides the middle two levels.
+Think of a house with four doors. One opens only for you, one for the family, one for relatives, one for all. In Java the four levels are `private`, default, `protected` and `public`. The package (a folder of related classes) decides the two middle levels.
 
 ### Points
 1. `private` works only inside the same class.
 2. Default, with no keyword, works inside the same package only.
-3. `protected` adds subclasses, even in other packages.
+3. `protected` adds child classes, even in other packages.
 4. `public` works everywhere, in every package and class.
 5. A protected member of another package comes only through inheritance.
 6. `private` is the tightest and `public` the widest.
 7. The order is private, default, protected, public.
 8. A top level class can be `public` or default only.
 9. The compiler checks access, so a wrong use fails.
-10. Good practice keeps fields private and exposes little.
+10. Good practice keeps fields private and shows little.
 
 ### Syntax
 ```java

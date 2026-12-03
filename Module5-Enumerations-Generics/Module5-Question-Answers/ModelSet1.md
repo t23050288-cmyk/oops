@@ -11,9 +11,9 @@ The printed text "value Of()" is the OCR form of `valueOf()`.
 
 ### Definition
 
-`values()` is a static method that returns an array of all constants. `valueOf()` is
-a static method that returns one constant for a given name. The compiler adds both
-methods to every enum type.
+Think of `values()` as a printed list on the wall.
+`valueOf()` is the finger that finds one name on that list.
+Both methods come free with every enum type.
 
 ### Points
 
@@ -85,8 +85,8 @@ Season is not winter
 
 **Conclusion:**
 
-`values()` shows the full constant list in declaration order. `valueOf()` turns a
-name string back into its constant, which menu programs need.
+`values()` shows the full constant list in declaration order.
+`valueOf()` turns a name string back into its constant, which menus need.
 
 Source: *ModelSet1, Q.9(c) - 6 marks*.
 
@@ -98,18 +98,19 @@ Source: *ModelSet1, Q.9(c) - 6 marks*.
 
 ### Definition
 
-Auto-boxing turns a primitive into its wrapper class automatically. Auto-unboxing
-turns a wrapper object back into its primitive automatically. When wrappers appear
-in an expression, Java unboxes them and does the arithmetic with primitives.
+Think of a wrapper as a coat over a value.
+In a sum, Java takes the coat off first.
+The arithmetic runs on the bare value.
+A new coat goes on only for a wrapper.
 
 ### Points
 
 1. The compiler adds the conversion calls, so the source stays clean.
 2. Unboxing happens before the operator runs.
-3. Operators are defined for primitives, so wrappers cannot use them directly.
+3. Operators are written for simple values, so wrappers need unboxing.
 4. The result is boxed only for a wrapper variable.
-5. A result assigned to a primitive stays primitive.
-6. Mixed wrapper types are unboxed, and the usual numeric promotion applies.
+5. A result assigned to a simple type stays simple.
+6. Mixed wrapper types are unboxed, and the usual number promotion applies.
 7. Division follows the operand types, so `Integer` division drops the fraction.
 8. Comparison operators unbox and return a `boolean`.
 9. A wrapper that holds `null` cannot be unboxed.
@@ -165,8 +166,9 @@ dOb > iOb   : false
 
 **Conclusion:**
 
-In expressions the wrapper objects are unboxed first. The arithmetic follows the
-normal primitive rules, and the result is boxed only for a wrapper.
+In expressions the wrapper objects are unboxed first.
+The arithmetic follows the normal simple rules.
+The result is boxed only for a wrapper.
 
 Source: *ModelSet1, Q.10(c) - 6 marks*.
 

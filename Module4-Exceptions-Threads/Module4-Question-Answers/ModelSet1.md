@@ -10,20 +10,20 @@ Questions from this paper that belong to Module 4, with full answers.
 *Model Set 1, Q.7(c), 6 marks.*
 
 ### Definition
-An exception is a run time error condition. It creates an object and changes the
-normal order of execution.
+Think of these terms as the parts of a first aid box. Each part has one clear job.
+In Java the same is true for the words we use to handle errors.
 
 ### Key terms
 1. **Exception**: the object that describes the error.
-2. **Throwable**: the parent class of everything that can be thrown.
-3. **try**: the guarded block where risky code is written.
-4. **catch**: the handler block that names the exception type.
-5. **throw**: the statement that raises an exception object.
-6. **throws**: the header clause that lists possible exceptions.
-7. **finally**: the block that always runs, used for cleanup.
-8. **Checked exception**: the compiler forces us to handle it.
+2. **Throwable**: the parent of everything we can throw.
+3. **try**: the guarded block where risky code sits.
+4. **catch**: the handler block. It names the error type.
+5. **throw**: the line that raises an error object.
+6. **throws**: the header clause that lists possible errors.
+7. **finally**: the block that always runs at the end.
+8. **Checked exception**: the compiler makes us handle it.
 9. **Unchecked exception**: a `RuntimeException`, not forced by the compiler.
-10. **Propagation**: passing an unhandled exception up to the caller.
+10. **Propagation**: passing an unhandled error up to the caller.
 
 ```java
 try {
@@ -40,8 +40,8 @@ try { riskyCode(); } catch (ExceptionType e) { handle(e); } finally { cleanup();
 ```
 
 ### Conclusion
-These terms form the vocabulary of the chapter. One short line for each term is
-enough for 6 marks.
+These words are the alphabet of the chapter. One short line for each is enough
+for 6 marks.
 
 ---
 
@@ -52,9 +52,8 @@ enough for 6 marks.
 *Model Set 1, Q.7(b), 7 marks.*
 
 ### Definition
-`IllegalAccessException` is a **checked** exception in `java.lang`. It means the
-code tried to use a class or member that it may not access. The compiler forces
-the method to declare it.
+Think of this error as a locked room. You reach for the handle and the door will not open.
+`IllegalAccessException` (an error for touching something we may not touch) is checked by the compiler.
 
 ### Points
 1. It is a checked exception, so `throws` is compulsory.
@@ -107,9 +106,10 @@ Vault opened
 main ends
 ```
 
+
 ### Conclusion
-A checked exception is declared by the thrower and caught by the caller. Then it
-prints cleanly instead of killing the program.
+The thrower declares the error and the caller catches it. Then it prints cleanly
+instead of killing the program.
 
 ---
 
@@ -120,8 +120,8 @@ prints cleanly instead of killing the program.
 *Dec2025/Jan2026, Q.8(c), 6 marks. Also Model Set 1, Q.8(c), 6 marks.*
 
 ### Definition
-A **nested try** is a try block placed inside another try block. It is used when
-one risky block holds a smaller risky part. Each level then gets its own handler.
+Think of a nested try as a small box inside a big box. The small box keeps its own things first.
+A nested try is a `try` block inside another `try`.
 
 ### Points
 1. The inner try handles its own errors first.
@@ -180,6 +180,7 @@ outer catch: Index 7 out of bounds for length 3
 after nested try
 ```
 
+
 ### Conclusion
 Nested try gives two levels of protection. The inner block handles local errors
 and the outer block is the safety net.
@@ -193,18 +194,18 @@ and the outer block is the safety net.
 *Dec2023/Jan2024, Q.9(a), 6 marks. Also Model Set 1, Q.9(a), 7 marks.*
 
 ### Definition
-A **thread** is one flow of control inside a program. It is a light weight
-process. Many threads can run together in one program and share memory.
+Think of a thread as one cook in a kitchen. Two cooks can work at the same time and share the same kitchen.
+A thread (one small worker inside the program) is one flow of control.
 
 ### Points
-1. A program in execution is called a **process**.
+1. A program in running state is called a process (a full running program).
 2. A process can be split into smaller units called threads.
-3. Every Java program starts with one **main thread**.
-4. Threads of one program share the heap and class variables.
-5. Each thread has its own stack and program counter.
-6. Shared memory makes thread communication cheap, but needs care.
-7. **Way 1**: extend the `Thread` class and override `run()`.
-8. **Way 2**: implement `Runnable` and pass the object to `Thread`.
+3. Every Java program starts with one main thread.
+4. Threads of one program share the heap (the common memory store).
+5. Each thread has its own stack (its own small work area).
+6. Shared memory makes talk between threads cheap, but needs care.
+7. Way 1: extend the `Thread` class and override `run()`.
+8. Way 2: implement `Runnable` and pass the object to `Thread`.
 9. The work goes in `run()`, and `start()` begins the thread.
 10. `start()` makes a new stack and calls `run()` there.
 
@@ -259,6 +260,7 @@ Runnable way     : 3
 main ends
 ```
 
+
 ### Conclusion
 A thread is one flow of control. Java gives two ways to make one: extend Thread or
 implement Runnable.
@@ -272,15 +274,15 @@ implement Runnable.
 *Dec2025/Jan2026, Q.10(a), 7 marks. Also Model Set 1, Q.10(a), 7 marks.*
 
 ### Definition
-Multithreading means running two or more threads at the same time in one program.
-All the threads share the same memory.
+Think of three friends running errands at the same time. Each one finishes on his own, and none waits for the other.
+In Java each friend is a thread, started with `start()`.
 
 ### Points
 1. Every program starts with one thread, `main`.
 2. `main` can create any number of child threads.
 3. Each child runs its own `run()` in its own stack.
 4. The scheduler decides the order, so output order changes.
-5. `start()` must be used to get real concurrency.
+5. `start()` must be used to get real side by side running.
 6. Calling `run()` directly just runs it in `main`.
 7. `sleep(ms)` pauses a thread and lets others run.
 8. `join()` makes `main` wait for the children.
@@ -343,6 +345,7 @@ Thread-B finished
 Thread-A finished
 main thread ends
 ```
+
 
 ### Conclusion
 Three thread objects, three `start()` calls and three `join()` calls. The program

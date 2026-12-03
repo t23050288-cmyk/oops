@@ -10,18 +10,18 @@ Questions from this paper that belong to Module 4, with full answers.
 *June/July 2024, Q.7(b), 7 marks.*
 
 ### Definition
-A **multiple catch** block is one try with two or more catch clauses. Each clause
-handles a different exception type.
+Think of many catch blocks as counters in a bank. You walk to the first counter that fits your case.
+In Java the first matching `catch` runs and the rest are skipped.
 
 ### Points
 1. One try block can have any number of catch blocks.
 2. Java checks the catch clauses from top to bottom.
 3. The first matching clause runs and the rest are skipped.
-4. Only one catch block runs for one exception.
+4. Only one catch block runs for one error.
 5. A specific exception must come before its parent class.
 6. If `catch (Exception e)` comes first, the code will not compile.
 7. A final `catch (Exception e)` works as a safety net.
-8. If nothing matches, the exception goes to the caller.
+8. If nothing matches, the error goes to the caller.
 
 ```java
 try {
@@ -76,9 +76,9 @@ ArrayIndexOutOfBoundsException: bad index 5
 --- end of test ---
 ```
 
+
 ### Conclusion
-Multiple catch blocks let one try handle several failures. Each block prints its
-own message, and only the first match runs.
+Many catch blocks let one try handle several failures. Only the first match runs.
 
 ---
 
@@ -89,8 +89,8 @@ own message, and only the first match runs.
 *June/July 2024, Q.7(c), 7 marks.*
 
 ### Definition
-`LessMarksException` is a user defined checked exception. It is raised when the
-valuator enters marks between 30 and 34. That range needs revaluation.
+Think of a teacher who sends papers in a certain band for a second look. Marks from 30 to 34 get that second look.
+In Java we raise a custom exception for that band.
 
 ### Points
 1. The class extends `Exception`, so it is checked.
@@ -151,6 +151,7 @@ Exception: Marks 32 are in the 30-34 range, needs revaluation
 Marks 25: fail
 ```
 
+
 ### Conclusion
 The exception fires only for the 30 to 34 band. Other values take their normal
 path.
@@ -164,19 +165,18 @@ path.
 *June/July 2024, Q.8(b), 7 marks.*
 
 ### Definition
-A **NullPointerException** happens when we use a reference that holds `null`. An
-**ArithmeticException** happens when an integer is divided by zero. Both are
-unchecked exceptions.
+Think of a `NullPointerException` as calling a seat that is empty. Think of an `ArithmeticException` as sharing sweets among zero friends.
+Both are unchecked (not forced by the compiler).
 
 ### Points
-1. **NullPointerException** is unchecked, a child of `RuntimeException`.
+1. `NullPointerException` is unchecked, a child of `RuntimeException`.
 2. It happens when a method is called on `null`.
 3. It also happens when a field is read from `null`.
-4. Fix: check for null before use, or initialize it.
-5. **ArithmeticException** is also unchecked.
-6. Integer division by zero causes it, as in `10 / 0`.
-7. Floating point division by zero gives `Infinity`, not an exception.
-8. The modulus operator `%` with zero also throws it.
+4. Fix: check for null before use, or set a value.
+5. `ArithmeticException` is also unchecked.
+6. Whole number division by zero causes it, as in `10 / 0`.
+7. Decimal division by zero gives `Infinity`, not an error.
+8. The `%` operator with zero also throws it.
 9. Fix: check the divisor before dividing.
 
 ```java
@@ -222,9 +222,10 @@ ArithmeticException: / by zero
 program continues
 ```
 
+
 ### Conclusion
 NullPointerException means we used nothing as an object. ArithmeticException means
-we divided an integer by zero. Both are unchecked and easy to catch.
+we divided a whole number by zero. Both are unchecked and easy to catch.
 
 ---
 
@@ -235,8 +236,8 @@ we divided an integer by zero. Both are unchecked and easy to catch.
 *June/July 2024, Q.8(c), 7 marks.*
 
 ### Definition
-A negative odd number is below zero and not divisible by 2. Examples are -3, -7
-and -11. The program rejects such numbers with a custom exception.
+Think of a gate guard with one odd rule. He stops only visitors who are both negative and odd.
+In Java the check is `n < 0 && n % 2 != 0`. The guard raises a custom exception.
 
 ### Points
 1. The condition is `n < 0 && n % 2 != 0`.
@@ -294,6 +295,7 @@ Caught: -3 is a negative odd number
 7 is accepted
 ```
 
+
 ### Conclusion
 The custom exception separates a bad value from a good one. The loop keeps running
 after each rejection.
@@ -307,8 +309,8 @@ after each rejection.
 *June/July 2024, Q.9(b), 8 marks.*
 
 ### Definition
-The program creates four thread objects. Each one sleeps for 500 milliseconds.
-Then it prints its name and the words "Before Quitting".
+Think of four people who set the same alarm. They all wake at about the same time, so the order is a surprise.
+In Java `sleep(500)` (a short pause) does the same.
 
 ### Points
 1. The thread name is passed through `super(name)`.
@@ -368,6 +370,7 @@ Thread-1 Before Quitting
 All four threads have quit
 ```
 
+
 ### Conclusion
 Four threads sleep for 500 ms each. Each one prints its name just before it quits.
 
@@ -380,9 +383,8 @@ Four threads sleep for 500 ms each. Each one prints its name just before it quit
 *June/July 2024, Q.9(a), 6 marks.*
 
 ### Definition
-The `Thread` class in `java.lang` has methods to create, control and inspect a
-thread. Most are called on a thread object. A few are static and act on the
-current thread.
+Think of the `Thread` class as a remote control. Each button does one small job on the thread.
+`start()`, `sleep()` and `join()` are three of those buttons.
 
 ### Points
 1. `start()` starts the thread and the JVM calls `run()`.
@@ -462,8 +464,9 @@ isDaemon()      : false
 sleep() done, main ends
 ```
 
+
 ### Conclusion
-The Thread class has a method for every need. Start it, name it, pause it, check
+The Thread class has a button for every need. Start it, name it, pause it, check
 it, wait for it and read its state.
 
 ---
@@ -475,13 +478,13 @@ it, wait for it and read its state.
 *June/July 2024, Q.10(b), 8 marks.*
 
 ### Definition
-Four threads are created here. Each thread makes a random number and prints it.
-Then it sleeps for 800 milliseconds and ends.
+Think of four people each rolling a dice. Each roll is different, so the numbers change every round.
+In Java `Random` (a number maker) gives each thread its own value.
 
 ### Points
 1. `java.util.Random` is used to make the number.
 2. `nextInt(100) + 1` gives a value from 1 to 100.
-3. Each thread creates its own `Random` object, so values differ.
+3. Each thread makes its own `Random` object, so values differ.
 4. `sleep(800)` pauses the thread after printing.
 5. The thread quits by itself when `run()` returns.
 6. A quitting line after the sleep shows the delay.
@@ -544,6 +547,7 @@ T3 quitting
 main ends
 ```
 
+
 ### Conclusion
 Each thread prints one random number, waits 800 ms and quits. The four numbers
 appear before any quitting line.
@@ -557,8 +561,8 @@ appear before any quitting line.
 *June/July 2024, Q.10(a), 6 marks. Also BCS306A set 11, Q.9(b), 6 marks.*
 
 ### Definition
-`isAlive()` tells whether a thread has started and is still running. `join()`
-makes the calling thread wait until another thread finishes.
+Think of `isAlive()` as asking "is he still inside the office?". Think of `join()` as waiting at the gate until he comes out.
+One checks, the other waits.
 
 ### Points
 1. `isAlive()` returns `true` after `start()` and before the end.
@@ -632,6 +636,7 @@ One alive? false
 Two alive? false
 main thread exiting
 ```
+
 
 ### Conclusion
 `isAlive()` answers "is it still running". `join()` answers "wait until it is

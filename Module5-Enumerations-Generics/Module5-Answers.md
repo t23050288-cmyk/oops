@@ -2,22 +2,23 @@
 ## Enumerations, Type Wrappers, Autoboxing and Generics
 
 Simple words only. This file covers every Module 5 part in the eight BCS306A
-papers. I picked the parts by topic, not by the printed module number. Some papers print
-these topics under Q.9 and some under Q.10. A few papers mix them with thread
-questions, so I left those parts out.
+papers. I picked the parts by topic, not by the printed module number.
+Some papers print these topics under Q.9 and some under Q.10.
+A few papers mix them with thread questions, so I left those parts out.
 
-Every answer has the same shape. It gives a definition, then points, then a small
-example, then the syntax. A full program with its real output follows. A short
-conclusion ends each answer.
+Every answer has the same shape. First a definition, then points, then a small
+example, then the syntax. A full program with its real output follows.
+A short conclusion ends each answer.
 
-All programs sit in [programs/](programs/), one folder per question. Each one was
-compiled with `javac` and run with `java` on JDK 17. Nothing in the output blocks
-is typed by hand.
+All programs sit in [programs/](programs/), one folder per question.
+Each one was compiled with `javac` and run with `java` on JDK 17.
+Nothing in the output blocks is typed by hand.
 
 A small warning about the question text. The papers are partly typed and partly
-OCR (text read by a machine). So a few words come out strange. You may see
-`valueof` for `valueOf`, or `values of ( )` for `valueOf( )`. I kept every
-question exactly as printed. Each answer uses the correct Java name `valueOf()`.
+OCR (text read by a machine). So a few words come out strange.
+You may see `valueof` for `valueOf`, or `values of ( )` for `valueOf( )`.
+I kept every question exactly as printed.
+Each answer uses the correct Java name `valueOf()`.
 
 ### Where each question comes from
 
@@ -48,10 +49,10 @@ question exactly as printed. Each answer uses the correct Java name `valueOf()`.
 | 23 | Generic class with two type parameters | not printed | - | - |
 | 24 | General form of a generic class | not printed | - | - |
 
-Generics is the one gap. None of the eight papers prints a generics question. The
-syllabus still lists three generics sub topics, and they are easy marks. So Q.22
-to Q.24 cover them from the textbook. If a generics question comes in your paper,
-those three answers are ready.
+Generics is the one gap. None of the eight papers prints a generics question.
+The syllabus still lists three generics sub topics, and they are easy marks.
+So Q.22 to Q.24 cover them from the textbook.
+If a generics question comes in your paper, those three answers are ready.
 
 ---
 
@@ -59,9 +60,11 @@ those three answers are ready.
 
 ### Definition
 
-An enumeration is a fixed list of named constants. Java builds it with the `enum`
-keyword. The whole list then becomes a class type. Each name in the list is a
-constant, and each constant is an object.
+Think of an enum (a fixed list of names) as a printed menu card.
+The card never changes, and no waiter can add a dish.
+In Java we write that card with the `enum` keyword.
+The card becomes a class type.
+Each name on it becomes an object.
 
 ### Points
 
@@ -80,7 +83,6 @@ constant, and each constant is an object.
 
 ```java
 enum Apple { A, B, C, D, E }     // five constants
-
 Apple[] all = Apple.values();    // all five constants
 Apple ap = Apple.valueOf("C");   // the constant C
 int pos = ap.ordinal();          // pos is 2
@@ -134,7 +136,7 @@ Exception: No enum constant Apple.Winesap
 
 **Conclusion:**
 
-An enum is a fixed list of constants. `values()` walks the list, and
+An enum is a fixed list of constants. `values()` walks the whole list.
 `valueOf()` turns a name into a constant.
 
 Source: *Dec2024-Jan2025, Q.10(a) - 10 marks*.
@@ -149,9 +151,8 @@ This question has two parts. I answer each part with its own short program.
 
 #### Definition
 
-An enumeration is a list of named constants. Java
-treats the list as a class, and each constant is an object. We use it for small
-fixed sets of values. The days of a week are one example.
+Think of an enum as the seven days of a week. The set is small and fixed.
+Java treats that list as a class, and each day is an object.
 
 #### Points
 
@@ -170,7 +171,6 @@ fixed sets of values. The days of a week are one example.
 
 ```java
 enum Day { MON, TUE, WED, THU, FRI, SAT, SUN }
-
 Day d = Day.WED;                 // one constant
 System.out.println(d.ordinal()); // 2
 Day[] all = Day.values();        // all seven constants
@@ -219,16 +219,18 @@ superclass : java.lang.Enum
 It is a working day
 ```
 
-The output shows three useful facts. `name()` returns the same text as printing
-the constant. The ordinal of `WED` is 2, so counting starts at 0. The parent of
-`Day` is `java.lang.Enum`, which proves an enum is a real class.
+The output shows three useful facts. `name()` gives the same text as the
+constant. The ordinal of `WED` is 2, so counting starts at 0.
+The parent of `Day` is `java.lang.Enum`, so an enum is a real class.
 
 ### (ii) Type wrappers
 
 #### Definition
 
-A type wrapper holds one primitive value inside an object. Java has
-one wrapper for each of the eight primitive types. All of them live in `java.lang`.
+Think of a wrapper as a labelled box that holds one value.
+A type wrapper is that box for a simple value.
+Java has one wrapper for each of the eight simple types.
+All of them live in `java.lang`.
 
 #### Points
 
@@ -239,8 +241,8 @@ one wrapper for each of the eight primitive types. All of them live in `java.lan
 5. Generics and collections need objects, so they need wrappers.
 6. Wrappers also give handy helpers like `parseInt()`.
 7. Each wrapper holds the limits, like `Integer.MAX_VALUE`.
-8. A wrapper can be `null`, but a primitive cannot.
-9. Wrapper objects are immutable, so their value never changes.
+8. A wrapper can be `null`, but a simple value cannot.
+9. Wrapper objects cannot change, so their value stays fixed.
 
 **Example:**
 
@@ -290,8 +292,8 @@ boolean value  : false
 
 **Conclusion:**
 
-An enum gives a fixed list of constants. A type wrapper gives a primitive value an
-object form, so generics can use it.
+An enum gives a fixed list of constants.
+A type wrapper gives a simple value an object form, so generics can use it.
 
 Source: *JuneJuly2025, Q.9(b) - 10 marks*.
 
@@ -299,17 +301,17 @@ Source: *JuneJuly2025, Q.9(b) - 10 marks*.
 
 ## Q3. Define inter-thread communication, enumeration, type wrappers, auto-boxing and auto-unboxing in Java.
 
-This is a short definition question. Four terms belong to this module, and the
-thread term gets one line.
+This is a short definition question. Four terms belong to this module.
+The thread term gets one line.
 
 ### Definition
 
-**Enumeration:** a list of named constants, built with the `enum` keyword.
-**Type wrapper:** a class that holds one primitive value as an object.
-**Auto-boxing:** the compiler turns a primitive into its wrapper object for you.
-**Auto-unboxing:** the compiler turns a wrapper object back into a primitive.
-**Inter-thread communication:** one thread tells another that work is ready. It
-uses `wait()`, `notify()` and `notifyAll()`.
+Think of a labelled box for each term here.
+An **enumeration** is a fixed list of names.
+A **type wrapper** is an object with one simple value inside.
+**Auto-boxing** means Java packs a value into an object by itself.
+**Auto-unboxing** means Java takes that value back out.
+**Inter-thread communication** means one thread tells another that work is ready.
 
 ### Points
 
@@ -369,8 +371,8 @@ auto-unboxed value : 99
 
 **Conclusion:**
 
-An enum is a named constant object. A type wrapper is an object with a primitive
-inside. Auto-boxing and auto-unboxing move values between the two forms.
+An enum is a named constant object. A type wrapper is an object with a value inside.
+Auto-boxing and auto-unboxing move values between the two forms.
 
 Source: *JuneJuly2025-Makeup, Q.10(a) - 5 marks*.
 
@@ -383,9 +385,10 @@ The compiler adds both methods to every enum.
 
 ### Definition
 
-`values()` returns an array with every constant of the enum, in declaration order.
-`valueOf(String)` takes a constant name as text and returns that constant object.
-Both methods are public and static, and they belong to the enum type.
+Think of `values()` as the full roll call of a class.
+The teacher reads every name in order.
+`valueOf("D")` is the opposite.
+You give one name, and the teacher points to that student.
 
 ### Points
 
@@ -447,8 +450,8 @@ same object as Apple.D ? true
 
 **Conclusion:**
 
-`values()` gives the whole list in order. `valueOf()` turns a
-constant name back into the constant object.
+`values()` gives the whole list in order.
+`valueOf()` turns a constant name back into the constant object.
 
 Source: *JuneJuly2025-Makeup, Q.10(b) - 5 marks*.
 
@@ -458,10 +461,8 @@ Source: *JuneJuly2025-Makeup, Q.10(b) - 5 marks*.
 
 ### Definition
 
-`values()` and `valueOf()` are two methods that every enum gets free. `values()`
-returns an array of all constants of the enum. `valueOf(String)` returns the one
-constant whose name matches the text.
-
+Think of `values()` as a tray of all the season cards.
+`valueOf("RAINY")` picks one card from the tray by its name.
 Both are public and static, so we call them on the enum name.
 
 ### Points
@@ -472,7 +473,7 @@ Both are public and static, so we call them on the enum name.
 4. `values()` gives a new array each time.
 5. `valueOf()` is used when the constant name arrives as text.
 6. Text can come from a menu, a file or user input.
-7. The match is case sensitive, so "rainy" does not match `RAINY`.
+7. The match is case sensitive, so `rainy` does not match `RAINY`.
 8. A wrong name throws `IllegalArgumentException`, so keep the call in `try`.
 9. The returned object is the same constant that already exists.
 10. An enum can carry data, and `valueOf()` returns that data intact.
@@ -481,7 +482,6 @@ Both are public and static, so we call them on the enum name.
 
 ```java
 enum Season { SUMMER, RAINY, WINTER }
-
 Season s = Season.valueOf("RAINY");   // s is RAINY
 for (Season x : Season.values()) {    // walks all three
     System.out.println(x);
@@ -536,8 +536,8 @@ name of s = RAINY, ordinal = 1
 
 **Conclusion:**
 
-`values()` walks the whole enum in declaration order. `valueOf()` turns a name
-string into the constant object.
+`values()` walks the whole enum in declaration order.
+`valueOf()` turns a name string into the constant object.
 
 Source: *Dec2025-Jan2026, Q.9(c) - 6 marks*.
 
@@ -547,14 +547,14 @@ Source: *Dec2025-Jan2026, Q.9(c) - 6 marks*.
 
 ### Definition
 
-Every enum inherits `java.lang.Enum`, and that class gives `compareTo()` and
-`equals()`. `compareTo(E other)` compares two constants by their position. It
-returns a negative, zero or positive number. `equals(Object obj)` tells whether two
-references point to the same constant.
+Think of a queue of students arranged by roll number.
+`compareTo()` says who stands first.
+`equals()` asks a simpler question: are these two the same student?
+Every enum inherits both methods from `java.lang.Enum`.
 
 ### Points
 
-1. An enum implements `Comparable<E>`, so `compareTo()` is ready to use.
+1. An enum implements `Comparable<E>`, so `compareTo()` is ready.
 2. The comparison uses `ordinal()`, so declaration order decides the result.
 3. A negative result means the first constant comes before the second.
 4. Zero means both references point to the same constant.
@@ -621,8 +621,8 @@ constants before C = 2, constants after C = 2
 
 **Conclusion:**
 
-`compareTo()` orders constants by their declaration position. `equals()` checks
-identity, so enums are safe to sort and search.
+`compareTo()` orders constants by their declaration position.
+`equals()` checks identity, so enums are safe to sort and search.
 
 Source: *Dec2025-Jan2026, Q.10(b) - 7 marks*.
 
@@ -634,9 +634,9 @@ The printed text "value Of()" is the OCR form of `valueOf()`.
 
 ### Definition
 
-`values()` is a static method that returns an array of all constants. `valueOf()` is
-a static method that returns one constant for a given name. The compiler adds both
-methods to every enum type.
+Think of `values()` as a printed list on the wall.
+`valueOf()` is the finger that finds one name on that list.
+Both methods come free with every enum type.
 
 ### Points
 
@@ -708,8 +708,8 @@ Season is not winter
 
 **Conclusion:**
 
-`values()` shows the full constant list in declaration order. `valueOf()` turns a
-name string back into its constant, which menu programs need.
+`values()` shows the full constant list in declaration order.
+`valueOf()` turns a name string back into its constant, which menus need.
 
 Source: *ModelSet1, Q.9(c) - 6 marks*.
 
@@ -719,9 +719,10 @@ Source: *ModelSet1, Q.9(c) - 6 marks*.
 
 ### Definition
 
-`values()` and `valueOf()` are two ready methods of every enumeration. `values()`
-returns an array of all constants. `valueOf()` returns one constant for a given
-name. The compiler declares both inside the enum class.
+Think of a form with two blank lines to fill.
+Line one is `enum-type[] a = enum-type.values()`.
+Line two is `enum-type c = enum-type.valueOf("NAME")`.
+The compiler declares both methods inside the enum class.
 
 ### Points
 
@@ -729,11 +730,10 @@ name. The compiler declares both inside the enum class.
 2. So `values()` on `Direction` returns a `Direction[]` array.
 3. The return type is an array, not a list.
 4. `length` and the index operator work on it directly.
-5. `values()` fits an improved `for` loop with no index variable.
+5. `values()` fits an improved `for` loop with no index.
 6. `valueOf()` takes one `String` and returns one constant.
 7. The string must be the exact name, with the same capitals.
-8. A wrong name throws `IllegalArgumentException`, and `null` throws
-   `NullPointerException`.
+8. A wrong name throws `IllegalArgumentException`, and `null` throws `NullPointerException`.
 9. You cannot declare these methods yourself, because the compiler owns them.
 10. A two argument form `Enum.valueOf(Class, String)` exists for library code.
 
@@ -741,7 +741,6 @@ name. The compiler declares both inside the enum class.
 
 ```java
 enum Direction { NORTH, EAST, SOUTH, WEST }
-
 Direction[] dirs = Direction.values();      // four constants
 Direction d = Direction.valueOf("SOUTH");   // one constant
 ```
@@ -795,13 +794,14 @@ Source: *BCS306A11, Q.10(a) - 6 marks*.
 
 ### Definition
 
-A type wrapper is a class that holds one primitive value inside an object. Java
-gives eight wrapper classes, one for each primitive type. All of them live in
-`java.lang`, so no import is needed.
+Think of a courier box that can hold any small thing.
+A type wrapper is that box for a simple value.
+Java gives eight boxes, one for each simple type.
+All eight live in `java.lang`, so no import is needed.
 
 ### Points
 
-1. There are eight wrappers, one for each primitive type.
+1. There are eight wrappers, one for each simple type.
 2. Four are `Byte`, `Short`, `Integer` and `Long`.
 3. The others are `Float`, `Double`, `Character` and `Boolean`.
 4. Six of them extend `java.lang.Number`.
@@ -809,7 +809,7 @@ gives eight wrapper classes, one for each primitive type. All of them live in
 6. `Number` declares `byteValue()`, `intValue()` and four more value methods.
 7. `Character` gives helpers like `isDigit()` and `toUpperCase()`.
 8. `Boolean` gives `parseBoolean()` and the constants `TRUE` and `FALSE`.
-9. Wrapper classes are final, and their objects are immutable.
+9. Wrapper classes are final, and their objects cannot change.
 10. The old constructors are deprecated, so use `valueOf()` instead.
 
 **Example:**
@@ -871,8 +871,8 @@ char range: 0 to 65535
 
 **Conclusion:**
 
-Java has eight type wrappers, one for each primitive. Each one stores a primitive as
-an object and offers conversion methods and useful limits.
+Java has eight type wrappers, one for each simple type.
+Each one stores a value as an object and gives conversion methods.
 
 Source: *Dec2023-Jan2024, Q.10(a) - 6 marks*.
 
@@ -882,18 +882,19 @@ Source: *Dec2023-Jan2024, Q.10(a) - 6 marks*.
 
 ### Definition
 
-A type wrapper is a class that holds one primitive value as an object. We use it
-when Java needs an object instead of a primitive. It also gives many helper methods
-for converting and testing values.
+Think of a toolbox that turns text into numbers.
+A type wrapper is that toolbox.
+We reach for it when Java wants an object, not a simple value.
+It also gives ready helpers for converting and testing values.
 
 ### Points
 
-1. Generics take reference types only, so `ArrayList<Integer>` is legal.
+1. Generics take object types only, so `ArrayList<Integer>` is legal.
 2. `ArrayList<int>` does not compile, so the wrapper is required.
 3. Collections store objects only, so every stored value is boxed.
 4. Wrappers turn text into numbers with `Integer.parseInt("123")`.
 5. `Double.parseDouble("4.75")` and `Boolean.parseBoolean("true")` do the same.
-6. Wrappers turn numbers into other forms with `Integer.toBinaryString(10)`.
+6. Wrappers turn numbers into text with `Integer.toBinaryString(10)`.
 7. `Integer.toHexString(255)` gives the hexadecimal text of a number.
 8. `Character` gives tests like `isDigit()` and `isLetter()`.
 9. `Integer.MAX_VALUE` gives the limit of an `int` without hard coding.
@@ -953,8 +954,8 @@ Integer MAX   : 2147483647
 
 **Conclusion:**
 
-Type wrappers turn primitives into objects. They also
-give ready made conversion and testing methods.
+Type wrappers turn simple values into objects.
+They also give ready made conversion and testing methods.
 
 Source: *JuneJuly2024, Q.9(c) - 6 marks*.
 
@@ -964,22 +965,23 @@ Source: *JuneJuly2024, Q.9(c) - 6 marks*.
 
 ### Definition
 
-A type wrapper is a class that holds a primitive value inside an object. Java has
-eight of them, from `Byte` to `Boolean`. Boxing puts a primitive into a wrapper
-object, and unboxing takes the value back out. Since JDK 5 both steps happen
-automatically, so we call them auto-boxing and auto-unboxing.
+Think of a wrapper as a small parcel around a value.
+Boxing is putting the value in the parcel.
+Unboxing is taking it out again.
+Since JDK 5 Java does both steps for us.
+We call them auto-boxing and auto-unboxing.
 
 ### Points
 
 1. All eight wrappers sit in `java.lang` and are final.
-2. Wrapper objects are immutable, so the value inside never changes.
+2. Wrapper objects cannot change, so the value inside stays fixed.
 3. The six numeric wrappers extend `Number` and share its value methods.
 4. `Character` and `Boolean` are separate, because they are not numbers.
 5. `Integer.valueOf(100)` is the correct way to build a wrapper today.
 6. The old constructors are deprecated since Java 9.
 7. Generics and collections need objects, so they need wrappers.
 8. Wrappers give parsing methods, formatting methods and limit constants.
-9. A wrapper can be `null`, but a primitive cannot.
+9. A wrapper can be `null`, but a simple value cannot.
 10. Auto-boxing is the compiler's job, so the bytecode is the same.
 
 **Example:**
@@ -1031,8 +1033,8 @@ used in expression     : 250
 
 **Conclusion:**
 
-Type wrappers give a primitive an object form. Auto-boxing and auto-unboxing move
-values between the two forms without manual method calls.
+Type wrappers give a simple value an object form.
+Auto-boxing and auto-unboxing move values between the two forms.
 
 Source: *Dec2024-Jan2025, Q.10(b) - 10 marks*.
 
@@ -1042,9 +1044,9 @@ Source: *Dec2024-Jan2025, Q.10(b) - 10 marks*.
 
 ### Definition
 
-The numeric type wrappers are `Byte`, `Short`, `Integer`, `Long`, `Float` and
-`Double`. All six extend `java.lang.Number`. Each one gives methods to take the
-value out in any numeric form. They can also parse text and read the limits.
+Think of the six numeric wrappers as a set of measuring cups.
+Each cup can pour its value out in a different unit.
+They also read text and show the limits.
 
 ### Points
 
@@ -1122,8 +1124,8 @@ floatValue()  : 7000.0
 
 **Conclusion:**
 
-The numeric wrappers share the `xxxValue()` methods. They add
-parsing, formatting, comparison and limit constants of their own.
+The numeric wrappers share the `xxxValue()` methods.
+They add parsing, formatting, comparison and limit constants of their own.
 
 Source: *BCS306A11, Q.10(b) - 6 marks*.
 
@@ -1133,22 +1135,22 @@ Source: *BCS306A11, Q.10(b) - 6 marks*.
 
 ### Definition
 
-Unboxing takes the primitive value out of a type wrapper object. When the compiler
-does it for you, we call it auto-unboxing. It came in with JDK 5. Before that, every
-value needed a call like `iOb.intValue()`.
+Think of a wrapper as an envelope with a note inside.
+Unboxing opens the envelope and takes the note out.
+Java opens it for us since JDK 5.
 
 ### Points
 
 1. Auto-unboxing is the reverse of auto-boxing.
-2. Boxing goes from primitive to object, and unboxing goes back.
+2. Boxing goes from value to object, and unboxing goes back.
 3. The compiler adds the matching `xxxValue()` call for you.
 4. For `Integer` the call is `intValue()`.
 5. Unboxing happens in assignments, arithmetic, comparisons and method calls.
-6. Operators like `+` and `>` work on primitives only.
+6. Operators like `+` and `>` work on simple values only.
 7. So Java unboxes both sides before it applies the operator.
-8. A wrapper can unbox into a wider primitive.
+8. A wrapper can unbox into a wider simple type.
 9. Unboxing a `null` wrapper throws `NullPointerException`.
-10. The wrapper object does not change, because it is immutable.
+10. The wrapper object does not change, because it cannot change.
 
 **Example:**
 
@@ -1208,8 +1210,8 @@ after adding 20  520
 
 **Conclusion:**
 
-Unboxing takes the primitive out of a wrapper. Since JDK 5 the compiler
-does it wherever a primitive is needed.
+Unboxing takes the simple value out of a wrapper.
+Since JDK 5 the compiler does it wherever a simple value is needed.
 
 Source: *Dec2023-Jan2024, Q.9(c) - 8 marks*.
 
@@ -1219,21 +1221,21 @@ Source: *Dec2023-Jan2024, Q.9(c) - 8 marks*.
 
 ### Definition
 
-Auto-boxing wraps a primitive into its wrapper class automatically. Auto-unboxing
-unwraps a wrapper back into its primitive automatically. Inside an expression the
-compiler unboxes the operands and applies the operator. It boxes the result again
-only if the result goes into a wrapper.
+Think of a wrapper as a boxed value in a shop.
+In a sum, Java first takes the value out of the box.
+It works with the plain value.
+Then it puts the answer in a new box if needed.
 
 ### Points
 
-1. Arithmetic operators work on primitives, so wrapper operands are unboxed.
-2. The result of the arithmetic is a plain primitive value.
+1. Arithmetic operators work on simple values, so wrapper operands are unboxed.
+2. The result of the arithmetic is a plain value.
 3. It is boxed only when it goes into a wrapper.
 4. `++iOb` means unbox, add one, and box the new value.
 5. `iOb += 5` means unbox, add five, and box the sum.
 6. Comparison operators unbox both sides, so `iOb > 150` is legal.
 7. A comparison result is a `boolean`, and it can be boxed.
-8. Mixed wrapper types are unboxed and then promoted by numeric rules.
+8. Mixed wrapper types are unboxed and then promoted by number rules.
 9. So `Integer` plus `Double` gives a `double`.
 10. `==` between two wrappers compares references, not values.
 
@@ -1291,7 +1293,8 @@ iOb is greater than 150
 
 **Conclusion:**
 
-In an expression Java unboxes the operands. It runs the operator on primitives.
+In an expression Java unboxes the operands first.
+It runs the operator on plain values.
 Then it boxes the result if it goes into a wrapper.
 
 Source: *Dec2023-Jan2024, Q.10(b) - 6 marks*.
@@ -1302,19 +1305,20 @@ Source: *Dec2023-Jan2024, Q.10(b) - 6 marks*.
 
 ### Definition
 
-Auto-boxing turns a primitive into a wrapper object automatically. Auto-unboxing
-turns a wrapper object back into a primitive automatically. The compiler adds the
-conversion, so the source code stays clean.
+Think of a method as a machine with an inlet and an outlet.
+The inlet can take a box, and the machine opens it.
+The outlet can hand back a new box.
+Java does the packing at both ends.
 
 ### Points
 
 1. In an expression, wrapper operands are unboxed before the operator runs.
 2. The result is boxed only for a wrapper variable.
-3. Mixed types are promoted after unboxing, by the usual numeric rules.
-4. A method can take a wrapper and get a primitive.
+3. Mixed types are promoted after unboxing, by the usual number rules.
+4. A method can take a wrapper and get a simple value.
 5. The argument is boxed at the call, with no extra code.
 6. A method can declare a wrapper return type.
-7. A method can take a primitive and get a wrapper.
+7. A method can take a simple value and give a wrapper.
 8. Widening beats boxing when a method is overloaded.
 9. For an `int` argument, `f(long)` is chosen before `f(Integer)`.
 10. A wrapper argument may be `null`.
@@ -1324,7 +1328,6 @@ conversion, so the source code stays clean.
 ```java
 static int square(Integer v) { return v * v; }   // unboxed inside
 static Integer makeBox(int v) { return v; }      // boxed on return
-
 square(7);              // 7 is boxed at the call
 int x = makeBox(25);    // result is unboxed
 ```
@@ -1374,8 +1377,8 @@ dOb * 4     : 10.0
 
 **Conclusion:**
 
-Auto-boxing and auto-unboxing let primitives and wrappers mix freely. The compiler
-inserts every conversion for you.
+Auto-boxing and auto-unboxing let simple values and wrappers mix freely.
+The compiler inserts every conversion for you.
 
 Source: *JuneJuly2024, Q.10(c) - 6 marks*.
 
@@ -1385,20 +1388,22 @@ Source: *JuneJuly2024, Q.10(c) - 6 marks*.
 
 ### Definition
 
-Autoboxing turns a primitive value into an object of its wrapper class
-automatically. So an `int` becomes an `Integer` with no method call. The reverse
-step, taking the primitive back out, is auto-unboxing. Both arrived in JDK 5.
+Think of autoboxing as a shop that wraps your gift for free.
+You hand over a plain value, and you get a neat parcel back.
+Autoboxing means Java wraps a simple value into an object by itself.
+Auto-unboxing is the unwrapping.
+Both arrived in JDK 5.
 
 ### Points
 
 1. The compiler adds `Integer.valueOf(10)` for boxing.
 2. It adds `iOb.intValue()` for unboxing.
 3. It works in assignments, expressions, method calls and returns.
-4. It also works in array initialisers, `switch` and conditions.
+4. It also works in array setup lines, `switch` and conditions.
 5. Inside an expression, wrapper operands are unboxed first.
-6. The arithmetic runs on primitives.
+6. The arithmetic runs on plain values.
 7. It removes the old manual code.
-8. Generics need it, because a type parameter cannot be a primitive.
+8. Generics need it, because `T` cannot be a simple type.
 9. Collections need it, because a `List` stores objects only.
 10. Unboxing a `null` wrapper throws `NullPointerException`.
 
@@ -1457,8 +1462,8 @@ total = 50
 
 **Conclusion:**
 
-Autoboxing is the automatic primitive to wrapper conversion. Inside an expression
-it lets wrapper objects join ordinary arithmetic like plain values.
+Autoboxing is the automatic value to wrapper conversion.
+Inside an expression it lets wrappers join ordinary arithmetic.
 
 Source: *JuneJuly2025, Q.10(b) - 10 marks*.
 
@@ -1468,9 +1473,10 @@ Source: *JuneJuly2025, Q.10(b) - 10 marks*.
 
 ### Definition
 
-Auto-boxing wraps a primitive into its type wrapper automatically. Auto-unboxing
-takes the primitive back out of the wrapper automatically. Both are compiler
-features from JDK 5, and both work with all eight wrapper classes.
+Think of an array of boxes on a shelf.
+You can fill each box with a plain number.
+Java packs each number as it goes in.
+It unpacks each number when you add them up.
 
 ### Points
 
@@ -1538,8 +1544,8 @@ grade is a letter : true
 
 **Conclusion:**
 
-Auto-boxing and auto-unboxing work with every wrapper class. They also work in every
-place where a primitive and an object type meet.
+Auto-boxing and auto-unboxing work with every wrapper class.
+They also work wherever a simple value and an object type meet.
 
 Source: *JuneJuly2025-Makeup, Q.9(c) - 10 marks*.
 
@@ -1549,22 +1555,22 @@ Source: *JuneJuly2025-Makeup, Q.9(c) - 10 marks*.
 
 ### Definition
 
-Autoboxing wraps a primitive into a wrapper object automatically. Unboxing unwraps a
-wrapper object back into a primitive automatically. In an expression the compiler
-unboxes the operands and applies the operator. It boxes the result only if the
-result is stored in a wrapper.
+Think of a wrapper as a sealed packet.
+Inside an expression Java opens the packet first.
+The sum runs on plain values.
+Then Java seals the answer in a new packet.
 
 ### Points
 
-1. Arithmetic operators need primitives, so wrapper operands are unboxed first.
-2. The result of the arithmetic is a primitive value.
+1. Arithmetic operators need simple values, so wrapper operands are unboxed first.
+2. The result of the arithmetic is a simple value.
 3. That result is boxed when it is stored in a wrapper.
 4. `++` and `--` work on wrappers, with unbox and box steps.
 5. Compound operators like `+=` and `*=` work the same way.
 6. Comparison and logical operators unbox their operands.
 7. They produce a `boolean`, which can be boxed into a `Boolean`.
 8. The ternary operator returns a wrapper when both branches fit.
-9. Mixed wrapper types are unboxed and promoted by numeric rules.
+9. Mixed wrapper types are unboxed and promoted by number rules.
 10. A `null` wrapper in an expression throws `NullPointerException`.
 
 **Example:**
@@ -1623,8 +1629,9 @@ after iOb--  : 15
 
 **Conclusion:**
 
-In an expression Java unboxes the wrapper operands first. It runs the operator on
-plain values. Then it boxes the result if it is stored in a wrapper.
+In an expression Java unboxes the wrapper operands first.
+It runs the operator on plain values.
+Then it boxes the result if it is stored in a wrapper.
 
 Source: *Dec2025-Jan2026, Q.10(c) - 6 marks*.
 
@@ -1634,18 +1641,19 @@ Source: *Dec2025-Jan2026, Q.10(c) - 6 marks*.
 
 ### Definition
 
-Auto-boxing turns a primitive into its wrapper class automatically. Auto-unboxing
-turns a wrapper object back into its primitive automatically. When wrappers appear
-in an expression, Java unboxes them and does the arithmetic with primitives.
+Think of a wrapper as a coat over a value.
+In a sum, Java takes the coat off first.
+The arithmetic runs on the bare value.
+A new coat goes on only for a wrapper.
 
 ### Points
 
 1. The compiler adds the conversion calls, so the source stays clean.
 2. Unboxing happens before the operator runs.
-3. Operators are defined for primitives, so wrappers cannot use them directly.
+3. Operators are written for simple values, so wrappers need unboxing.
 4. The result is boxed only for a wrapper variable.
-5. A result assigned to a primitive stays primitive.
-6. Mixed wrapper types are unboxed, and the usual numeric promotion applies.
+5. A result assigned to a simple type stays simple.
+6. Mixed wrapper types are unboxed, and the usual number promotion applies.
 7. Division follows the operand types, so `Integer` division drops the fraction.
 8. Comparison operators unbox and return a `boolean`.
 9. A wrapper that holds `null` cannot be unboxed.
@@ -1701,8 +1709,9 @@ dOb > iOb   : false
 
 **Conclusion:**
 
-In expressions the wrapper objects are unboxed first. The arithmetic follows the
-normal primitive rules, and the result is boxed only for a wrapper.
+In expressions the wrapper objects are unboxed first.
+The arithmetic follows the normal simple rules.
+The result is boxed only for a wrapper.
 
 Source: *ModelSet1, Q.10(c) - 6 marks*.
 
@@ -1714,21 +1723,23 @@ Two parts. I answer each part with its own short program.
 
 ### Definition
 
-A type wrapper holds one primitive value inside an object. `Integer` is the wrapper for `int`. Boxing puts a primitive into a wrapper, and unboxing takes it
-out again. Since JDK 5 the compiler does both steps for you.
+Think of a wrapper as a labelled jar that holds one value.
+`Integer` is the jar for an `int`.
+Boxing puts the value in the jar, and unboxing takes it out.
+Since JDK 5 Java does both steps for us.
 
 ### Points
 
 1. `Integer.valueOf(75)` builds a wrapper object that holds 75.
 2. `getClass().getName()` shows the class is `java.lang.Integer`.
-3. That proves the value is an object, not a primitive.
+3. That proves the value is an object, not a simple value.
 4. `intValue()` is the manual way to take the value out.
 5. `Integer auto = 75` is auto-boxing, and the compiler adds `valueOf()`.
 6. `int plain = auto` is auto-unboxing, and the compiler adds `intValue()`.
 7. A wrapper object can be used directly in arithmetic.
-8. Wrapper objects are immutable, so arithmetic makes a new value.
-9. Auto-boxing lets primitives go into generics and collections.
-10. Auto-unboxing lets those stored values come back as primitives.
+8. Wrapper objects cannot change, so arithmetic makes a new value.
+9. Auto-boxing lets simple values go into generics and collections.
+10. Auto-unboxing lets those stored values come back as simple values.
 
 **Example:**
 
@@ -1779,8 +1790,9 @@ public class TypeWrapperAndBoxing {
 
 **Conclusion:**
 
-A type wrapper holds a primitive as an object. Autoboxing and unboxing move values
-between the two forms. No manual calls are needed.
+A type wrapper holds a simple value as an object.
+Autoboxing and unboxing move values between the two forms.
+No manual calls are needed.
 
 Source: *BCS306A11, Q.10(c) - 8 marks*.
 
@@ -1788,14 +1800,17 @@ Source: *BCS306A11, Q.10(c) - 8 marks*.
 
 ## Q21. Autoboxing and unboxing of Boolean and Character values
 
-The papers ask about autoboxing in general terms. The syllabus lists this sub topic,
-so it gets a short answer here. The idea is the same as for numbers.
+This part needs a short answer.
+The papers ask about autoboxing in general terms.
+The syllabus lists this sub topic here.
+The idea is the same as for numbers.
 
 ### Definition
 
-Auto-boxing a `boolean` means turning it into a `Boolean` object automatically.
-Auto-boxing a `char` means turning it into a `Character` object automatically.
-Auto-unboxing does the reverse for each of them.
+Think of a light switch and a letter tile.
+A `Boolean` is the switch, on or off.
+A `Character` is the tile with one letter.
+Java boxes and unboxes both of them just like numbers.
 
 ### Points
 
@@ -1805,7 +1820,7 @@ Auto-unboxing does the reverse for each of them.
 4. `Boolean b = true` needs no method call.
 5. Auto-unboxing works in conditions, so `if (b)` unboxes the `Boolean`.
 6. A `Character` can be unboxed and used in arithmetic.
-7. A `char` is numeric, so `ch + 1` gives the next code.
+7. `char` is a number, so `ch + 1` gives the next code.
 8. `Character` gives helpers like `isDigit()` and `isWhitespace()`.
 9. `Boolean.valueOf("false")` builds a `Boolean` from text.
 10. `Boolean.TRUE` and `Boolean.FALSE` are cached objects.
@@ -1880,10 +1895,10 @@ One type parameter. This class stores one value of that type.
 
 ### Definition
 
-Generics means writing a class, interface or method with a type parameter. The type
-parameter is a placeholder for a real type. The real type comes later, when the
-class is used. A generic class puts the type parameter in angle brackets, as in
-`class Gen<T>`.
+Think of a labelled box that can hold anything.
+A generic (a class that works with any type) is that box.
+The real type comes later, when we use the class.
+`T` is the blank we fill in later.
 
 ### Points
 
@@ -1893,8 +1908,8 @@ class is used. A generic class puts the type parameter in angle brackets, as in
 4. `Gen<String>` cannot be assigned to `Gen<Integer>`.
 5. So a wrong type is caught at compile time.
 6. No cast is needed, because `getOb()` returns the right type.
-7. A type argument must be a reference type.
-8. The diamond operator `<>` lets the compiler infer the type.
+7. A type argument must be an object type.
+8. The diamond operator `<>` lets the compiler guess the type.
 9. Type erasure removes the type information at compile time.
 10. Common letters are `T` for type and `E` for element.
 
@@ -1960,8 +1975,9 @@ value : Generics Test
 
 **Conclusion:**
 
-A generic class takes a type parameter. The same class then
-works with any reference type, and the compiler checks every use.
+A generic class takes a type parameter.
+The same class then works with any object type.
+The compiler checks every use.
 
 Source: *Syllabus topic, not printed in these eight papers*.
 
@@ -1973,9 +1989,10 @@ Two type parameters. Each one is independent.
 
 ### Definition
 
-A generic class can declare more than one type parameter. The list goes inside one
-pair of angle brackets, and commas separate the parameters. Each parameter is
-independent and gets its own type argument.
+Think of a form with two blanks instead of one.
+`class TwoGen<T, V>` has two labels to fill.
+Each label takes its own type.
+So one object can hold an `Integer` and a `String`.
 
 ### Points
 
@@ -1984,7 +2001,7 @@ independent and gets its own type argument.
 3. The order of the type arguments must match the parameter order.
 4. Each parameter can be a field or return type.
 5. The parameters are independent, so any pair of types works.
-6. The diamond operator infers both types from the arguments.
+6. The diamond operator guesses both types from the arguments.
 7. Two parameters suit a pair or a key and value.
 8. `getOb1()` returns `T` and `getOb2()` returns `V`.
 9. So the caller gets the exact types back with no cast.
@@ -2076,18 +2093,20 @@ The full form. It has a name and a type parameter list.
 
 ### Definition
 
-A generic class has a name and a type parameter list. The list sits in angle brackets after the name. The type parameters are placeholders. Real reference types
-replace them when the class is used.
+Think of a form with a name line and a list of blanks.
+The general form is `class class-name<type-param-list> { }`.
+The list holds the blanks, and a bound limits what can go in.
+Real object types replace them when the class is used.
 
 ### Points
 
 1. The general form is `class class-name<type-param-list> { }`.
-2. The list holds one or more identifiers, separated by commas.
+2. The list holds one or more names, separated by commas.
 3. Each parameter may have a bound, written with `extends`.
 4. The bound `extends` is used for classes and for interfaces.
 5. A generic interface uses the same list, as in `interface Name<T>`.
 6. A generic method puts its own list before the return type.
-7. A type argument must be a reference type, so `Stats<int>` fails.
+7. A type argument must be an object type, so `Stats<int>` fails.
 8. You cannot write `new T()` or `new T[10]`.
 9. A type parameter cannot be used in a static member.
 10. Erasure replaces the parameter with its bound, or with `Object`.
@@ -2150,8 +2169,9 @@ Double average  = 2.5
 
 **Conclusion:**
 
-The general form is `class name<T1, T2>`. The bounds are optional and use
-`extends`. The type arguments at object creation decide the real types.
+The general form is `class name<T1, T2>`.
+The bounds are optional and use `extends`.
+The type arguments at object creation decide the real types.
 
 Source: *Syllabus topic, not printed in these eight papers*.
 
@@ -2161,26 +2181,27 @@ Source: *Syllabus topic, not printed in these eight papers*.
 
 A quick list to recall the key terms.
 
-- An enumeration is a class with a fixed list of constant objects.
+- An enumeration is a class with a fixed list of constants.
 - `values()` has the form `public static enum-type[] values()`.
 - `valueOf()` has the form `public static enum-type valueOf(String)`.
 - `ordinal()` gives the position of a constant, starting at 0.
 - `compareTo()` compares two constants by their ordinal.
 - `equals()` checks identity, and it acts like `==`.
-- A type wrapper is a class that holds one primitive as an object.
+- A type wrapper is a class that holds one simple value.
 - Java has eight wrappers, and all of them live in `java.lang`.
 - `Number` is the parent of the six numeric wrappers.
-- Boxing turns a primitive into a wrapper object.
-- Unboxing turns a wrapper object back into a primitive.
+- Boxing turns a simple value into a wrapper object.
+- Unboxing turns a wrapper object back into a simple value.
 - Auto-boxing means the compiler does the boxing for you.
 - Auto-unboxing means the compiler does the unboxing for you.
 - A generic class is written as `class Gen<T> { }`.
 - Two type parameters are written as `class TwoGen<T, V> { }`.
 - Type erasure removes generic type information at compile time.
 
-Three sentences cover most of the module. An enum is a class with a fixed set of
-constant objects. It also gives two free methods, `values()` and `valueOf()`. A
-type wrapper is the object form of a primitive. Autoboxing and unboxing move values
-between the two forms. A generic class takes its type as a parameter. That gives
-compile time type safety and removes casts.
-
+Three short lines cover most of the module.
+An enum is a class with a fixed set of constant objects.
+It also gives two free methods, `values()` and `valueOf()`.
+A type wrapper is the object form of a simple value.
+Autoboxing and unboxing move values between the two forms.
+A generic class takes its type as a parameter.
+That gives compile time type safety and removes casts.

@@ -8,24 +8,26 @@ Questions from this paper that belong to Module 2, with full answers.
 ## Q.3b Interpret the general form of a class with example.
 
 ### Definition
-A class is a template for objects. It keeps data and the methods that work on that data. The general form is the fixed order of the parts of a class.
+Think of a class as a recipe card in a kitchen. The card has the same parts every
+time: name, ingredients, then steps. Java keeps that same order inside a class.
+We call that order the general form.
 
 ### Points
-1. A class starts with a modifier, then the word `class`.
+1. A class starts with a word like `public`, then `class`.
 2. The class name starts with a capital letter.
-3. The body sits inside a pair of curly braces.
-4. Instance variables (object data) come first in the body.
+3. The body sits inside a pair of curly braces `{ }`.
+4. Instance variables (the data of each object) come first.
 5. Each object gets its own copy of those variables.
-6. Constructors come next and set up the new object.
-7. Methods come last and do the work of the object.
-8. Static members (one copy per class) may also be added.
-9. No plain statement can sit directly inside the body.
-10. A simple class needs variables, a constructor and methods.
+6. Constructors (the setup code) come next in the body.
+7. Methods (the work the object does) come last.
+8. `static` members (one copy for the whole class) may be added.
+9. No plain statement can sit loose inside the body.
+10. A simple class needs data, one constructor and some methods.
 
 ```java
 class Box {
-    double width;                        // data member
-    Box(double w) { width = w; }         // constructor
+    double width;                    // data
+    Box(double w) { width = w; }     // constructor
     double volume() { return width * width * width; }   // method
 }
 ```
@@ -80,29 +82,31 @@ b1 and b2 point to the same object: true
 ## Q.3a Define class, object, new, constructor and garbage collection in Java.
 
 ### Definition
-A class is a plan for objects. An object is a real copy of that plan in memory. `new` builds it, a constructor sets it up, and garbage collection clears it.
+Think of a class as the recipe of a dish. An object is the actual dish you cook from
+that recipe. `new` is the cooking. The constructor adds the ingredients. Garbage
+collection throws the dish away when nobody wants it.
 
 ### Points
-1. Class: a template that decides the data and the methods.
-2. Class: a logical idea only, so it takes no memory itself.
-3. Object: a real copy with its own values for the variables.
-4. Object: two objects of one class are always separate.
-5. `new`: gives memory for the object on the heap (object area).
-6. `new`: then calls the constructor and returns a reference.
-7. Constructor: same name as the class and no return type.
-8. Constructor: runs once at creation and can be overloaded.
-9. Garbage collection: the JVM (Java Virtual Machine) frees unused objects.
-10. So the programmer never calls `free()` as in C.
+1. Class: the plan. It lists the data and the work.
+2. Class: only a plan on paper, so it takes no memory.
+3. Object: the thing built from the plan, with its own values.
+4. Object: two objects from one class never share values.
+5. `new`: asks the JVM (the Java machine) for memory.
+6. `new`: then calls the constructor and hands back the address.
+7. Constructor: a setup method, same name, no return type.
+8. Constructor: runs one time only, when the object is born.
+9. Garbage collection: the cleaning job of the JVM.
+10. It deletes objects no name points to, so we skip `free()`.
 
 ```java
 class Student { String name; Student(String n) { name = n; } }
 Student s = new Student("Ravi");    // new plus constructor
-System.out.println(s.name);         // reference used
+System.out.println(s.name);         // address used to reach the object
 ```
 
 ### Syntax
 ```java
-ClassName reference = new ClassName(arguments);
+ClassName objectName = new ClassName(arguments);
 ```
 
 ### Program
@@ -124,7 +128,8 @@ Both references are null, objects are garbage
 ## Q.3c Design a stack class to hold maximum of N numbers with a constructor, push, POP and Display methods.
 
 ### Definition
-Stacks use LIFO. LIFO means last in, first out. The class keeps an `int` array and a `top` index.
+Think of a plate stack. You add a plate on top and take one from the top. That is
+LIFO (last in, first out). A stack class keeps its numbers in that same order.
 
 ### Points
 1. The constructor `Stack(int n)` sets the size and `top = -1`.
@@ -162,19 +167,21 @@ push/pop/display stack trace
 ## Q.4c Design a class "Employee" with ID, Name, Salary, suitable constructors, raise-salary method, static method showing object count.
 
 ### Definition
-This class keeps its data private. Two constructors set up a full record or a blank one. A `static` counter reports how many objects exist.
+Think of a hotel register. Each guest gets one page, filled the same way. A counter
+at the desk shows how many guests came in. In Java the class is that register. A
+`static` (one copy for all) counter is the desk counter.
 
 ### Points
-1. All three fields are `private`, so outside code cannot change them.
+1. All three fields are `private` (hidden from outside code).
 2. The no-arg constructor calls `this(0, "Not Assigned", 0.0)`.
-3. The three-arg constructor copies each argument into its field.
+3. The three-arg constructor copies each input into its field.
 4. `static int count` has one copy for the whole class.
-5. The count rises inside the three-arg constructor.
+5. The count goes up inside the three-arg constructor.
 6. So a default object also adds one to the count.
-7. `raiseSalary(percent)` adds `salary * percent / 100` to the salary.
-8. `display()` prints id, name and salary in one line.
-9. `showCount()` is static, so it is called as `Employee.showCount()`.
-10. A static method cannot use instance variables directly.
+7. `raiseSalary(percent)` adds `salary * percent / 100` to the pay.
+8. `display()` prints id, name and salary on one line.
+9. `showCount()` is static, so we call `Employee.showCount()`.
+10. A static method cannot touch instance variables (per-object data).
 
 ```java
 Employee(int id, String name, double s) { this.id = id; this.name = name; salary = s; count++; }
@@ -208,18 +215,20 @@ Number of Employee objects = 3
 ## Q.4a Define static, final, this keywords and access control in Java.
 
 ### Definition
-`static` makes a member belong to the class. `final` makes a value fixed. `this` points to the current object, and access control limits who sees it.
+Imagine a shop with a locked cash box and a fixed price list. The price list cannot
+be changed, and the box opens only for the owner. `final` is the fixed price. Access
+control (who may see a member) is who may open each door.
 
 ### Points
 1. `static` variable: one copy per class, shared by all objects.
-2. `static` method: called with the class name and no `this`.
-3. `static` suits constants, counters and utility methods like `main()`.
+2. `static` method: called with the class name, and no `this`.
+3. `static` suits constants, counters and helpers like `main()`.
 4. `final` variable: once set, the value cannot change.
-5. `final` method: a subclass cannot override it.
+5. `final` method: a child class cannot replace it.
 6. `final` class: no other class can extend it.
-7. `static final` makes a class level constant such as `PI`.
-8. `this` points to the current object of the call.
-9. Access control from narrow to wide: private, default, protected, public.
+7. `static final` makes one class constant, such as `PI`.
+8. `this` points to the object that is running the code.
+9. Access order, narrow to wide: private, default, protected, public.
 10. Public is open everywhere, and private stays inside the class.
 
 ```java
@@ -251,18 +260,20 @@ Objects created = 2
 ## Q.4b Explain method overloading in Java with examples.
 
 ### Definition
-Overloading means one method name. The class has several methods with that name. Each copy takes a different parameter list, and the compiler picks one.
+Think of one word, "open". It works for a door, a box and a bottle. The word is the
+same, but the action changes with the thing. Java lets one method name do the same
+trick.
 
 ### Points
-1. The parameter number, types or order must differ.
+1. The number, types or order of inputs must differ.
 2. A different return type alone is not overloading.
-3. This is compile time polymorphism (static binding).
-4. Parameter names do not matter, only count and types.
+3. This is compile time polymorphism (the compiler picks the method).
+4. Input names do not matter, only count and types.
 5. Constructors can be overloaded in the same way.
 6. `static` and `private` methods can be overloaded too.
 7. `main()` can be overloaded, but the JVM calls `main(String[] args)`.
-8. Java promotes types, so an `int` can go to a `double`.
-9. Two equally good matches make the call ambiguous and fail.
+8. Java widens types, so an `int` can go to a `double`.
+9. Two equally good matches make the call unclear and it fails.
 10. One clear name for one idea is easier to read.
 
 ```java
@@ -296,18 +307,19 @@ Result = 15190.5625
 ## Q.5b Explain with a java code snippet how inheritance can be prevented?
 
 ### Definition
-Inheritance is prevented by marking the class as `final`. A final class cannot be extended by any other class. If a subclass is written anyway, the compiler reports an error.
+Imagine a club that gives no membership to new branches. The main club stays alone,
+and nobody can open a branch. A `final` class is that club.
 
 ### Points
 1. `final` before `class` closes the whole class.
 2. The general form is `final class ClassName { }`.
 3. `class Child extends ClassName` then fails to compile.
-4. Objects of a final class can still be created and used.
+4. Objects of a final class can still be made and used.
 5. A final class can still extend another class itself.
-6. All its methods become effectively final, because no one can override.
+6. Its methods become fixed, because no one can override them.
 7. A `final` method is a second way: the class stays open.
 8. Only `private` constructors also block extension, because `super()` fails.
-9. Utility classes with only static members are often final.
+9. Helper classes with only static members are often final.
 10. `String` and the wrapper classes are final for safety.
 
 ```java

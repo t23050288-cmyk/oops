@@ -8,18 +8,20 @@ Questions from this paper that belong to Module 2, with full answers.
 ## Q.3a Explain method overloading in Java with examples.
 
 ### Definition
-Overloading means one method name. The class has several methods with that name. Each copy takes a different parameter list, and the compiler picks one.
+Think of one word, "open". It works for a door, a box and a bottle. The word is the
+same, but the action changes with the thing. Java lets one method name do the same
+trick.
 
 ### Points
-1. The parameter number, types or order must differ.
+1. The number, types or order of inputs must differ.
 2. A different return type alone is not overloading.
-3. This is compile time polymorphism (static binding).
-4. Parameter names do not matter, only count and types.
+3. This is compile time polymorphism (the compiler picks the method).
+4. Input names do not matter, only count and types.
 5. Constructors can be overloaded in the same way.
 6. `static` and `private` methods can be overloaded too.
 7. `main()` can be overloaded, but the JVM calls `main(String[] args)`.
-8. Java promotes types, so an `int` can go to a `double`.
-9. Two equally good matches make the call ambiguous and fail.
+8. Java widens types, so an `int` can go to a `double`.
+9. Two equally good matches make the call unclear and it fails.
 10. One clear name for one idea is easier to read.
 
 ```java
@@ -53,7 +55,8 @@ Result = 15190.5625
 ## Q.3b Design a stack class to hold maximum of N numbers with a constructor, push, POP and Display methods.
 
 ### Definition
-Stacks use LIFO. LIFO means last in, first out. The class keeps an `int` array and a `top` index.
+Think of a plate stack. You add a plate on top and take one from the top. That is
+LIFO (last in, first out). A stack class keeps its numbers in that same order.
 
 ### Points
 1. The constructor `Stack(int n)` sets the size and `top = -1`.
@@ -91,19 +94,21 @@ push/pop/display stack trace
 ## Q.4b Design a class "Employee" with ID, Name, Salary, suitable constructors, raise-salary method, static method showing object count.
 
 ### Definition
-This class keeps its data private. Two constructors set up a full record or a blank one. A `static` counter reports how many objects exist.
+Think of a hotel register. Each guest gets one page, filled the same way. A counter
+at the desk shows how many guests came in. In Java the class is that register. A
+`static` (one copy for all) counter is the desk counter.
 
 ### Points
-1. All three fields are `private`, so outside code cannot change them.
+1. All three fields are `private` (hidden from outside code).
 2. The no-arg constructor calls `this(0, "Not Assigned", 0.0)`.
-3. The three-arg constructor copies each argument into its field.
+3. The three-arg constructor copies each input into its field.
 4. `static int count` has one copy for the whole class.
-5. The count rises inside the three-arg constructor.
+5. The count goes up inside the three-arg constructor.
 6. So a default object also adds one to the count.
-7. `raiseSalary(percent)` adds `salary * percent / 100` to the salary.
-8. `display()` prints id, name and salary in one line.
-9. `showCount()` is static, so it is called as `Employee.showCount()`.
-10. A static method cannot use instance variables directly.
+7. `raiseSalary(percent)` adds `salary * percent / 100` to the pay.
+8. `display()` prints id, name and salary on one line.
+9. `showCount()` is static, so we call `Employee.showCount()`.
+10. A static method cannot touch instance variables (per-object data).
 
 ```java
 Employee(int id, String name, double s) { this.id = id; this.name = name; salary = s; count++; }
@@ -137,18 +142,20 @@ Number of Employee objects = 3
 ## Q.4a Outline the following keywords with an example: (i) this (ii) static
 
 ### Definition
-`this` points to the current object. `static` makes a member belong to the class. So a static member is shared by all objects.
+Think of a classroom with one board and one class roll. `this` is each student
+pointing at themselves. `static` is the one roll that belongs to the whole class. So
+a static member is shared by every object.
 
 ### Points
 1. `this` works only inside a non-static method or constructor.
-2. `this.name` picks the field when a parameter hides it.
+2. `this.name` picks the field when an input hides it.
 3. `this(...)` calls another constructor of the same class.
-4. `this` can be passed as an argument or returned.
-5. A `static` variable is made once, when the class loads.
+4. `this` can be passed as an input or returned.
+5. A `static` variable (one shared copy) is made once.
 6. All objects share that one static variable.
 7. A `static` method is called with the class name.
-8. A static method cannot use `this` or instance variables.
-9. `static` suits counters, constants and utility methods.
+8. A static method cannot use `this` or object variables.
+9. `static` suits counters, fixed values and helper methods.
 10. The program counts objects inside the constructor.
 
 ```java

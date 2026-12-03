@@ -8,19 +8,22 @@ Questions from this paper that belong to Module 2, with full answers.
 ## Q.3a Define Constructor. Explain two types of constructors with an example.
 
 ### Definition
-A constructor sets up objects. It runs when `new` makes an object. The two types are the default constructor and the parameterized constructor.
+Think of a bus ticket counter. You can buy a ticket with no details, or give your
+name and seat. Both tickets come from the same counter, only the details differ. A
+constructor is that ticket code. It runs when `new` (the keyword that makes an
+object) is used.
 
 ### Points
 1. A constructor has the same name as its class.
-2. It has no return type, not even `void`.
-3. `new` calls it once, and nothing calls it by name.
-4. Default constructor: takes no arguments and sets fixed starting values.
-5. Default constructor: the compiler adds one when none is written.
-6. Parameterized constructor: takes arguments and copies them into the fields.
-7. Parameterized: different objects can start with different values.
-8. Many constructors in one class are constructor overloading.
+2. It has no return type, not even `void` (empty).
+3. `new` calls it once, and nobody calls it by name.
+4. Default constructor: takes no inputs and sets fixed starting values.
+5. Default constructor: the compiler adds one when you write none.
+6. Parameterized constructor: takes inputs and copies them into the fields.
+7. Parameterized: two objects can start with different values.
+8. Many constructors in one class are overloading (same name, new inputs).
 9. It cannot be `static`, `final`, `abstract` or `synchronized`.
-10. It is never inherited by a subclass.
+10. A child class never inherits the constructor.
 
 ```java
 Student() { name = "Unknown"; }                    // default
@@ -52,7 +55,8 @@ Rita 85
 ## Q.3b Define recursion. Write a recursive program to find nth Fibonacci number.
 
 ### Definition
-Recursion is a method calling itself on a smaller input. The nth Fibonacci number is the sum of the two before it. So `fib(n) = fib(n-1) + fib(n-2)`, and `fib(0) = 0`, `fib(1) = 1`.
+Imagine a family tree. Each person is the sum of the two above. You walk down the
+tree until you reach the two starting people. That is how `fib(n)` works.
 
 ### Points
 1. Two base cases are needed, since the series has two starts.
@@ -60,7 +64,7 @@ Recursion is a method calling itself on a smaller input. The nth Fibonacci numbe
 3. Each other value is the sum of the two before it.
 4. Two recursive calls make a tree, not a straight line.
 5. `fib(4)` calls `fib(3)` and `fib(2)`, and each calls more.
-6. The same small sums are computed again and again.
+6. The same small sums are added again and again.
 7. So the time grows about as O(2^n), which is slow.
 8. A simple loop does the same job in O(n) time.
 9. Memory use is O(n), because of the call stack depth.
@@ -114,16 +118,17 @@ fib(8) = 21
 ## Q.3c Explain different access specifiers in Java with example program.
 
 ### Definition
-Access specifiers control who sees a member. Java has four: `private`, default, `protected` and `public`. Default means no keyword, and it stays inside one package (a class group).
+Think of a house with four places. The bedroom, the hall, the garden and the street
+let in different people. Access specifiers (who may see a member) are those doors.
 
 ### Points
-1. `private` works only inside the same class and is the strictest.
+1. `private` works only inside the same class and is strictest.
 2. Default (no keyword) works only inside the same package.
-3. `protected` adds subclasses in other packages.
+3. `protected` adds child classes in other packages.
 4. `public` works everywhere and is the loosest level.
 5. A top level class can be only `public` or default.
 6. Members inside a class can use all four levels.
-7. A `private` member is hidden even from a subclass.
+7. A `private` member is hidden even from a child class.
 8. Getter and setter methods give safe access to private data.
 9. Narrow to wide: private, default, protected, public.
 10. In the program `showAll()` prints the private field from inside.
@@ -131,7 +136,7 @@ Access specifiers control who sees a member. Java has four: `private`, default, 
 ```java
 private int pri = 4;        // same class only
 int def = 3;                // same package
-protected int pro = 2;      // package and subclasses
+protected int pro = 2;      // package and child classes
 public int pub = 1;         // everywhere
 ```
 
@@ -182,22 +187,24 @@ Inside same class: 1 2 3 4
 ## Q.4c Explain the use of this keyword in java with an example.
 
 ### Definition
-`this` is a keyword that holds the current object. It is used inside a method or a constructor. It names the object that made the call.
+Think of a name tag that each person wears. When two people are called Ravi, the tag
+shows which Ravi is meant. `this` is that tag. It points to the object that is
+running the code.
 
 ### Points
 1. `this` is not allowed inside a static method or block.
-2. Use 1: point to a field when a parameter hides it.
+2. Use 1: point to a field when an input hides it.
 3. Use 2: call another constructor of the same class.
 4. Use 3: call a method of the same object.
-5. Use 4: return the current object for method chaining.
+5. Use 4: return the current object to chain calls.
 6. Use 5: pass the current object to another method.
-7. `this` is final, so it cannot point to another object.
+7. `this` is `final` (fixed), so it cannot point elsewhere.
 8. The fields of that object can still change.
 9. In the program `setSalary()` returns `this`, so calls chain.
-10. Clear names come when fields and parameters match.
+10. Clear names come when fields and inputs share a name.
 
 ```java
-Employee(String name) { this.name = name; }        // field vs parameter
+Employee(String name) { this.name = name; }        // field vs input
 Employee setSalary(double s) { this.salary = s; return this; }
 e.setSalary(35000).display();                      // chaining
 ```
@@ -224,19 +231,20 @@ Ravi 35000.0
 ## Q.4a Define class. Explain call by value and call by reference with an example program.
 
 ### Definition
-A class is a blueprint for objects. Java always passes arguments by value, so the method gets a copy. For an object the copy is a reference, so the object can change.
+Imagine photocopying a page and giving the copy away. Your own page stays the same.
+Java always hands over a copy, and for an object the copy is the address.
 
 ### Points
 1. A class groups data and methods, and `new` makes objects.
 2. Call by value: the method gets a copy of the value.
-3. Primitive types such as `int` and `char` are always copied.
+3. Simple types such as `int` and `char` are always copied.
 4. `changePrimitive(a)` changes only its copy, so `a` stays 10.
-5. Java has no `&` operator and no pointers.
-6. For an object, the copied value is a reference.
+5. Java has no `&` sign and no pointers (raw addresses).
+6. For an object, the copied value is a reference (address).
 7. `changeObject(num)` changes `n.value`, and the caller sees 110.
-8. `reassign(num)` points the copy elsewhere, so the caller is unchanged.
-9. So Java is pass by value, even for objects.
-10. Arrays act like objects: elements can change, the name cannot.
+8. `reassign(num)` moves the copy, so the caller is unchanged.
+9. So Java is always pass by value, even for objects.
+10. Arrays act like objects: items can change, the name cannot.
 
 ```java
 static void changePrimitive(int x) { x = x + 100; }               // copy only

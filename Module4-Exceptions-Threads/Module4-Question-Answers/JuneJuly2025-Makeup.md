@@ -10,9 +10,8 @@ Questions from this paper that belong to Module 4, with full answers.
 *June/July 2025 Makeup, Q.7(a), 5 marks.*
 
 ### Definition
-An **exception** is an unusual run time event. It is an object of a class under
-`Throwable`. **Exception types** are the groups into which all exceptions are
-divided.
+Think of exception types as three baskets. Every error drops into one of them.
+An exception (a sudden error while the program runs) is the object in the basket.
 
 Package and access protection belong to the packages set. Only the last two terms
 are answered here.
@@ -22,9 +21,9 @@ are answered here.
 2. We must catch them or declare them with `throws`.
 3. Examples are `IOException`, `SQLException` and `InterruptedException`.
 4. **Unchecked exceptions** are children of `RuntimeException`.
-5. The compiler does not force handling for these.
-6. Examples are `ArithmeticException`, `NullPointerException` and `ArrayIndexOutOfBoundsException`.
-7. **Errors** come from the JVM itself and are not handled.
+5. The compiler does not force us to handle these.
+6. Examples are `ArithmeticException` and `NullPointerException`.
+7. **Errors** come from the JVM itself. We do not handle them.
 8. Examples are `OutOfMemoryError` and `StackOverflowError`.
 
 ```java
@@ -53,9 +52,8 @@ handle the error.
 *June/July 2025 Makeup, Q.8(b), 5 marks.*
 
 ### Definition
-The general form is the standard layout of try, catch and finally. The **throws
-clause** is part of a method header. It lists the exceptions that the method may
-send back.
+Think of the general form as a fixed recipe for handling errors. It always goes try, then catch, then finally.
+`throws` (a warning line in the method header) is the label on the recipe.
 
 ### Points
 1. The block is `try`, then one or more `catch`, then `finally`.
@@ -64,7 +62,7 @@ send back.
 4. A method can list many exceptions, separated by commas.
 5. `throws` does not raise anything. It only warns the caller.
 6. For checked exceptions the clause is compulsory.
-7. The caller must catch the exception or declare it again.
+7. The caller must catch the error or declare it again.
 
 ```java
 static void read() throws IOException {          // warns the caller
@@ -106,9 +104,10 @@ Caught in main: denominator is zero
 main ends
 ```
 
+
 ### Conclusion
 The block handles the error where it happens. The throws clause tells the caller
-what to expect.
+what may come.
 
 ---
 
@@ -121,8 +120,8 @@ what to expect.
 *Dec2024/Jan2025, Q.7(c), 8 marks. Also June/July 2025 Makeup, Q.8(c), 10 marks.*
 
 ### Definition
-Here the programmer does not wait for the JVM error. The code checks the divisor
-itself and throws a custom exception. All five keywords appear in one program.
+Think of a careful cashier who checks the amount before pressing the button. Here the code checks the divisor before dividing.
+It raises its own error instead of waiting for the JVM.
 
 ### Points
 1. `DivideByZeroException` extends `Exception`, so it is checked.
@@ -130,7 +129,7 @@ itself and throws a custom exception. All five keywords appear in one program.
 3. It uses `throw` to raise the custom object.
 4. The header declares `throws DivideByZeroException`.
 5. `main` wraps the call in a `try` block.
-6. A `catch` block handles the exception.
+6. A `catch` block handles the error.
 7. `finally` prints a line for every attempt.
 8. This shows the full flow: check, throw, declare, catch, clean up.
 9. The same pattern works for any business rule.
@@ -184,9 +183,10 @@ Caught: Cannot divide 20 by zero
 finally: attempt finished
 ```
 
+
 ### Conclusion
-try, catch, throw, throws and finally appear in one small program. The finally line
-shows the cleanup runs on both paths.
+try, catch, throw, throws and finally all sit in one small program. The finally
+line runs on both paths.
 
 ---
 
@@ -199,16 +199,16 @@ shows the cleanup runs on both paths.
 *June/July 2025 Makeup, Q.9(b), 5 marks.*
 
 ### Definition
-Java has two standard ways to create a thread. Short forms using an anonymous
-class or a lambda also exist.
+Think of several doors that all lead to the same room. Each door is a different way to start a thread.
+The room is `run()`, and every door ends with `start()`.
 
 ### Points
-1. **Extending `Thread`**: override `run()`, create the object, call `start()`.
-2. **Implementing `Runnable`**: write `run()`, wrap it in `new Thread(obj)`.
-3. **Anonymous class**: `new Thread() { public void run() { ... } }.start();`
-4. **Lambda**: `new Thread(() -> work()).start();`
-5. **Executor**: `Executors.newFixedThreadPool(3)` and `submit(task)`.
-6. An executor reuses threads instead of creating new ones.
+1. Extending `Thread`: override `run()`, create the object, call `start()`.
+2. Implementing `Runnable`: write `run()`, wrap it in `new Thread(obj)`.
+3. Anonymous class: `new Thread() { public void run() { ... } }.start();`
+4. Lambda: `new Thread(() -> work()).start();`
+5. Executor: `Executors.newFixedThreadPool(3)` and `submit(task)`.
+6. An executor reuses threads instead of making new ones.
 7. In every case `run()` holds the code and `start()` launches it.
 
 ```java
@@ -224,8 +224,8 @@ ExecutorService pool = Executors.newFixedThreadPool(3);
 ```
 
 ### Conclusion
-The two textbook methods are Thread and Runnable. Lambda and executor forms are
-shortcuts on the same Runnable idea.
+The two textbook ways are Thread and Runnable. Lambda and executor forms are
+shortcuts on the same idea.
 
 ---
 
@@ -236,22 +236,21 @@ shortcuts on the same Runnable idea.
 *June/July 2025 Makeup, Q.9(a), 5 marks.*
 
 ### Definition
-**Multi-threaded programming** means writing a program as several threads that run
-together. **Thread priority** is a number from 1 to 10 that hints importance. The
-**main thread** is the first thread of every Java program.
+Think of thread priority as a VIP line at a ticket counter. The officer picks the VIP first, but the order is not promised.
+`setPriority` (which thread gets picked first) only gives a hint.
 
-Synchronization and messaging belong to the synchronization section, so they are
-not answered here.
+Synchronization (making threads take turns) is not answered here. Messaging
+belongs to that same section.
 
 ### Points
 1. Priorities are constants: `MIN_PRIORITY` 1, `NORM_PRIORITY` 5, `MAX_PRIORITY` 10.
 2. A new thread inherits the priority of its creator.
 3. `setPriority(int)` sets it and `getPriority()` reads it.
-4. A higher priority thread is preferred by the scheduler.
-5. Priority is a hint, not a guarantee.
+4. A higher priority thread is picked first by the scheduler.
+5. Priority is a hint, not a promise.
 6. A value outside 1 to 10 throws `IllegalArgumentException`.
 7. The JVM creates the main thread and calls `main()` inside it.
-8. `Thread.currentThread()` returns a reference to the running thread.
+8. `Thread.currentThread()` returns the running thread object.
 9. Main is often the last thread to finish, because it starts others.
 
 ```java
@@ -267,12 +266,12 @@ int p = threadObject.getPriority();
 ```
 
 ### Conclusion
-The definitions are short. Many threads in one program, a 1 to 10 priority hint,
-and a main thread that starts everything.
+The definitions are short. Many threads in one program. A 1 to 10 priority
+hint. A main thread that starts everything.
 
 ---
 
-# Part G: Creating Multiple Threads
+# Part G: Creating Many Threads
 
 ---
 
@@ -281,8 +280,8 @@ and a main thread that starts everything.
 *June/July 2025 Makeup, Q.10(c), 10 marks.*
 
 ### Definition
-Here the task is written in a class that implements `Runnable`. Two `Thread`
-objects are built around that task. Each one is started with `start()`.
+Think of one task sheet given to two workers. Each worker does the same steps and pauses in between.
+In Java the sheet is a `Runnable` (a task we can hand to a thread).
 
 ### Points
 1. `Task implements Runnable` and defines `run()`.
@@ -290,7 +289,7 @@ objects are built around that task. Each one is started with `start()`.
 3. `start()` makes a new stack and calls `run()` there.
 4. `Thread.sleep(500)` pauses the running thread for 500 ms.
 5. `sleep()` must sit in try-catch, because `run()` cannot throw.
-6. The sleep makes the two tasks interleave.
+6. The sleep makes the two tasks take turns.
 7. Both tasks print step 1 before either prints step 2.
 8. `join()` makes `main` wait for both threads.
 9. This design is better because `Task` can still extend a class.
@@ -351,9 +350,10 @@ Task-2 completed
 main ends
 ```
 
+
 ### Conclusion
 Runnable, `new Thread(task)`, `start()` and `sleep(500)` give two threads. They
-suspend and resume on their own.
+pause and resume on their own.
 
 ---
 

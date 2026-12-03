@@ -10,19 +10,19 @@ Questions from this paper that belong to Module 3, with full answers.
 **Multilevel**.
 
 ### Definition
-Multilevel inheritance is a chain of three or more classes. B extends A, and C extends B. So C gets the members of both A and B.
+Think of a family with grandfather, father and son. The son gets habits from both the father and the grandfather. In Java C extends B and B extends A, so C gets both.
 
 ### Points
-1. Three or more classes form a chain, like Person and Student.
+1. Three or more classes form one straight chain.
 2. The chain reads `C extends B` and `B extends A`.
-3. The last class gets members of every class above it.
-4. Constructors run from the top parent down to the last child.
-5. `super(args)` passes values up the chain, one level at a time.
+3. The last class gets members from every class above.
+4. Constructors run from the top parent down to the child.
+5. `super(args)` (the parent call) passes values up one level.
 6. Each level can add its own fields, like `usn`.
 7. Each level can add its own methods, like `showStudent()`.
-8. A method can be overridden at any level of the chain.
-9. Java sets no limit, but deep chains are hard to read.
-10. Keep chains short, so the code stays easy to follow.
+8. A method can be overridden (rewritten) at any level.
+9. Java sets no limit, but long chains are hard to read.
+10. Keep chains short, so the code stays clear.
 
 ### Syntax
 ```java
@@ -50,7 +50,7 @@ Specialisation: Java
 ```
 
 ### Conclusion
-Last class gets every level.
+The last class gets every level.
 
 ---
 
@@ -61,19 +61,19 @@ Last class gets every level.
 **Overriding**.
 
 ### Definition
-Overriding means a child class writes its own version of a parent method. The name, parameters and return type must match the parent method. The real object decides which body runs, so this is run time polymorphism.
+Imagine the father teaches a recipe, and the son cooks it his own way. Same dish name, different taste. In Java the child class writes the same method again with its own body. This is called run time polymorphism (the object picks the method).
 
 ### Points
-1. The method name and the parameter list must be the same.
-2. The return type must match, or be a subtype.
-3. It needs two classes with an IS-A (parent child) relation.
-4. The child cannot reduce visibility, so `public` stays `public`.
+1. The method name and the parameter list must match.
+2. The return type must match, or be a smaller type.
+3. It needs two classes with a parent child link.
+4. The child cannot make the method more private.
 5. `final`, `static` and `private` methods cannot be overridden.
 6. `@Override` is optional, but it catches spelling mistakes.
-7. The child can still call the parent version with `super.method()`.
-8. The child cannot throw a wider checked exception than the parent.
-9. Constructors are not overridden, because they are not inherited.
-10. It gives run time polymorphism, so one call has many forms.
+7. The child can still call the parent copy with `super.method()`.
+8. The child cannot throw a wider checked error than the parent.
+9. Constructors are not overridden, because they are not passed down.
+10. The real object picks the body, which is run time polymorphism.
 
 ### Syntax
 ```java
@@ -101,7 +101,7 @@ Animal makes a sound
 ```
 
 ### Conclusion
-Child body replaces parent body.
+The child body replaces the parent body.
 
 ---
 
@@ -112,19 +112,19 @@ Child body replaces parent body.
 **Multiple**.
 
 ### Definition
-Multiple inheritance means one class gets features from many parents. Java blocks it for classes, because of the diamond problem (two parent copies). Interfaces allow it, because they carry no instance data.
+Think of a child who learns cooking from mother and driving from father. The child gets both skills, with no clash. In Java one class can take many interfaces (job lists), but only one parent class.
 
 ### Points
-1. `class C implements A, B` takes two contracts at once.
-2. Interfaces have no instance fields, so no data clashes.
-3. If both declare the same method, one public method satisfies both.
-4. The same constant name in both needs the qualified name.
+1. `class C implements A, B` takes two promises at once.
+2. Interfaces have no object fields, so no data clashes.
+3. If both name the same method, one public method satisfies both.
+4. The same constant name in both needs the full name.
 5. An interface can extend several interfaces with `extends`.
 6. The class must write every abstract method of every interface.
 7. One object can be seen through either interface type.
 8. Two clashing `default` methods must be overridden by the class.
-9. This is multiple inheritance of type, not of code.
-10. It avoids the diamond problem and still allows many roles.
+9. This gives many parent types, not many parent bodies.
+10. It avoids the diamond problem (two copies of one parent).
 
 ### Syntax
 ```java
@@ -154,7 +154,7 @@ m2() implemented
 ```
 
 ### Conclusion
-Many contracts, no diamond problem.
+Many promises, no diamond problem.
 
 ---
 
@@ -165,18 +165,18 @@ Many contracts, no diamond problem.
 **Single level**.
 
 ### Definition
-Single level inheritance has one superclass and one subclass. The subclass uses `extends` and gets the parent members. It is the simplest form of inheritance in Java.
+Imagine one father and one son. The son gets all that the father has, then adds a little of his own. In Java one child class extends one parent class.
 
 ### Points
 1. Only two classes take part, one parent and one child.
-2. The child calls inherited methods directly, like `c.showSpeed()`.
+2. The child calls the parent methods with no extra work.
 3. The child also keeps its own fields, like `brand`.
-4. The parent constructor runs first when a child is created.
-5. A child object is also a parent object for `instanceof`.
+4. The parent constructor runs first when the child is born.
+5. A child object also counts as a parent object.
 6. A parent reference can hold a child object.
-7. Then only the parent members are visible through it.
-8. There is no chain here, just one level up.
-9. Use it when two classes have a general and special link.
+7. Then only parent members are seen through that reference.
+8. There is no chain here, just one step up.
+9. Use it when two classes are general and special.
 
 ### Syntax
 ```java
@@ -188,7 +188,7 @@ class ChildClassName extends ParentClassName { }
 class Vehicle { int speed = 60; void show() { } }
 class Car extends Vehicle { String brand = "Toyota"; }
 Car c = new Car();
-c.show();                      // inherited method
+c.show();                      // parent method
 System.out.println(c.brand);   // own field
 ```
 
@@ -215,19 +215,19 @@ One child reuses one parent.
 **super**.
 
 ### Definition
-`super` refers to the parent class part of the current object. It has two main uses. It calls the superclass constructor, and it reaches a parent member that the child hides.
+Think of `super` as the elder you ask for help. In Java it points to the parent part of the object. It has two jobs: call the parent constructor, and reach a hidden parent member.
 
 ### Points
-1. Use one: `super()` or `super(args)` calls the parent constructor.
-2. Use two: `super.member` reaches a parent field or method.
-3. `super()` must be the very first statement in the child constructor.
-4. If it is not written, Java inserts `super()` automatically.
-5. `super()` and `this()` cannot sit in the same constructor.
-6. If the parent has only an argument constructor, `super(args)` is compulsory.
-7. `super.field` is needed when the child declares the same field name.
-8. `super.method()` is needed when the child still wants parent work.
-9. `super` cannot be used in a static context.
-10. It keeps parent code reusable and avoids copied logic.
+1. Use one: `super()` calls the parent constructor with no values.
+2. Also use one: `super(args)` calls the constructor that takes values.
+3. Use two: `super.member` reaches a parent field or method.
+4. `super()` must be the first line of the child constructor.
+5. If it is not written, Java puts it in for you.
+6. `super()` and `this()` cannot sit in one constructor.
+7. If the parent has only a value constructor, use `super(args)`.
+8. `super.field` is needed when the child repeats the field name.
+9. `super.method()` is used when the child still wants parent work.
+10. It keeps parent code in one place, so nothing is copied.
 
 ### Syntax
 ```java
@@ -269,19 +269,19 @@ Two uses, one keyword.
 **Abstract**.
 
 ### Definition
-An abstract class is declared with `abstract` and cannot be created with `new`. It may hold abstract methods, which have no body. A child must implement them, or it must also be abstract.
+Think of a house plan with one room left blank. The plan cannot be used until someone fills that room. In Java an abstract class (a half finished class) cannot be created with `new`.
 
 ### Points
-1. `abstract` is used on the class and on the method.
-2. An abstract method ends with a semicolon and no braces.
-3. `new Shape()` is an error for an abstract class.
+1. `abstract` is written on the class and on the method.
+2. An abstract method ends with a semicolon, not braces.
+3. `new Shape()` fails when `Shape` is abstract.
 4. The class can still have a constructor, used by `super()`.
 5. It can have normal methods with full bodies.
 6. It can hold fields, static members and even `main`.
 7. One abstract method makes the whole class abstract.
-8. The child must implement every abstract method.
+8. The child must write every abstract method.
 9. An abstract class cannot be `final`.
-10. It fits when common code and forced work live together.
+10. Use it when shared code and forced work live together.
 
 ### Syntax
 ```java
@@ -319,7 +319,7 @@ Children must fill the gaps.
 **Packages**.
 
 ### Definition
-A package is a named group of related classes. The `package` line comes first in the file. Another program uses `import`, or the full class name.
+Think of a courier parcel with a full address on it. The address tells the system where the parcel lives. In Java the `package` line (a folder name) sits first. Then `import` brings a class from that folder.
 
 ### Points
 1. Write `package pack;` as the first statement of the file.
@@ -372,7 +372,7 @@ Folder plus package line.
 **Packages**.
 
 ### Definition
-A package is a named group of related classes. The `package` line comes first in the file. Another program uses `import`, or the full class name.
+Think of a courier parcel with a full address on it. The address tells the system where the parcel lives. In Java the `package` line (a folder name) sits first. Then `import` brings a class from that folder.
 
 ### Points
 1. Write `package pack;` as the first statement of the file.

@@ -10,19 +10,19 @@ Questions from this paper that belong to Module 3, with full answers.
 **Inheritance**.
 
 ### Definition
-Inheritance means a child class takes the fields and methods of a parent class. The parent is the superclass (giver) and the child is the subclass (receiver). Java uses the `extends` keyword for this link.
+Think of inheritance as a family tree. The son gets the father's house and name for free. In Java the child class (the taker) gets the parent fields and methods. The parent is the superclass (giver) and the child is the subclass (taker). The `extends` word makes that link.
 
 ### Points
-1. `extends` is written in the child class line.
-2. Common code stays once in the parent class.
-3. The child gets every non private member of the parent.
-4. Private members sit inside the child but are not visible there.
-5. Constructors are not inherited, and the parent runs first.
-6. Single: one parent and one child class.
-7. Multilevel: A to B to C, in a chain.
-8. Hierarchical: one parent with many children.
-9. Multiple: many parents, allowed only by interfaces.
-10. Hybrid: a mix of the above, using classes and interfaces.
+1. `extends` sits in the child class line.
+2. Shared code is written once, inside the parent class.
+3. The child gets every parent member that is not private.
+4. Private parent members stay hidden inside the child.
+5. Constructors (setup methods) are not inherited, but run first.
+6. Single: one parent and one child, one straight link.
+7. Multilevel: A to B to C, a chain of three.
+8. Hierarchical: one parent with many children below it.
+9. Many parents: only interfaces (job lists) allow that.
+10. Hybrid: a mix of the types written above.
 
 ### Syntax
 ```java
@@ -32,9 +32,9 @@ class SubClassName extends SuperClassName { }
 **Example**.
 ```java
 class Animal { void eat() { } }
-class Dog extends Animal { void bark() { } }     // single level
-class Puppy extends Dog { void weep() { } }      // multilevel
-class Cat extends Animal { void meow() { } }     // hierarchical
+class Dog extends Animal { void bark() { } }     // one parent
+class Puppy extends Dog { void weep() { } }      // a chain
+class Cat extends Animal { void meow() { } }     // many children
 ```
 
 ### Program
@@ -58,7 +58,7 @@ Duck flies
 ```
 
 ### Conclusion
-Inheritance reuses parent code.
+The child reuses the parent code.
 
 ---
 
@@ -69,18 +69,18 @@ Inheritance reuses parent code.
 **SHAPE**.
 
 ### Definition
-`SHAPE` is the parent class with `DRAW()`, `ERASE()` and `AREA()`. `CIRCLE`, `TRIANGLE` and `SQUARE` extend it and override these methods. One parent array then calls them, and each object answers its own way.
+Think of a drawing book with one page for each shape. Each page says draw me, and each shape does it its own way. In Java `SHAPE` is the parent class, and three children write its methods again.
 
 ### Points
 1. `SHAPE` holds the common method names for all shapes.
-2. The three children extend `SHAPE`, so this is hierarchical inheritance.
+2. The three children extend `SHAPE`, so one parent has many children.
 3. Each child overrides `DRAW()`, `ERASE()` and `AREA()`.
 4. `AREA()` returns `double`, because areas have decimals.
 5. A `SHAPE[]` array holds objects of three different classes.
 6. The loop uses one reference type and one set of calls.
 7. The real object picks the version at run time.
 8. Circle uses `3.14*r*r` and Triangle uses `0.5*b*h`.
-9. Square uses `side*side`, so the area is a whole number.
+9. Square uses `side*side`, so its area is a whole number.
 10. A new shape needs one new class only.
 
 ### Syntax
@@ -129,19 +129,19 @@ One parent type, many shapes.
 **final**.
 
 ### Definition
-Overriding means a subclass redefines a parent method with the same signature. To stop it, mark the parent method as `final`. A final method can be called but not replaced.
+Think of a fixed recipe on a hotel wall. Any cook may read it, but nobody may change it. In Java a `final` method can be inherited and called. But the child cannot write it again.
 
 ### Points
-1. Overriding needs the same name, parameters and a compatible return type.
-2. It needs an inheritance relation between the two classes.
-3. The object decides at run time, not the reference type.
-4. `@Override` lets the compiler check the signature.
-5. To block overriding, mark the parent method `final`.
+1. Overriding needs the same name and the same parameters.
+2. It also needs a parent child link between the classes.
+3. The real object decides at run time, not the reference.
+4. `@Override` lets the compiler check the signature for you.
+5. To block it, mark the parent method as `final`.
 6. A child that tries anyway gets a compile error.
-7. A final method is inherited but cannot be replaced.
-8. `private` methods cannot be overridden, because they are hidden.
-9. `static` methods are hidden, not overridden.
-10. A final class cannot be extended at all.
+7. A `final` method is inherited, but it cannot be replaced.
+8. `private` methods are hidden, so they cannot be overridden.
+9. `static` methods are hidden too, not overridden.
+10. A `final` class cannot be extended at all.
 
 ### Syntax
 ```java
@@ -179,21 +179,21 @@ final show() of Parent
 **Interface**.
 
 ### Definition
-An interface is a named set of abstract methods and constants. It is a contract that a class agrees to follow. An interface cannot be created with `new`, but its reference works.
+Think of a courier slip. It lists the address, and the courier does the rest. In Java an interface lists the method names, and the class writes the bodies. You cannot create an interface with `new`.
 
 ### Points
-1. It is declared with the `interface` keyword, not `class`.
-2. Methods are `public abstract` by default, so bodies are missing.
+1. It is declared with `interface`, not with `class`.
+2. Methods are `public abstract` by default, so they have no body.
 3. Variables are `public static final` and need a value.
-4. It has no instance fields and no constructors.
-5. A class uses `implements` to accept the contract.
-6. The implementing methods must be `public`.
-7. All abstract methods must be written, or the class is abstract.
-8. An interface reference can hold any implementing object.
-9. One class can implement several interfaces, separated by commas.
-10. Since Java 8 it can also have `default` and `static` methods.
+4. It has no object fields and no constructors.
+5. A class uses `implements` to accept the promise.
+6. The methods written in the class must be `public`.
+7. All abstract methods must be written, or the class stays abstract.
+8. An interface reference can hold any object that implements it.
+9. One class can implement many interfaces, separated by commas.
+10. Since Java 8 it can also hold `default` and `static` methods.
 
-The general form is `interface Name { ... }`, then `class X implements Name`.
+The general form is `interface Name { ... }`. Then `class X implements Name`.
 
 ### Syntax
 ```java
@@ -223,7 +223,7 @@ WHEELS = 4
 ```
 
 ### Conclusion
-A contract with public bodies.
+A promise with public bodies.
 
 ---
 
@@ -234,7 +234,7 @@ A contract with public bodies.
 **Packages**.
 
 ### Definition
-A package is a named group of related classes. The `package` line comes first in the file. Another program uses `import`, or the full class name.
+Think of a courier parcel with a full address on it. The address tells the system where the parcel lives. In Java the `package` line (a folder name) sits first. Then `import` brings a class from that folder.
 
 ### Points
 1. Write `package pack;` as the first statement of the file.
@@ -287,19 +287,19 @@ Folder plus package line.
 **Four levels**.
 
 ### Definition
-Java has four access levels for class members. They are `private`, default, `protected` and `public`. The package decides the middle two levels.
+Think of a house with four doors. One opens only for you, one for the family, one for relatives, one for all. In Java the four levels are `private`, default, `protected` and `public`. The package (a folder of related classes) decides the two middle levels.
 
 ### Points
 1. `private` works only inside the same class.
 2. Default, with no keyword, works inside the same package only.
-3. `protected` adds subclasses, even in other packages.
+3. `protected` adds child classes, even in other packages.
 4. `public` works everywhere, in every package and class.
 5. A protected member of another package comes only through inheritance.
 6. `private` is the tightest and `public` the widest.
 7. The order is private, default, protected, public.
 8. A top level class can be `public` or default only.
 9. The compiler checks access, so a wrong use fails.
-10. Good practice keeps fields private and exposes little.
+10. Good practice keeps fields private and shows little.
 
 ### Syntax
 ```java

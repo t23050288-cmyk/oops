@@ -10,19 +10,19 @@ Questions from this paper that belong to Module 3, with full answers.
 **final**.
 
 ### Definition
-`final` means the thing cannot be changed after it is set. In inheritance it protects a variable, a method or a class. Each use blocks one kind of change.
+Think of a sealed bottle. You can use it, but you cannot open it or change what is inside. In Java `final` locks a variable, a method or a class.
 
 ### Points
-1. A final variable cannot be reassigned after the first value.
-2. A final method cannot be overridden, but it can be inherited.
-3. A final class cannot be extended by any class.
-4. A blank final is set once inside the constructor.
+1. A `final` variable cannot be given a new value.
+2. A `final` method can be inherited, but not overridden.
+3. A `final` class cannot be extended by any class.
+4. A blank `final` gets its value once, in the constructor.
 5. `static final` is the normal way to write a constant.
-6. Constant names are written in capital letters by convention.
-7. A final parameter cannot be reassigned inside the method.
-8. A final reference cannot point to a new object.
-9. The object data behind a final reference can still change.
-10. `final` and `abstract` cannot be used on the same method.
+6. Constant names are written in capital letters.
+7. A `final` parameter cannot be given a new value inside.
+8. A `final` reference cannot point to a new object.
+9. But the data inside that object can still change.
+10. `final` and `abstract` cannot sit on the same method.
 
 ### Syntax
 ```java
@@ -61,19 +61,19 @@ Object of a final class
 **Four terms**.
 
 ### Definition
-This question asks for four definitions, so each one is short here. The four terms are overriding, dispatch, abstract class and `super`. They work together in one parent and child pair.
+Think of a family business. The father sets the rules, and the son follows them in his own way. Overriding, dispatch, abstract class and `super` (the parent door) all work in that one pair.
 
 ### Points
-1. Overriding: a child rewrites a parent method with the same signature.
-2. Overriding keeps the return type same or narrower.
-3. Overriding cannot reduce visibility, and cannot touch final methods.
+1. Overriding: the child writes a parent method again.
+2. Overriding keeps the return type the same or smaller.
+3. Overriding cannot hide the method more, or touch `final`.
 4. Dispatch: a parent reference holds a child object.
-5. Dispatch calls the method of the real object at run time.
-6. Abstract class: declared with `abstract`, and `new` is not allowed.
-7. Abstract method: no body, just a declaration and a semicolon.
-8. A class with one abstract method must be abstract.
-9. `super()` calls the parent constructor, and `super.member` reaches parent code.
-10. All four work together in one parent and child pair.
+5. Dispatch runs the method of the real object.
+6. Abstract class: marked `abstract`, and `new` is not allowed.
+7. Abstract method: no body, just a name and a semicolon.
+8. One abstract method makes the whole class abstract.
+9. `super()` calls the parent constructor, `super.member` reaches parent code.
+10. All four work together in one parent child pair.
 
 ### Syntax
 ```java
@@ -111,18 +111,18 @@ Four terms, one design.
 **SHAPE**.
 
 ### Definition
-`SHAPE` is the parent class with `DRAW()`, `ERASE()` and `AREA()`. `CIRCLE`, `TRIANGLE` and `SQUARE` extend it and override these methods. One parent array then calls them, and each object answers its own way.
+Think of a drawing book with one page for each shape. Each page says draw me, and each shape does it its own way. In Java `SHAPE` is the parent class, and three children write its methods again.
 
 ### Points
 1. `SHAPE` holds the common method names for all shapes.
-2. The three children extend `SHAPE`, so this is hierarchical inheritance.
+2. The three children extend `SHAPE`, so one parent has many children.
 3. Each child overrides `DRAW()`, `ERASE()` and `AREA()`.
 4. `AREA()` returns `double`, because areas have decimals.
 5. A `SHAPE[]` array holds objects of three different classes.
 6. The loop uses one reference type and one set of calls.
 7. The real object picks the version at run time.
 8. Circle uses `3.14*r*r` and Triangle uses `0.5*b*h`.
-9. Square uses `side*side`, so the area is a whole number.
+9. Square uses `side*side`, so its area is a whole number.
 10. A new shape needs one new class only.
 
 ### Syntax
@@ -171,21 +171,21 @@ One parent type, many shapes.
 **Interface**.
 
 ### Definition
-An interface is a named set of abstract methods and constants. It is a contract that a class agrees to follow. An interface cannot be created with `new`, but its reference works.
+Think of a courier slip. It lists the address, and the courier does the rest. In Java an interface lists the method names, and the class writes the bodies. You cannot create an interface with `new`.
 
 ### Points
-1. It is declared with the `interface` keyword, not `class`.
-2. Methods are `public abstract` by default, so bodies are missing.
+1. It is declared with `interface`, not with `class`.
+2. Methods are `public abstract` by default, so they have no body.
 3. Variables are `public static final` and need a value.
-4. It has no instance fields and no constructors.
-5. A class uses `implements` to accept the contract.
-6. The implementing methods must be `public`.
-7. All abstract methods must be written, or the class is abstract.
-8. An interface reference can hold any implementing object.
-9. One class can implement several interfaces, separated by commas.
-10. Since Java 8 it can also have `default` and `static` methods.
+4. It has no object fields and no constructors.
+5. A class uses `implements` to accept the promise.
+6. The methods written in the class must be `public`.
+7. All abstract methods must be written, or the class stays abstract.
+8. An interface reference can hold any object that implements it.
+9. One class can implement many interfaces, separated by commas.
+10. Since Java 8 it can also hold `default` and `static` methods.
 
-The general form is `interface Name { ... }`, then `class X implements Name`.
+The general form is `interface Name { ... }`. Then `class X implements Name`.
 
 ### Syntax
 ```java
@@ -215,7 +215,7 @@ WHEELS = 4
 ```
 
 ### Conclusion
-A contract with public bodies.
+A promise with public bodies.
 
 ---
 
@@ -226,18 +226,18 @@ A contract with public bodies.
 **Three terms**.
 
 ### Definition
-An interface reference is a variable of the interface type. It can point to any object of an implementing class. A nested interface sits inside another type, and multiple inheritance uses many interfaces.
+Think of a remote that works with any TV. The remote is the interface reference, and any set can be plugged in. In Java an interface reference can point to any class that implements it.
 
 ### Points
 1. `Printable p = new Demo();` works when `Demo implements Printable`.
-2. Through the reference only interface methods can be called.
-3. The call still reaches the object, so its version runs.
+2. Through that reference only interface methods can be called.
+3. The call still reaches the object, so its own version runs.
 4. Interface variables are `public static final`, so they cannot change.
-5. The variable must get a value where it is declared.
-6. It is used as `InterfaceName.CONSTANT`, or through the class.
-7. A nested interface is declared inside a class or interface.
-8. It is used as `Outer.Inner` and is implicitly static.
-9. `class C implements A, B` gives multiple inheritance of type.
+5. The variable must get a value where it is written.
+6. Use it as `InterfaceName.CONSTANT`, or through the class.
+7. A nested interface sits inside a class or an interface.
+8. It is used as `Outer.Inner` and is static by default.
+9. `class C implements A, B` gives many parent types.
 10. `interface C extends A, B` also works.
 
 ### Syntax
@@ -279,7 +279,7 @@ References, constants, nesting, many parents.
 **Two methods**.
 
 ### Definition
-Here `Resizable` declares `resizeWidth(int width)` and `resizeHeight(int height)`. `Rectangle` implements both and changes its own width and height. This shows that an interface can hold many methods.
+Think of a photo you can stretch sideways or up and down. Each direction has its own handle. In Java `Resizable` names two jobs, and `Rectangle` writes both.
 
 ### Points
 1. Two abstract methods mean the class must write both.
@@ -329,19 +329,19 @@ Two methods, one object.
 **Four levels**.
 
 ### Definition
-Java has four access levels for class members. They are `private`, default, `protected` and `public`. The package decides the middle two levels.
+Think of a house with four doors. One opens only for you, one for the family, one for relatives, one for all. In Java the four levels are `private`, default, `protected` and `public`. The package (a folder of related classes) decides the two middle levels.
 
 ### Points
 1. `private` works only inside the same class.
 2. Default, with no keyword, works inside the same package only.
-3. `protected` adds subclasses, even in other packages.
+3. `protected` adds child classes, even in other packages.
 4. `public` works everywhere, in every package and class.
 5. A protected member of another package comes only through inheritance.
 6. `private` is the tightest and `public` the widest.
 7. The order is private, default, protected, public.
 8. A top level class can be `public` or default only.
 9. The compiler checks access, so a wrong use fails.
-10. Good practice keeps fields private and exposes little.
+10. Good practice keeps fields private and shows little.
 
 ### Syntax
 ```java
@@ -415,7 +415,7 @@ Packages decide visibility.
 **mypack**.
 
 ### Definition
-This program creates a package `mypack` with one class, `Student`. Another file imports that class and creates two objects. It shows the full cycle: define, compile, import and use.
+Think of a library shelf with a label on it. You put the book there, then borrow it by name. In Java `mypack` is the shelf, `Student` is the book, and `import` is the borrow.
 
 ### Points
 1. `Student.java` starts with `package mypack;`.
@@ -467,14 +467,14 @@ Package line plus folder.
 **Package terms**.
 
 ### Definition
-A package is a named collection of related classes and interfaces. Access protection decides who can see a member. Importing lets a program use another package with a short name.
+Think of a school bag with separate pockets. Each pocket holds one subject, so nothing mixes. In Java a package (a folder of related classes) groups classes and stops name clashes.
 
 ### Points
-1. The `package name;` line acts as a namespace.
+1. The `package name;` line acts as a family name.
 2. It avoids name clashes and keeps classes organised.
 3. Access protection has four levels, from private to public.
 4. `private` is class only, default is package only.
-5. `protected` adds subclasses, and `public` is everywhere.
+5. `protected` adds child classes, and `public` is everywhere.
 6. `import pack.*;` brings in all classes of a package.
 7. `import pack.Class;` brings in just one class.
 8. A full name like `java.util.Scanner` needs no import.
@@ -510,5 +510,7 @@ Scanner sum = 30
 
 ### Conclusion
 Packages group and protect classes.
+
+---
 
 ---

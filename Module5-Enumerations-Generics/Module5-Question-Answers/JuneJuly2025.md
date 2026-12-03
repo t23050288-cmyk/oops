@@ -13,9 +13,8 @@ This question has two parts. I answer each part with its own short program.
 
 #### Definition
 
-An enumeration is a list of named constants. Java
-treats the list as a class, and each constant is an object. We use it for small
-fixed sets of values. The days of a week are one example.
+Think of an enum as the seven days of a week. The set is small and fixed.
+Java treats that list as a class, and each day is an object.
 
 #### Points
 
@@ -34,7 +33,6 @@ fixed sets of values. The days of a week are one example.
 
 ```java
 enum Day { MON, TUE, WED, THU, FRI, SAT, SUN }
-
 Day d = Day.WED;                 // one constant
 System.out.println(d.ordinal()); // 2
 Day[] all = Day.values();        // all seven constants
@@ -83,16 +81,18 @@ superclass : java.lang.Enum
 It is a working day
 ```
 
-The output shows three useful facts. `name()` returns the same text as printing
-the constant. The ordinal of `WED` is 2, so counting starts at 0. The parent of
-`Day` is `java.lang.Enum`, which proves an enum is a real class.
+The output shows three useful facts. `name()` gives the same text as the
+constant. The ordinal of `WED` is 2, so counting starts at 0.
+The parent of `Day` is `java.lang.Enum`, so an enum is a real class.
 
 ### (ii) Type wrappers
 
 #### Definition
 
-A type wrapper holds one primitive value inside an object. Java has
-one wrapper for each of the eight primitive types. All of them live in `java.lang`.
+Think of a wrapper as a labelled box that holds one value.
+A type wrapper is that box for a simple value.
+Java has one wrapper for each of the eight simple types.
+All of them live in `java.lang`.
 
 #### Points
 
@@ -103,8 +103,8 @@ one wrapper for each of the eight primitive types. All of them live in `java.lan
 5. Generics and collections need objects, so they need wrappers.
 6. Wrappers also give handy helpers like `parseInt()`.
 7. Each wrapper holds the limits, like `Integer.MAX_VALUE`.
-8. A wrapper can be `null`, but a primitive cannot.
-9. Wrapper objects are immutable, so their value never changes.
+8. A wrapper can be `null`, but a simple value cannot.
+9. Wrapper objects cannot change, so their value stays fixed.
 
 **Example:**
 
@@ -154,8 +154,8 @@ boolean value  : false
 
 **Conclusion:**
 
-An enum gives a fixed list of constants. A type wrapper gives a primitive value an
-object form, so generics can use it.
+An enum gives a fixed list of constants.
+A type wrapper gives a simple value an object form, so generics can use it.
 
 Source: *JuneJuly2025, Q.9(b) - 10 marks*.
 
@@ -167,20 +167,22 @@ Source: *JuneJuly2025, Q.9(b) - 10 marks*.
 
 ### Definition
 
-Autoboxing turns a primitive value into an object of its wrapper class
-automatically. So an `int` becomes an `Integer` with no method call. The reverse
-step, taking the primitive back out, is auto-unboxing. Both arrived in JDK 5.
+Think of autoboxing as a shop that wraps your gift for free.
+You hand over a plain value, and you get a neat parcel back.
+Autoboxing means Java wraps a simple value into an object by itself.
+Auto-unboxing is the unwrapping.
+Both arrived in JDK 5.
 
 ### Points
 
 1. The compiler adds `Integer.valueOf(10)` for boxing.
 2. It adds `iOb.intValue()` for unboxing.
 3. It works in assignments, expressions, method calls and returns.
-4. It also works in array initialisers, `switch` and conditions.
+4. It also works in array setup lines, `switch` and conditions.
 5. Inside an expression, wrapper operands are unboxed first.
-6. The arithmetic runs on primitives.
+6. The arithmetic runs on plain values.
 7. It removes the old manual code.
-8. Generics need it, because a type parameter cannot be a primitive.
+8. Generics need it, because `T` cannot be a simple type.
 9. Collections need it, because a `List` stores objects only.
 10. Unboxing a `null` wrapper throws `NullPointerException`.
 
@@ -239,8 +241,8 @@ total = 50
 
 **Conclusion:**
 
-Autoboxing is the automatic primitive to wrapper conversion. Inside an expression
-it lets wrapper objects join ordinary arithmetic like plain values.
+Autoboxing is the automatic value to wrapper conversion.
+Inside an expression it lets wrappers join ordinary arithmetic.
 
 Source: *JuneJuly2025, Q.10(b) - 10 marks*.
 

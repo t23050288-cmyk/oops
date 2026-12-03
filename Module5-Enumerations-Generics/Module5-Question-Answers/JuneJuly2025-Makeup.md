@@ -9,9 +9,10 @@ Questions from this paper that belong to Module 5, with full answers.
 
 ### Definition
 
-Auto-boxing wraps a primitive into its type wrapper automatically. Auto-unboxing
-takes the primitive back out of the wrapper automatically. Both are compiler
-features from JDK 5, and both work with all eight wrapper classes.
+Think of an array of boxes on a shelf.
+You can fill each box with a plain number.
+Java packs each number as it goes in.
+It unpacks each number when you add them up.
 
 ### Points
 
@@ -79,8 +80,8 @@ grade is a letter : true
 
 **Conclusion:**
 
-Auto-boxing and auto-unboxing work with every wrapper class. They also work in every
-place where a primitive and an object type meet.
+Auto-boxing and auto-unboxing work with every wrapper class.
+They also work wherever a simple value and an object type meet.
 
 Source: *JuneJuly2025-Makeup, Q.9(c) - 10 marks*.
 
@@ -90,17 +91,17 @@ Source: *JuneJuly2025-Makeup, Q.9(c) - 10 marks*.
 
 ## Q.10(a) Define inter-thread communication, enumeration, type wrappers, auto-boxing and auto-unboxing in Java.
 
-This is a short definition question. Four terms belong to this module, and the
-thread term gets one line.
+This is a short definition question. Four terms belong to this module.
+The thread term gets one line.
 
 ### Definition
 
-**Enumeration:** a list of named constants, built with the `enum` keyword.
-**Type wrapper:** a class that holds one primitive value as an object.
-**Auto-boxing:** the compiler turns a primitive into its wrapper object for you.
-**Auto-unboxing:** the compiler turns a wrapper object back into a primitive.
-**Inter-thread communication:** one thread tells another that work is ready. It
-uses `wait()`, `notify()` and `notifyAll()`.
+Think of a labelled box for each term here.
+An **enumeration** is a fixed list of names.
+A **type wrapper** is an object with one simple value inside.
+**Auto-boxing** means Java packs a value into an object by itself.
+**Auto-unboxing** means Java takes that value back out.
+**Inter-thread communication** means one thread tells another that work is ready.
 
 ### Points
 
@@ -160,8 +161,8 @@ auto-unboxed value : 99
 
 **Conclusion:**
 
-An enum is a named constant object. A type wrapper is an object with a primitive
-inside. Auto-boxing and auto-unboxing move values between the two forms.
+An enum is a named constant object. A type wrapper is an object with a value inside.
+Auto-boxing and auto-unboxing move values between the two forms.
 
 Source: *JuneJuly2025-Makeup, Q.10(a) - 5 marks*.
 
@@ -176,9 +177,10 @@ The compiler adds both methods to every enum.
 
 ### Definition
 
-`values()` returns an array with every constant of the enum, in declaration order.
-`valueOf(String)` takes a constant name as text and returns that constant object.
-Both methods are public and static, and they belong to the enum type.
+Think of `values()` as the full roll call of a class.
+The teacher reads every name in order.
+`valueOf("D")` is the opposite.
+You give one name, and the teacher points to that student.
 
 ### Points
 
@@ -240,8 +242,8 @@ same object as Apple.D ? true
 
 **Conclusion:**
 
-`values()` gives the whole list in order. `valueOf()` turns a
-constant name back into the constant object.
+`values()` gives the whole list in order.
+`valueOf()` turns a constant name back into the constant object.
 
 Source: *JuneJuly2025-Makeup, Q.10(b) - 5 marks*.
 
