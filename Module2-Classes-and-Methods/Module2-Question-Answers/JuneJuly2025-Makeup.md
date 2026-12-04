@@ -8,34 +8,41 @@ Questions from this paper that belong to Module 2, with full answers.
 ## Q.3b Interpret the general form of a class with example.
 
 ### Definition
-Think of a class as a recipe card in a kitchen. The card has the same parts every
-time: name, ingredients, then steps. Java keeps that same order inside a class.
-We call that order the general form.
+A class (a plan) always has the same shape in Java.
+That shape is the general form.
+Like a recipe card: name on top, then ingredients, then steps.
+
+### Remember
+**C-N-B-D** = Class, Name, Body, Data.
 
 ### Points
-1. A class starts with a word like `public`, then `class`.
-2. The class name starts with a capital letter.
-3. The body sits inside a pair of curly braces `{ }`.
-4. Instance variables (the data of each object) come first.
-5. Each object gets its own copy of those variables.
-6. Constructors (the setup code) come next in the body.
-7. Methods (the work the object does) come last.
-8. `static` members (one copy for the whole class) may be added.
-9. No plain statement can sit loose inside the body.
-10. A simple class needs data, one constructor and some methods.
-
-```java
-class Box {
-    double width;                    // data
-    Box(double w) { width = w; }     // constructor
-    double volume() { return width * width * width; }   // method
-}
-```
+1. **Class** = plan. Write `public` then `class`.
+2. **Name** = capital first letter, and it must match the file.
+3. **Body** = two curly braces `{ }` hold everything.
+4. **Data** = instance variables (per object values) come first.
+5. **Copy** = each object keeps its own data copy.
+6. **Constructor** = setup code, same name as the class.
+7. **Methods** = the work of the object, written last.
+8. **Static** = one shared copy for the class, optional.
+9. **Loose** = no plain statement may sit in the body.
+10. **Minimum** = data, one constructor and some methods.
 
 ### Syntax
 ```java
 class ClassName { dataType variable; ClassName(parameters) { } returnType methodName(parameters) { } }
 ```
+
+### Example
+```java
+class Box {
+    double width;                                      // data first
+    Box(double w) { width = w; }                       // constructor next
+    double volume() { return width * width * width; }  // method last
+}
+```
+
+### Exam tip
+Write the four parts in order, then the 4-line example. 5 marks in 4 minutes.
 
 ### Program
 Program: `programs/Q1/GeneralFormOfClass.java`
@@ -82,32 +89,41 @@ b1 and b2 point to the same object: true
 ## Q.3a Define class, object, new, constructor and garbage collection in Java.
 
 ### Definition
-Think of a class as the recipe of a dish. An object is the actual dish you cook from
-that recipe. `new` is the cooking. The constructor adds the ingredients. Garbage
-collection throws the dish away when nobody wants it.
+A class is a plan.
+An object is the real thing made from that plan.
+Like a recipe (class) and the dish you cook from it (object).
+
+### Remember
+**C-N-C-G** = Class, New, Constructor, Garbage.
 
 ### Points
-1. Class: the plan. It lists the data and the work.
-2. Class: only a plan on paper, so it takes no memory.
-3. Object: the thing built from the plan, with its own values.
-4. Object: two objects from one class never share values.
-5. `new`: asks the JVM (the Java machine) for memory.
-6. `new`: then calls the constructor and hands back the address.
-7. Constructor: a setup method, same name, no return type.
-8. Constructor: runs one time only, when the object is born.
-9. Garbage collection: the cleaning job of the JVM.
-10. It deletes objects no name points to, so we skip `free()`.
-
-```java
-class Student { String name; Student(String n) { name = n; } }
-Student s = new Student("Ravi");    // new plus constructor
-System.out.println(s.name);         // address used to reach the object
-```
+1. **Class** = plan. It lists the data and the work.
+2. **Class** = no memory. It is only paper until `new`.
+3. **Object** = real copy. Each object keeps its own values.
+4. **Object** = separate. Two objects never share values.
+5. **new** = asks the JVM (the Java machine) for memory.
+6. **new** = then calls the constructor, and gives back the address.
+7. **Constructor** = setup code. Same name as class, no return type.
+8. **Constructor** = runs once, when the object is born.
+9. **Garbage collection** = the JVM's cleaning job, so no `free()`.
+10. **Garbage collection** = deletes objects that no name points to.
 
 ### Syntax
 ```java
-ClassName objectName = new ClassName(arguments);
+ClassName ref = new ClassName(arguments);
 ```
+
+### Example
+```java
+class Student {
+    String name;
+    Student(String n) { name = n; }   // constructor
+}
+Student s = new Student("Ravi");      // new + constructor
+```
+
+### Exam tip
+Write the 5 words, give one line each, then the 4-line example. 10 marks in 8 minutes.
 
 ### Program
 Program: `programs/Q2/ClassObjectDemo.java`
@@ -128,31 +144,39 @@ Both references are null, objects are garbage
 ## Q.3c Design a stack class to hold maximum of N numbers with a constructor, push, POP and Display methods.
 
 ### Definition
-Think of a plate stack. You add a plate on top and take one from the top. That is
-LIFO (last in, first out). A stack class keeps its numbers in that same order.
+A stack (a pile of plates) follows LIFO: last in, first out.
+Push adds on top and pop removes from the top.
+Like a pile of plates in a canteen.
+
+### Remember
+**C-E-P-S** = Constructor, Empty, Push, Store.
 
 ### Points
-1. The constructor `Stack(int n)` sets the size and `top = -1`.
-2. An empty stack keeps `top` at -1.
-3. `push()` checks overflow first, that is `top == data.length - 1`.
-4. Then it raises `top` and stores the value.
-5. `pop()` checks underflow, that is `top == -1`.
-6. Otherwise it returns `data[top]` and lowers `top`.
-7. `display()` prints from `top` down to 0.
-8. `private` fields stop outside code from breaking the stack.
-9. The size is fixed, so a growable stack needs an `ArrayList`.
-10. Push and pop take O(1) time, and display takes O(n).
+1. **Constructor** = `Stack(int n)` sets the size and `top = -1`.
+2. **Empty** = an empty stack keeps `top` at -1.
+3. **Push** = checks overflow first, `top == data.length - 1`.
+4. **Store** = then raises `top` and saves the value.
+5. **Pop** = checks underflow first, `top == -1`.
+6. **Return** = otherwise gives `data[top]` and lowers `top`.
+7. **Display** = prints from `top` down to 0.
+8. **Private** = fields hidden, so outside code cannot break it.
+9. **Fixed** = size is fixed, a growable stack needs `ArrayList`.
+10. **Fast** = push and pop take O(1) time, display O(n).
 
+### Syntax
+```java
+Stack(int n) { data = new int[n]; top = -1; }    int pop() { return data[top--]; }
+```
+
+### Example
 ```java
 Stack(int n) { data = new int[n]; top = -1; }
 void push(int v) { data[++top] = v; }
 int pop() { return data[top--]; }
 ```
 
-### Syntax
-```java
-Stack(int n) { data = new int[n]; top = -1; }    int pop() { return data[top--]; }
-```
+### Exam tip
+Write the constructor and the fields first, then push, pop and display. 10 marks in 8 minutes.
 
 ### Program
 Program: `programs/Q22/StackDemo.java`
@@ -167,33 +191,39 @@ push/pop/display stack trace
 ## Q.4c Design a class "Employee" with ID, Name, Salary, suitable constructors, raise-salary method, static method showing object count.
 
 ### Definition
-Think of a hotel register. Each guest gets one page, filled the same way. A counter
-at the desk shows how many guests came in. In Java the class is that register. A
-`static` (one copy for all) counter is the desk counter.
+A class (a plan) holds the data and the work for one kind of object.
+A `static` (one copy for all) counter belongs to the class.
+Like a hotel register, with one desk counter for all guests.
+
+### Remember
+**F-N-T-S** = Fields, No-arg, Three-arg, Static.
 
 ### Points
-1. All three fields are `private` (hidden from outside code).
-2. The no-arg constructor calls `this(0, "Not Assigned", 0.0)`.
-3. The three-arg constructor copies each input into its field.
-4. `static int count` has one copy for the whole class.
-5. The count goes up inside the three-arg constructor.
-6. So a default object also adds one to the count.
-7. `raiseSalary(percent)` adds `salary * percent / 100` to the pay.
-8. `display()` prints id, name and salary on one line.
-9. `showCount()` is static, so we call `Employee.showCount()`.
-10. A static method cannot touch instance variables (per-object data).
-
-```java
-Employee(int id, String name, double s) { this.id = id; this.name = name; salary = s; count++; }
-void raiseSalary(double p) { salary = salary + salary * p / 100; }
-static void showCount() { System.out.println(count); }
-```
+1. **Fields** = id, name and salary, all `private` (hidden).
+2. **No-arg** = constructor calls `this(0, "Not Assigned", 0.0)`.
+3. **Three-arg** = constructor copies each input into its field.
+4. **Static** = `count` has one copy for the whole class.
+5. **Count** = goes up inside the three-arg constructor.
+6. **Default** = a no-arg object also adds one to the count.
+7. **Raise** = `raiseSalary(p)` adds `salary * p / 100`.
+8. **Display** = prints id, name and salary on one line.
+9. **Class-name** = we call `Employee.showCount()` with the class name.
+10. **Instance** = a static method cannot touch per object data.
 
 ### Syntax
 ```java
-Employee(int id, String name, double salary) { }
-static void showCount() { }
+Employee(int id, String name, double salary) { }    static void showCount() { }
 ```
+
+### Example
+```java
+Employee(int id, String name, double s) { this.id = id; this.name = name; salary = s; count++; }
+void raiseSalary(double p) { salary = salary + salary * p / 100; }
+static void showCount() { System.out.println("Count = " + count); }
+```
+
+### Exam tip
+Write the fields and both constructors first, then raise and count. 10 marks in 8 minutes.
 
 ### Program
 Program: `programs/Q4/EmployeeRaiseSalary.java`
@@ -215,32 +245,39 @@ Number of Employee objects = 3
 ## Q.4a Define static, final, this keywords and access control in Java.
 
 ### Definition
-Imagine a shop with a locked cash box and a fixed price list. The price list cannot
-be changed, and the box opens only for the owner. `final` is the fixed price. Access
-control (who may see a member) is who may open each door.
+`final` (locked) stops a change, and access control (who may see) sets the doors.
+`static` is one copy for all, and `this` is the current object.
+Like a shop with a fixed price list and a locked cash box.
+
+### Remember
+**S-S-F-L** = Static, Shared, Final, Locked.
 
 ### Points
-1. `static` variable: one copy per class, shared by all objects.
-2. `static` method: called with the class name, and no `this`.
-3. `static` suits constants, counters and helpers like `main()`.
-4. `final` variable: once set, the value cannot change.
-5. `final` method: a child class cannot replace it.
-6. `final` class: no other class can extend it.
-7. `static final` makes one class constant, such as `PI`.
-8. `this` points to the object that is running the code.
-9. Access order, narrow to wide: private, default, protected, public.
-10. Public is open everywhere, and private stays inside the class.
-
-```java
-static final double PI = 3.14159;    // class constant
-private int a;    public int b;      // narrow and wide access
-this.radius = radius;                // current object field
-```
+1. **Static** = one copy per class, shared by all objects.
+2. **Shared** = static suits constants, counters and helpers like `main()`.
+3. **Final** = value locked once, it cannot change.
+4. **Locked** = a final method cannot be replaced by a child.
+5. **Sealed** = a final class cannot be extended.
+6. **Constant** = `static final` gives one class value, like `PI`.
+7. **This** = points at the object running the code.
+8. **Order** = private, default, protected, public, narrow to wide.
+9. **Open** = public is seen everywhere, private only inside.
+10. **Hidden** = private members stay inside the class.
 
 ### Syntax
 ```java
 static final double PI = 3.14159;    private int a;    public int b;
 ```
+
+### Example
+```java
+static final double PI = 3.14159;    // class constant
+private int a;    public int b;      // narrow and wide
+this.radius = radius;                // current object field
+```
+
+### Exam tip
+Write the four words with one line each, then the three snippets. 8 marks in 6 minutes.
 
 ### Program
 Program: `programs/Q9/StaticFinalThisDemo.java`
@@ -260,33 +297,40 @@ Objects created = 2
 ## Q.4b Explain method overloading in Java with examples.
 
 ### Definition
-Think of one word, "open". It works for a door, a box and a bottle. The word is the
-same, but the action changes with the thing. Java lets one method name do the same
-trick.
+Overloading (one name, many forms) gives one method name to many jobs.
+The inputs decide which job runs.
+Like the word open for a door, a box and a bottle.
+
+### Remember
+**S-I-R-C** = Same-name, Inputs, Return-only, Compile-time.
 
 ### Points
-1. The number, types or order of inputs must differ.
-2. A different return type alone is not overloading.
-3. This is compile time polymorphism (the compiler picks the method).
-4. Input names do not matter, only count and types.
-5. Constructors can be overloaded in the same way.
-6. `static` and `private` methods can be overloaded too.
-7. `main()` can be overloaded, but the JVM calls `main(String[] args)`.
-8. Java widens types, so an `int` can go to a `double`.
-9. Two equally good matches make the call unclear and it fails.
-10. One clear name for one idea is easier to read.
-
-```java
-void show(int a) { }                     // one int
-void show(int a, int b) { }              // two ints
-void show(double a) { }                  // one double
-show(10);   show(10, 20);   show(1.5);   // compiler picks
-```
+1. **Same-name** = one name, many forms in one class.
+2. **Inputs** = number, types or order must differ.
+3. **Return-only** = a different return type alone is not enough.
+4. **Compile-time** = the compiler picks the method, so it is fixed early.
+5. **Names** = input names do not matter, only count and types.
+6. **Constructors** = can be overloaded in the same way.
+7. **Static-private** = `static` and `private` methods can be overloaded too.
+8. **Main** = `main()` can be overloaded, the JVM uses `main(String[] args)`.
+9. **Widening** = an `int` can go to a `double` if needed.
+10. **Unclear** = two equal matches make the call fail.
 
 ### Syntax
 ```java
 returnType methodName(int a) { }    returnType methodName(int a, int b) { }
 ```
+
+### Example
+```java
+void show(int a) { }                 // one int
+void show(int a, int b) { }          // two ints
+void show(double a) { }              // one double
+show(10);   show(10, 20);   show(1.5);
+```
+
+### Exam tip
+Write the definition and the three rules first, then the four calls. 8 marks in 6 minutes.
 
 ### Program
 Program: `programs/Q12/MethodOverloading.java`
@@ -307,31 +351,39 @@ Result = 15190.5625
 ## Q.5b Explain with a java code snippet how inheritance can be prevented?
 
 ### Definition
-Imagine a club that gives no membership to new branches. The main club stays alone,
-and nobody can open a branch. A `final` class is that club.
+A `final` class (locked class) cannot be a parent.
+No class can extend it.
+Like a club that gives no membership to branches.
+
+### Remember
+**F-F-E-O** = Final, Form, Error, Objects.
 
 ### Points
-1. `final` before `class` closes the whole class.
-2. The general form is `final class ClassName { }`.
-3. `class Child extends ClassName` then fails to compile.
-4. Objects of a final class can still be made and used.
-5. A final class can still extend another class itself.
-6. Its methods become fixed, because no one can override them.
-7. A `final` method is a second way: the class stays open.
-8. Only `private` constructors also block extension, because `super()` fails.
-9. Helper classes with only static members are often final.
-10. `String` and the wrapper classes are final for safety.
+1. **Final** = `final` before `class` closes the whole class.
+2. **Form** = the general shape is `final class Name { }`.
+3. **Error** = `class Child extends Name` then fails to compile.
+4. **Objects** = a final class can still make and use objects.
+5. **Parent** = a final class can still extend another class.
+6. **Fixed** = its methods cannot be overridden by anyone.
+7. **Method-way** = a `final` method is the second way.
+8. **Private-constructor** = only private constructors also block extension.
+9. **Helper** = classes with only static members are often final.
+10. **Java** = `String` and the wrapper classes are final.
 
+### Syntax
+```java
+final class ClassName { }    // class Child extends ClassName { } fails
+```
+
+### Example
 ```java
 final class Locked { }              // cannot be a parent
 // class Child extends Locked { }   // compile error
 Locked l = new Locked();            // objects still work
 ```
 
-### Syntax
-```java
-final class ClassName { }    // class Child extends ClassName { } fails
-```
+### Exam tip
+Write the final class snippet first, then one line on the compile error. 5 marks in 4 minutes.
 
 ### Program
 Program: `programs/Q20/PreventInheritance.java`

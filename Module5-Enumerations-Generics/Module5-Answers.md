@@ -1,24 +1,11 @@
-# JAVA Module 5 Answers
+# JAVA Module 5 Memo Notes
 ## Enumerations, Type Wrappers, Autoboxing and Generics
 
-Simple words only. This file covers every Module 5 part in the eight BCS306A
-papers. I picked the parts by topic, not by the printed module number.
-Some papers print these topics under Q.9 and some under Q.10.
-A few papers mix them with thread questions, so I left those parts out.
-
-Every answer has the same shape. First a definition, then points, then a small
-example, then the syntax. A full program with its real output follows.
-A short conclusion ends each answer.
-
-All programs sit in [programs/](programs/), one folder per question.
-Each one was compiled with `javac` and run with `java` on JDK 17.
-Nothing in the output blocks is typed by hand.
-
-A small warning about the question text. The papers are partly typed and partly
-OCR (text read by a machine). So a few words come out strange.
-You may see `valueof` for `valueOf`, or `values of ( )` for `valueOf( )`.
-I kept every question exactly as printed.
-Each answer uses the correct Java name `valueOf()`.
+Learn these lines by heart and write them as they are.
+Every answer has the same six parts.
+Definition, Remember, Points, Syntax, Example, Exam tip.
+The Remember line is a first letter hook.
+Say the letters, then say the words behind them.
 
 ### Where each question comes from
 
@@ -50,2158 +37,1000 @@ Each answer uses the correct Java name `valueOf()`.
 | 24 | General form of a generic class | not printed | - | - |
 
 Generics is the one gap. None of the eight papers prints a generics question.
-The syllabus still lists three generics sub topics, and they are easy marks.
-So Q.22 to Q.24 cover them from the textbook.
-If a generics question comes in your paper, those three answers are ready.
+The syllabus still lists it, so Q22 to Q24 are ready.
 
 ---
 
 ## Q1. What is enumeration? Explain the methods values( ) and valueof( ).
 
 ### Definition
+An enumeration (a fixed list of names) is a data type of its own.
+Java writes it with the `enum` keyword, and the list becomes a class.
+Like a printed menu card: the dishes are fixed and no waiter adds one.
 
-Think of an enum (a fixed list of names) as a printed menu card.
-The card never changes, and no waiter can add a dish.
-In Java we write that card with the `enum` keyword.
-The card becomes a class type.
-Each name on it becomes an object.
+### Remember
+**E-C-V-O** = Enum, Constant, values(), valueOf().
 
 ### Points
+1. **Enum** = a data type with a fixed name list.
+2. **Keyword** = `enum` arrived in JDK 5.
+3. **Constant** = public, static and final by default.
+4. **Self typed** = `A` inside `enum Apple` is an `Apple`.
+5. **Parent** = every enum extends `java.lang.Enum` in the background.
+6. **Final** = no class can extend an enum.
+7. **No new** = enum objects are never built with `new`.
+8. **Members** = enum fields, a constructor and methods.
+9. **values()** = all constants as one array (a fixed list).
+10. **valueOf()** = turns a name string into its constant.
 
-1. `enum` is a data type of its own.
-2. Every constant is public, static and final.
-3. Each constant has the enum type, so `A` is an `Apple`.
-4. Every enum extends `java.lang.Enum` in the background.
-5. An enum is final, so no class can extend it.
-6. You cannot make enum objects with `new`.
-7. An enum can have fields, a constructor and methods.
-8. The constructor is private and runs once for each constant.
-9. The compiler adds `values()` and `valueOf()` to every enum.
-10. Enums work well in `switch` and in `EnumSet`.
-
-**Example:**
-
+### Syntax
 ```java
-enum Apple { A, B, C, D, E }     // five constants
-Apple[] all = Apple.values();    // all five constants
-Apple ap = Apple.valueOf("C");   // the constant C
-int pos = ap.ordinal();          // pos is 2
+Name[] all = Name.values();  Name one = Name.valueOf("C1");
 ```
 
-**Syntax:**
-
-```java
-public static enum-type[] values()            // all constants
-public static enum-type valueOf(String str)   // one constant
-```
-
-### Program (programs/Q1/EnumDemo.java)
-
+### Example
 ```java
 enum Apple { A, B, C, D, E }
-
-public class EnumDemo {
-    public static void main(String[] args) {
-        System.out.println("Here are all Apple constants:");
-        for (Apple a : Apple.values()) {
-            System.out.println(a + " has ordinal " + a.ordinal());
-        }
-        System.out.println("Total constants = " + Apple.values().length);
-
-        Apple ap = Apple.valueOf("C");
-        System.out.println("valueOf(\"C\") gives " + ap);
-
-        try {
-            ap = Apple.valueOf("Winesap");
-            System.out.println(ap);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Exception: " + e.getMessage());
-        }
-    }
-}
+Apple[] all = Apple.values();
+Apple ap = Apple.valueOf("C");
+System.out.println(all.length + " constants, picked " + ap);
 ```
 
-**Output:**
-```
-Here are all Apple constants:
-A has ordinal 0
-B has ordinal 1
-C has ordinal 2
-D has ordinal 3
-E has ordinal 4
-Total constants = 5
-valueOf("C") gives C
-Exception: No enum constant Apple.Winesap
-```
-
-**Conclusion:**
-
-An enum is a fixed list of constants. `values()` walks the whole list.
-`valueOf()` turns a name into a constant.
-
-Source: *Dec2024-Jan2025, Q.10(a) - 10 marks*.
+### Exam tip
+Write the definition and four keywords first, then the example. 8 minutes for 10 marks.
 
 ---
 
 ## Q2. Explain the followings: (i) Enumeration (ii) Type wrappers
 
-This question has two parts. I answer each part with its own short program.
+### Definition
+Part (i): an enumeration is a fixed list of named constants.
+Part (ii): a type wrapper (a box with one value) is the object form.
+Like the seven days of a week, and a labelled box for each day.
 
-### (i) Enumeration
+### Remember
+**E-W-N-B-U** = Enum, Wrapper, Number, Boxing, Unboxing.
 
-#### Definition
+### Points
+1. **Enum** = a class with a fixed constant list.
+2. **Safety** = `Day.WED` can only be a `Day`.
+3. **Old style** = `static final int` constants were not type safe.
+4. **values()** = walks every constant in declaration order.
+5. **valueOf()** = turns a name string into a constant.
+6. **Wrapper** = an object holding one value (like int).
+7. **Eight** = one wrapper for each simple type.
+8. **Number** = parent of the six numeric wrappers.
+9. **Boxing** = a simple value goes into a wrapper.
+10. **Unboxing** = the simple value comes back out.
 
-Think of an enum as the seven days of a week. The set is small and fixed.
-Java treats that list as a class, and each day is an object.
-
-#### Points
-
-1. It arrived in JDK 5, replacing `static final int` constants.
-2. Old `int` constants were not type safe.
-3. Each constant is public, static and final.
-4. Each constant has the enum type, so `Day.WED` is a `Day`.
-5. Every enum extends `java.lang.Enum` in the background.
-6. An enum can have fields, a constructor and methods.
-7. `values()` returns all constants as an array.
-8. `valueOf()` turns a name string into a constant.
-9. `ordinal()` gives the position, and counting starts at 0.
-10. `name()` gives the constant name as text.
-
-**Example:**
-
+### Syntax
 ```java
-enum Day { MON, TUE, WED, THU, FRI, SAT, SUN }
-Day d = Day.WED;                 // one constant
-System.out.println(d.ordinal()); // 2
-Day[] all = Day.values();        // all seven constants
+enum Day { MON, TUE }   Integer box = 5;   int plain = box;
 ```
 
-**Syntax:**
-
+### Example
 ```java
-enum Day { MON, TUE, WED }        // declaration form
-Day d = Day.valueOf("TUE");       // use form
+enum Day { MON, TUE, WED }
+Day d = Day.WED;
+Integer box = 25;
+int plain = box;
+System.out.println(d + " " + plain);
 ```
 
-#### Program (programs/Q2/EnumBasicDemo.java)
-
-```java
-enum Day { MON, TUE, WED, THU, FRI, SAT, SUN }
-
-public class EnumBasicDemo {
-    public static void main(String[] args) {
-        Day d = Day.WED;
-        System.out.println("constant   : " + d);
-        System.out.println("name()     : " + d.name());
-        System.out.println("ordinal()  : " + d.ordinal());
-        System.out.println("class      : " + d.getClass().getName());
-        System.out.println("superclass : " + d.getClass().getSuperclass().getName());
-
-        switch (d) {
-            case SAT:
-            case SUN:
-                System.out.println("It is a weekend");
-                break;
-            default:
-                System.out.println("It is a working day");
-        }
-    }
-}
-```
-
-**Output:**
-```
-constant   : WED
-name()     : WED
-ordinal()  : 2
-class      : Day
-superclass : java.lang.Enum
-It is a working day
-```
-
-The output shows three useful facts. `name()` gives the same text as the
-constant. The ordinal of `WED` is 2, so counting starts at 0.
-The parent of `Day` is `java.lang.Enum`, so an enum is a real class.
-
-### (ii) Type wrappers
-
-#### Definition
-
-Think of a wrapper as a labelled box that holds one value.
-A type wrapper is that box for a simple value.
-Java has one wrapper for each of the eight simple types.
-All of them live in `java.lang`.
-
-#### Points
-
-1. The six numeric wrappers extend `java.lang.Number`.
-2. `Character` and `Boolean` do not extend `Number`.
-3. Each wrapper has a method to take the value out.
-4. `intValue()` and `charValue()` are two examples.
-5. Generics and collections need objects, so they need wrappers.
-6. Wrappers also give handy helpers like `parseInt()`.
-7. Each wrapper holds the limits, like `Integer.MAX_VALUE`.
-8. A wrapper can be `null`, but a simple value cannot.
-9. Wrapper objects cannot change, so their value stays fixed.
-
-**Example:**
-
-```java
-Integer iOb = Integer.valueOf(75);   // wrapper object
-int n = iOb.intValue();              // value back out
-int m = Integer.parseInt("123");     // text to int
-```
-
-**Syntax:**
-
-```java
-WrapperType objectName = WrapperType.valueOf(primitiveValue);
-primitiveType value = objectName.xxxValue();
-```
-
-#### Program (programs/Q2/WrapperBasicsDemo.java)
-
-```java
-public class WrapperBasicsDemo {
-    public static void main(String[] args) {
-        Integer iOb = Integer.valueOf(50);
-        int i = iOb.intValue();
-        System.out.println("wrapper object : " + iOb + " of class " + iOb.getClass().getName());
-        System.out.println("primitive int  : " + i);
-
-        Double dOb = Double.valueOf(2.5);
-        System.out.println("double value   : " + dOb.doubleValue());
-
-        Character cOb = Character.valueOf('R');
-        System.out.println("char value     : " + cOb.charValue());
-
-        Boolean bOb = Boolean.valueOf(false);
-        System.out.println("boolean value  : " + bOb.booleanValue());
-    }
-}
-```
-
-**Output:**
-```
-wrapper object : 50 of class java.lang.Integer
-primitive int  : 50
-double value   : 2.5
-char value     : R
-boolean value  : false
-```
-
-**Conclusion:**
-
-An enum gives a fixed list of constants.
-A type wrapper gives a simple value an object form, so generics can use it.
-
-Source: *JuneJuly2025, Q.9(b) - 10 marks*.
+### Exam tip
+Write part (i) definition and two keywords, then part (ii). 10 minutes for 10 marks.
 
 ---
 
 ## Q3. Define inter-thread communication, enumeration, type wrappers, auto-boxing and auto-unboxing in Java.
 
-This is a short definition question. Four terms belong to this module.
-The thread term gets one line.
-
 ### Definition
+An enumeration is a fixed list of named constants.
+A type wrapper is an object with one simple value inside.
+Auto-boxing packs a value into a wrapper, and auto-unboxing takes it out.
+Inter-thread communication means one thread tells another that work is ready.
+Like a courier box: pack the item, send it, then unpack it.
 
-Think of a labelled box for each term here.
-An **enumeration** is a fixed list of names.
-A **type wrapper** is an object with one simple value inside.
-**Auto-boxing** means Java packs a value into an object by itself.
-**Auto-unboxing** means Java takes that value back out.
-**Inter-thread communication** means one thread tells another that work is ready.
+### Remember
+**E-W-B-U-T** = Enum, Wrapper, Boxing, Unboxing, Thread.
 
 ### Points
+1. **Enum** = fixed constant list, type safe, from JDK 5.
+2. **Old code** = `static final int` constants, with no type check.
+3. **Wrapper** = needed because generics take objects only.
+4. **Manual boxing** = `new Integer(100)` before JDK 5.
+5. **Manual unboxing** = `iOb.intValue()` before JDK 5.
+6. **Pairs** = `Integer` wraps `int`, and `Character` wraps `char`.
+7. **Places** = boxing works in assignments, calls and returns.
+8. **Null risk** = unboxing a `null` wrapper throws `NullPointerException`.
+9. **Thread** = one thread signals another that data is ready.
 
-1. Enumeration came in JDK 5 and is type safe.
-2. Old code used `static final int` constants instead.
-3. A type wrapper is needed because generics take objects only.
-4. Before JDK 5, boxing was manual: `new Integer(100)`.
-5. Before JDK 5, unboxing was manual: `iOb.intValue()`.
-6. `Integer` wraps `int`, and `Character` wraps `char`.
-7. Boxing happens in assignments, method calls, returns and expressions.
-8. Unboxing a `null` wrapper throws `NullPointerException`.
-9. The thread terms belong to the thread part of Module 5.
-
-**Example:**
-
+### Syntax
 ```java
-enum Color { RED, GREEN, BLUE }        // enumeration
-Integer old = Integer.valueOf(25);     // manual boxing
-Integer auto = 99;                     // auto-boxing
-int plain = auto;                      // auto-unboxing
+enum Name { C1, C2 }   Wrapper w = value;   int p = w;
 ```
 
-**Syntax:**
-
+### Example
 ```java
-enum EnumName { C1, C2, C3 }              // enumeration form
-WrapperType objectName = primitiveValue;  // auto-boxing form
+enum Color { RED, GREEN }
+Integer box = 99;
+int plain = box;
+System.out.println(Color.GREEN + " " + plain);
 ```
 
-### Program (programs/Q3/Module5TermsDemo.java)
-
-```java
-enum Color { RED, GREEN, BLUE }
-
-public class Module5TermsDemo {
-    public static void main(String[] args) {
-        Color c = Color.GREEN;
-        Integer iOb = Integer.valueOf(25);
-        Integer auto = 99;
-        int plain = auto;
-
-        System.out.println("enum constant      : " + c + " at position " + c.ordinal());
-        System.out.println("type wrapper       : " + iOb + " of class " + iOb.getClass().getSimpleName());
-        System.out.println("auto-boxed value   : " + auto);
-        System.out.println("auto-unboxed value : " + plain);
-    }
-}
-```
-
-**Output:**
-```
-enum constant      : GREEN at position 1
-type wrapper       : 25 of class Integer
-auto-boxed value   : 99
-auto-unboxed value : 99
-```
-
-**Conclusion:**
-
-An enum is a named constant object. A type wrapper is an object with a value inside.
-Auto-boxing and auto-unboxing move values between the two forms.
-
-Source: *JuneJuly2025-Makeup, Q.10(a) - 5 marks*.
+### Exam tip
+Write five names with one line each, then the four line example. 6 minutes for 5 marks.
 
 ---
 
 ## Q4. Explain with syntax values( ) and values of ( ) methods in Java.
 
-The printed question says "values of ( )". That is the OCR form of `valueOf( )`.
-The compiler adds both methods to every enum.
-
 ### Definition
+`values()` is the full roll call of an enum.
+`valueOf("D")` is the opposite: one name goes in, one constant comes out.
+Like a class register: read every name, or find one name.
 
-Think of `values()` as the full roll call of a class.
-The teacher reads every name in order.
-`valueOf("D")` is the opposite.
-You give one name, and the teacher points to that student.
+### Remember
+**C-O-A-S** = Compiler, Order, Array, String.
 
 ### Points
+1. **Compiler** = writes both methods for you.
+2. **Own method** = you cannot declare `values()` yourself.
+3. **Order** = the array keeps declaration order, index 0 first.
+4. **New array** = each `values()` call builds a fresh array.
+5. **Safe copy** = a caller may sort that array freely.
+6. **Length** = `values().length` gives the constant count.
+7. **String** = must match the name and capitals.
+8. **Wrong name** = throws `IllegalArgumentException`.
+9. **Null** = a `null` argument throws `NullPointerException`.
+10. **Same object** = `valueOf()` returns the constant that exists.
 
-1. The compiler writes both methods, so you write neither.
-2. You cannot declare your own `values()` with the same signature.
-3. `values()` keeps declaration order, so index 0 is the first.
-4. `values()` returns a new array on each call.
-5. A caller can sort that array without harming the enum.
-6. `values().length` gives the number of constants.
-7. `valueOf()` matches the name exactly, capitals included.
-8. A wrong name throws `IllegalArgumentException`.
-9. A `null` argument throws `NullPointerException`.
-10. `valueOf()` returns the same object that is already in the enum.
-
-**Example:**
-
+### Syntax
 ```java
-Apple[] all = Apple.values();     // array of constants
-Apple ap = Apple.valueOf("D");    // one constant from its name
-boolean same = (ap == Apple.D);   // true, same object
+public static Name[] values()   public static Name valueOf(String s)
 ```
 
-**Syntax:**
-
+### Example
 ```java
-public static enum-type[] values()
-public static enum-type valueOf(String str)
+enum Apple { A, B, C }
+Apple[] all = Apple.values();
+Apple ap = Apple.valueOf("C");
+System.out.println(all[0] + " " + ap);
 ```
 
-### Program (programs/Q4/ValuesValueOfDemo.java)
-
-```java
-enum Apple { A, B, C, D, E }
-
-public class ValuesValueOfDemo {
-    public static void main(String[] args) {
-        Apple[] all = Apple.values();
-        for (int i = 0; i < all.length; i++) {
-            System.out.println(i + " -> " + all[i]);
-        }
-
-        Apple ap = Apple.valueOf("D");
-        System.out.println("valueOf(\"D\") = " + ap);
-        System.out.println("same object as Apple.D ? " + (ap == Apple.D));
-    }
-}
-```
-
-**Output:**
-```
-0 -> A
-1 -> B
-2 -> C
-3 -> D
-4 -> E
-valueOf("D") = D
-same object as Apple.D ? true
-```
-
-**Conclusion:**
-
-`values()` gives the whole list in order.
-`valueOf()` turns a constant name back into the constant object.
-
-Source: *JuneJuly2025-Makeup, Q.10(b) - 5 marks*.
+### Exam tip
+Write the two signatures first, then the three line example. 5 minutes for 5 marks.
 
 ---
 
 ## Q5. With suitable example, explain values( ) and valueOf( ) method in enumeration.
 
 ### Definition
+`values()` gives a tray with all the season cards.
+`valueOf("RAINY")` picks one card by its name.
+Like a card tray: take all cards, or pick one by label.
 
-Think of `values()` as a tray of all the season cards.
-`valueOf("RAINY")` picks one card from the tray by its name.
-Both are public and static, so we call them on the enum name.
+### Remember
+**S-O-T-C** = Static, Order, Text, Case.
 
 ### Points
+1. **Both static** = called on the enum name.
+2. **Loop** = `values()` is the normal way to visit all.
+3. **Order** = declaration order, so output repeats every run.
+4. **Fresh copy** = a new array on each call.
+5. **Text source** = the name arrives as text.
+6. **Sources** = a menu, a file or user input.
+7. **Case** = the name match is case sensitive.
+8. **Failure** = a wrong name throws `IllegalArgumentException`.
+9. **Same constant** = the returned object already exists.
+10. **Data kept** = a constant with fields keeps its data.
 
-1. The compiler adds both methods when it compiles the enum.
-2. `values()` is the normal way to loop over an enum.
-3. The array is in declaration order, so index 0 comes first.
-4. `values()` gives a new array each time.
-5. `valueOf()` is used when the constant name arrives as text.
-6. Text can come from a menu, a file or user input.
-7. The match is case sensitive, so `rainy` does not match `RAINY`.
-8. A wrong name throws `IllegalArgumentException`, so keep the call in `try`.
-9. The returned object is the same constant that already exists.
-10. An enum can carry data, and `valueOf()` returns that data intact.
-
-**Example:**
-
+### Syntax
 ```java
-enum Season { SUMMER, RAINY, WINTER }
-Season s = Season.valueOf("RAINY");   // s is RAINY
-for (Season x : Season.values()) {    // walks all three
-    System.out.println(x);
-}
+Name[] all = Name.values();  Name one = Name.valueOf("C1");
 ```
 
-**Syntax:**
-
+### Example
 ```java
-public static enum-type[] values()
-public static enum-type valueOf(String str)
+enum Season { SUMMER(45), RAINY(28), WINTER(18);
+    int t; Season(int t) { this.t = t; } }
+Season s = Season.valueOf("RAINY");
+for (Season x : Season.values()) System.out.println(x + " " + x.t);
 ```
 
-### Program (programs/Q5/EnumValueOfExample.java)
-
-```java
-enum Season {
-    SUMMER(45), RAINY(28), WINTER(18);
-
-    private int temp;
-
-    Season(int t) {
-        temp = t;
-    }
-
-    int getTemp() {
-        return temp;
-    }
-}
-
-public class EnumValueOfExample {
-    public static void main(String[] args) {
-        for (Season s : Season.values()) {
-            System.out.println(s + " average temperature " + s.getTemp());
-        }
-
-        Season s = Season.valueOf("RAINY");
-        System.out.println("valueOf(\"RAINY\") temperature = " + s.getTemp());
-        System.out.println("name of s = " + s.name() + ", ordinal = " + s.ordinal());
-    }
-}
-```
-
-**Output:**
-```
-SUMMER average temperature 45
-RAINY average temperature 28
-WINTER average temperature 18
-valueOf("RAINY") temperature = 28
-name of s = RAINY, ordinal = 1
-```
-
-**Conclusion:**
-
-`values()` walks the whole enum in declaration order.
-`valueOf()` turns a name string into the constant object.
-
-Source: *Dec2025-Jan2026, Q.9(c) - 6 marks*.
+### Exam tip
+Write the loop first, then `valueOf` with one output line. 5 minutes for 6 marks.
 
 ---
 
 ## Q6. Demonstrates the usage of compareTo( ) and equals( ) method with enumeration constants.
 
 ### Definition
+`compareTo()` says which constant comes first in the list.
+`equals()` asks a smaller question: are these the same constant?
+Like a queue by roll number, plus a name check at the gate.
 
-Think of a queue of students arranged by roll number.
-`compareTo()` says who stands first.
-`equals()` asks a simpler question: are these two the same student?
-Every enum inherits both methods from `java.lang.Enum`.
+### Remember
+**C-O-N-Z-P** = Comparable, Ordinal, Negative, Zero, Positive.
 
 ### Points
+1. **Comparable** = an enum implements it, so `compareTo()` is ready.
+2. **Ordinal** = the comparison uses the position.
+3. **Negative** = the first constant comes before the second.
+4. **Zero** = both references point to the same constant.
+5. **Positive** = the first constant comes after the second.
+6. **Number** = the difference of the two positions.
+7. **Sample** = `B.compareTo(D)` gives -2.
+8. **equals final** = nobody can override it in an enum.
+9. **Identity** = `equals()` acts like `==`, not text.
+10. **Null** = `compareTo(null)` throws `NullPointerException`.
 
-1. An enum implements `Comparable<E>`, so `compareTo()` is ready.
-2. The comparison uses `ordinal()`, so declaration order decides the result.
-3. A negative result means the first constant comes before the second.
-4. Zero means both references point to the same constant.
-5. A positive result means the first constant comes after the second.
-6. The exact number is the difference of the two ordinals.
-7. So `B.compareTo(D)` gives -2, and the reverse gives +2.
-8. `equals()` is final in `Enum`, so nobody can override it.
-9. `equals()` checks identity, not text, so it acts like `==`.
-10. `compareTo()` with `null` throws `NullPointerException`.
-
-**Example:**
-
+### Syntax
 ```java
-int r = B.compareTo(D);        // -2
-int s = D.compareTo(B);        // +2
-boolean e = (B.equals(D));     // false
+int r = one.compareTo(two);   boolean same = one.equals(two);
 ```
 
-**Syntax:**
-
-```java
-int result = constantA.compareTo(constantB);   // negative, zero or positive
-boolean same = constantA.equals(constantB);    // true for the same constant
-```
-
-### Program (programs/Q6/EnumCompareToEquals.java)
-
+### Example
 ```java
 enum Apple { A, B, C, D, E }
-enum Fruit { APPLE, MANGO }
-
-public class EnumCompareToEquals {
-    public static void main(String[] args) {
-        Apple a1 = Apple.B, a2 = Apple.D;
-
-        System.out.println("B.compareTo(D) = " + a1.compareTo(a2));
-        System.out.println("D.compareTo(B) = " + a2.compareTo(a1));
-        System.out.println("B.compareTo(B) = " + a1.compareTo(a1));
-
-        System.out.println("B.equals(B)     = " + a1.equals(Apple.B));
-        System.out.println("B.equals(D)     = " + a1.equals(a2));
-        System.out.println("B.equals(MANGO) = " + a1.equals(Fruit.MANGO));
-
-        int before = 0, after = 0;
-        for (Apple a : Apple.values()) {
-            if (a.compareTo(Apple.C) < 0) before++;
-            if (a.compareTo(Apple.C) > 0) after++;
-        }
-        System.out.println("constants before C = " + before + ", constants after C = " + after);
-    }
-}
+Apple b = Apple.B, d = Apple.D;
+System.out.println(b.compareTo(d));
+System.out.println(b.equals(d));
 ```
 
-**Output:**
-```
-B.compareTo(D) = -2
-D.compareTo(B) = 2
-B.compareTo(B) = 0
-B.equals(B)     = true
-B.equals(D)     = false
-B.equals(MANGO) = false
-constants before C = 2, constants after C = 2
-```
-
-**Conclusion:**
-
-`compareTo()` orders constants by their declaration position.
-`equals()` checks identity, so enums are safe to sort and search.
-
-Source: *Dec2025-Jan2026, Q.10(b) - 7 marks*.
+### Exam tip
+Write negative, zero and positive first, then the -2 line. 6 minutes for 7 marks.
 
 ---
 
 ## Q7. Discuss values() and value Of() methods in Enumerations with suitable examples.
 
-The printed text "value Of()" is the OCR form of `valueOf()`.
-
 ### Definition
+`values()` is a printed list on the wall.
+`valueOf()` is the finger that finds one name on it.
+Like a price list: read every row, or point at one row.
 
-Think of `values()` as a printed list on the wall.
-`valueOf()` is the finger that finds one name on that list.
-Both methods come free with every enum type.
+### Remember
+**P-C-R-S** = Public, Count, Reverse, Switch.
 
 ### Points
+1. **Both public** = and static, so no object is needed.
+2. **Printing** = `values()` prints every choice in order.
+3. **Combo box** = the array fills a menu list.
+4. **Count** = `values().length` avoids hard coded numbers.
+5. **Reverse** = `valueOf()` undoes the printing of a constant.
+6. **Text back** = `valueOf()` turns the printed name back.
+7. **Strict** = case sensitive, and a wrong name throws.
+8. **Safe pattern** = check the input against `values()` first.
+9. **switch** = enums work in `switch`, which is often shorter.
+10. **Order** = the array order is the declaration order.
 
-1. Both methods are public and static.
-2. `values()` is the usual way to print all choices.
-3. It is also used to fill a combo box.
-4. The array follows declaration order, so output repeats.
-5. `values().length` gives the count without hard coding it.
-6. `valueOf()` is the reverse of `toString()`.
-7. Printing a constant gives its name, and `valueOf()` turns it back.
-8. `valueOf()` is case sensitive and throws `IllegalArgumentException`.
-9. A safe pattern is to check input against `values()`.
-10. Enums also work in `switch`, which is often shorter.
-
-**Example:**
-
+### Syntax
 ```java
-Month[] months = Month.values();   // 12 constants
-Month m = Month.valueOf("AUG");    // m is AUG
-System.out.println(m.ordinal());   // 7
+Name[] a = Name.values();  Name c = Name.valueOf(text);
 ```
 
-**Syntax:**
-
+### Example
 ```java
-enum-type[] array = enum-type.values();
-enum-type constant = enum-type.valueOf(String str);
+enum Month { JAN, FEB, MAR }
+for (Month m : Month.values()) System.out.print(m + " ");
+Month m = Month.valueOf("FEB");
+System.out.println("picked " + m);
 ```
 
-### Program (programs/Q7/EnumValuesDiscuss.java)
-
-```java
-enum Month { JAN, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC }
-
-public class EnumValuesDiscuss {
-    public static void main(String[] args) {
-        Month[] months = Month.values();
-        System.out.println("Number of months = " + months.length);
-
-        System.out.print("All constants    : ");
-        for (Month m : months) {
-            System.out.print(m + " ");
-        }
-        System.out.println();
-
-        Month m = Month.valueOf("AUG");
-        System.out.println("valueOf(\"AUG\") ordinal = " + m.ordinal());
-
-        switch (m) {
-            case DEC:
-            case JAN:
-            case FEB:
-                System.out.println("Season is winter");
-                break;
-            default:
-                System.out.println("Season is not winter");
-        }
-    }
-}
-```
-
-**Output:**
-```
-Number of months = 12
-All constants    : JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC 
-valueOf("AUG") ordinal = 7
-Season is not winter
-```
-
-**Conclusion:**
-
-`values()` shows the full constant list in declaration order.
-`valueOf()` turns a name string back into its constant, which menus need.
-
-Source: *ModelSet1, Q.9(c) - 6 marks*.
+### Exam tip
+Write the loop and the lookup, then one output line. 5 minutes for 6 marks.
 
 ---
 
 ## Q8. With Syntax, explain values () and value of( ) methods.
 
 ### Definition
+The syntax is two short lines with placeholders.
+Line one collects all constants, and line two picks one.
+Like a form with two blanks to fill.
 
-Think of a form with two blank lines to fill.
-Line one is `enum-type[] a = enum-type.values()`.
-Line two is `enum-type c = enum-type.valueOf("NAME")`.
-The compiler declares both methods inside the enum class.
+### Remember
+**T-R-A-S** = Type, Return array, Argument, String.
 
 ### Points
+1. **Type** = `enum-type` means the enum name itself.
+2. **Return** = `values()` gives an array of that type.
+3. **Not a list** = an array, not a `List`.
+4. **Array use** = `length` and `[i]` work directly.
+5. **For each** = a for each loop needs no index.
+6. **Argument** = `valueOf()` takes one `String`.
+7. **String** = must match the name and capitals.
+8. **Errors** = a wrong name or `null` throws.
+9. **No override** = you cannot write these methods yourself.
+10. **Library form** = `Enum.valueOf(Class, String)` serves library code.
 
-1. `enum-type` in the signature is the enum name itself.
-2. So `values()` on `Direction` returns a `Direction[]` array.
-3. The return type is an array, not a list.
-4. `length` and the index operator work on it directly.
-5. `values()` fits an improved `for` loop with no index.
-6. `valueOf()` takes one `String` and returns one constant.
-7. The string must be the exact name, with the same capitals.
-8. A wrong name throws `IllegalArgumentException`, and `null` throws `NullPointerException`.
-9. You cannot declare these methods yourself, because the compiler owns them.
-10. A two argument form `Enum.valueOf(Class, String)` exists for library code.
+### Syntax
+```java
+Name[] a = Name.values();   Name c = Name.valueOf("C1");
+```
 
-**Example:**
-
+### Example
 ```java
 enum Direction { NORTH, EAST, SOUTH, WEST }
-Direction[] dirs = Direction.values();      // four constants
-Direction d = Direction.valueOf("SOUTH");   // one constant
+Direction[] dirs = Direction.values();
+Direction d = Direction.valueOf("SOUTH");
+System.out.println(dirs.length + " " + d);
 ```
 
-**Syntax:**
-
-```java
-public static enum-type[] values()
-public static enum-type valueOf(String str)
-```
-
-### Program (programs/Q8/EnumSyntaxDemo.java)
-
-```java
-enum Direction { NORTH, EAST, SOUTH, WEST }
-
-public class EnumSyntaxDemo {
-    public static void main(String[] args) {
-        // general form: enum-type[] array = enum-type.values();
-        Direction[] dirs = Direction.values();
-        System.out.println("values() length = " + dirs.length);
-
-        // general form: enum-type constant = enum-type.valueOf("NAME");
-        Direction d = Direction.valueOf("SOUTH");
-        System.out.println("valueOf gives " + d + " at index " + d.ordinal());
-
-        System.out.println("First constant = " + dirs[0]);
-        System.out.println("Last constant  = " + dirs[dirs.length - 1]);
-    }
-}
-```
-
-**Output:**
-```
-values() length = 4
-valueOf gives SOUTH at index 2
-First constant = NORTH
-Last constant  = WEST
-```
-
-**Conclusion:**
-
-The syntax is short. `enum-type[] a = enum-type.values()` gives the whole list.
-`enum-type c = enum-type.valueOf("NAME")` gives one constant.
-
-Source: *BCS306A11, Q.10(a) - 6 marks*.
+### Exam tip
+Write both signatures with placeholders first, then the example. 4 minutes for 6 marks.
 
 ---
 
 ## Q9. Summarize the type wrappers supported in Java.
 
 ### Definition
+A type wrapper is a class that holds one simple value.
+Java has eight of them, one for each simple type.
+Like a courier box with eight sizes, one for each item.
 
-Think of a courier box that can hold any small thing.
-A type wrapper is that box for a simple value.
-Java gives eight boxes, one for each simple type.
-All eight live in `java.lang`, so no import is needed.
+### Remember
+**E-N-C-F** = Eight, Number, Character, Final.
 
 ### Points
+1. **Eight** = one wrapper for each simple type.
+2. **Numeric names** = `Byte`, `Short`, `Integer`, `Long`, `Float`, `Double`.
+3. **Others** = `Character` and `Boolean` complete the eight.
+4. **Number** = parent of the six numeric wrappers.
+5. **Not numbers** = `Character` and `Boolean` skip `Number`.
+6. **Value methods** = `byteValue()` to `doubleValue()` come from `Number`.
+7. **Character helpers** = `isDigit()` and `toUpperCase()`.
+8. **Boolean helpers** = `parseBoolean()`, plus `TRUE` and `FALSE`.
+9. **Final** = wrapper classes are final and objects cannot change.
+10. **Modern build** = use `valueOf()`, not the old constructor.
 
-1. There are eight wrappers, one for each simple type.
-2. Four are `Byte`, `Short`, `Integer` and `Long`.
-3. The others are `Float`, `Double`, `Character` and `Boolean`.
-4. Six of them extend `java.lang.Number`.
-5. `Character` and `Boolean` are not numbers, so they do not.
-6. `Number` declares `byteValue()`, `intValue()` and four more value methods.
-7. `Character` gives helpers like `isDigit()` and `toUpperCase()`.
-8. `Boolean` gives `parseBoolean()` and the constants `TRUE` and `FALSE`.
-9. Wrapper classes are final, and their objects cannot change.
-10. The old constructors are deprecated, so use `valueOf()` instead.
-
-**Example:**
-
+### Syntax
 ```java
-Integer iOb = Integer.valueOf(100);   // int inside an object
-int i = iOb.intValue();               // value back out
-char c = Character.toUpperCase('a');  // character helper
+Wrapper w = Wrapper.valueOf(value);   int n = w.intValue();
 ```
 
-**Syntax:**
-
+### Example
 ```java
-WrapperType objectName = WrapperType.valueOf(primitiveValue);
-primitiveType value = objectName.xxxValue();
+Integer i = Integer.valueOf(10);
+Character c = Character.valueOf('J');
+Boolean b = Boolean.valueOf(true);
+System.out.println(i + " " + c + " " + b);
 ```
 
-### Program (programs/Q9/TypeWrappersSummary.java)
-
-```java
-public class TypeWrappersSummary {
-    public static void main(String[] args) {
-        Byte b = Byte.valueOf((byte) 12);
-        Short s = Short.valueOf((short) 32000);
-        Integer i = Integer.valueOf(2000000);
-        Long l = Long.valueOf(9000000000L);
-        Float f = Float.valueOf(3.25f);
-        Double d = Double.valueOf(99.99);
-        Character c = Character.valueOf('J');
-        Boolean bool = Boolean.valueOf(true);
-
-        System.out.println("Byte      : " + b);
-        System.out.println("Short     : " + s);
-        System.out.println("Integer   : " + i);
-        System.out.println("Long      : " + l);
-        System.out.println("Float     : " + f);
-        System.out.println("Double    : " + d);
-        System.out.println("Character : " + c);
-        System.out.println("Boolean   : " + bool);
-        System.out.println("int range : " + Integer.MIN_VALUE + " to " + Integer.MAX_VALUE);
-        System.out.println("char range: " + (int) Character.MIN_VALUE + " to " + (int) Character.MAX_VALUE);
-    }
-}
-```
-
-**Output:**
-```
-Byte      : 12
-Short     : 32000
-Integer   : 2000000
-Long      : 9000000000
-Float     : 3.25
-Double    : 99.99
-Character : J
-Boolean   : true
-int range : -2147483648 to 2147483647
-char range: 0 to 65535
-```
-
-**Conclusion:**
-
-Java has eight type wrappers, one for each simple type.
-Each one stores a value as an object and gives conversion methods.
-
-Source: *Dec2023-Jan2024, Q.10(a) - 6 marks*.
+### Exam tip
+Write the eight names in a row first, then two methods. 5 minutes for 6 marks.
 
 ---
 
 ## Q10. Explain the use of Type wrappers in Java with example.
 
 ### Definition
+A wrapper gives a simple value an object form.
+It also gives ready helpers for text and numbers.
+Like a toolbox that turns text into numbers.
 
-Think of a toolbox that turns text into numbers.
-A type wrapper is that toolbox.
-We reach for it when Java wants an object, not a simple value.
-It also gives ready helpers for converting and testing values.
+### Remember
+**G-C-P-T-N** = Generics, Collections, Parse, Text, Null.
 
 ### Points
+1. **Generics** = need objects, so `ArrayList<Integer>` is legal.
+2. **Not allowed** = `ArrayList<int>` does not compile.
+3. **Collections** = store objects only, so every value is boxed.
+4. **Parse** = `Integer.parseInt("123")` turns text into a number.
+5. **Same family** = `Double.parseDouble()` and `Boolean.parseBoolean()`.
+6. **Number to text** = `Integer.toBinaryString(10)`.
+7. **Hex** = `Integer.toHexString(255)` gives "ff".
+8. **Character tests** = `isDigit()` and `isLetter()`.
+9. **Limits** = `Integer.MAX_VALUE` gives the int limit.
+10. **Null** = a wrapper can be `null`, meaning missing.
 
-1. Generics take object types only, so `ArrayList<Integer>` is legal.
-2. `ArrayList<int>` does not compile, so the wrapper is required.
-3. Collections store objects only, so every stored value is boxed.
-4. Wrappers turn text into numbers with `Integer.parseInt("123")`.
-5. `Double.parseDouble("4.75")` and `Boolean.parseBoolean("true")` do the same.
-6. Wrappers turn numbers into text with `Integer.toBinaryString(10)`.
-7. `Integer.toHexString(255)` gives the hexadecimal text of a number.
-8. `Character` gives tests like `isDigit()` and `isLetter()`.
-9. `Integer.MAX_VALUE` gives the limit of an `int` without hard coding.
-10. A wrapper can be `null`, so it can mean missing.
-
-**Example:**
-
+### Syntax
 ```java
-Integer iOb = Integer.valueOf(100);    // object form of an int
-int n = Integer.parseInt("123");       // text to int
-String s = Integer.toBinaryString(10); // int to binary text
+int n = Integer.parseInt(text);   Wrapper w = Wrapper.valueOf(value);
 ```
 
-**Syntax:**
-
+### Example
 ```java
-WrapperType objectName = WrapperType.valueOf(primitiveValue);
-int number = Integer.parseInt(String text);
+int n = Integer.parseInt("123");
+String bin = Integer.toBinaryString(10);
+Integer big = Integer.MAX_VALUE;
+System.out.println(n + " " + bin + " " + big);
 ```
 
-### Program (programs/Q10/TypeWrapperUseDemo.java)
-
-```java
-public class TypeWrapperUseDemo {
-    public static void main(String[] args) {
-        int n = Integer.parseInt("123");
-        double d = Double.parseDouble("4.75");
-
-        System.out.println("parseInt      : " + n);
-        System.out.println("parseDouble   : " + d);
-        System.out.println("10 in binary  : " + Integer.toBinaryString(10));
-        System.out.println("255 in hex    : " + Integer.toHexString(255));
-
-        Character c = Character.valueOf('a');
-        System.out.println("isDigit('7')  : " + Character.isDigit('7'));
-        System.out.println("isLetter('a') : " + Character.isLetter(c));
-        System.out.println("toUpperCase   : " + Character.toUpperCase(c));
-
-        System.out.println("parseBoolean  : " + Boolean.parseBoolean("true"));
-        System.out.println("Integer MAX   : " + Integer.MAX_VALUE);
-    }
-}
-```
-
-**Output:**
-```
-parseInt      : 123
-parseDouble   : 4.75
-10 in binary  : 1010
-255 in hex    : ff
-isDigit('7')  : true
-isLetter('a') : true
-toUpperCase   : A
-parseBoolean  : true
-Integer MAX   : 2147483647
-```
-
-**Conclusion:**
-
-Type wrappers turn simple values into objects.
-They also give ready made conversion and testing methods.
-
-Source: *JuneJuly2024, Q.9(c) - 6 marks*.
+### Exam tip
+Write the generics reason first, then three helper methods. 5 minutes for 6 marks.
 
 ---
 
 ## Q11. Explain about type wrappers and auto boxing.
 
 ### Definition
+A type wrapper is a parcel around one value.
+Boxing puts the value in, and unboxing takes it out.
+Like a courier parcel: pack it, then unpack it.
 
-Think of a wrapper as a small parcel around a value.
-Boxing is putting the value in the parcel.
-Unboxing is taking it out again.
-Since JDK 5 Java does both steps for us.
-We call them auto-boxing and auto-unboxing.
+### Remember
+**B-U-C-C-R** = Boxing, Unboxing, Compiler, Cache, Risk.
 
 ### Points
+1. **Wrapper** = an object with one simple value inside.
+2. **Boxing** = putting the value into the wrapper.
+3. **Unboxing** = taking the value back out.
+4. **JDK 5** = Java does both steps for us.
+5. **Compiler** = adds `valueOf()` and `xxxValue()` calls.
+6. **Before** = manual `new Integer(100)` and `intValue()`.
+7. **Places** = assignment, method call, return and expression.
+8. **Cache** = values from -128 to 127 reuse one object.
+9. **So** = `==` is unreliable, so use `equals()`.
+10. **Risk** = unboxing `null` throws `NullPointerException`.
 
-1. All eight wrappers sit in `java.lang` and are final.
-2. Wrapper objects cannot change, so the value inside stays fixed.
-3. The six numeric wrappers extend `Number` and share its value methods.
-4. `Character` and `Boolean` are separate, because they are not numbers.
-5. `Integer.valueOf(100)` is the correct way to build a wrapper today.
-6. The old constructors are deprecated since Java 9.
-7. Generics and collections need objects, so they need wrappers.
-8. Wrappers give parsing methods, formatting methods and limit constants.
-9. A wrapper can be `null`, but a simple value cannot.
-10. Auto-boxing is the compiler's job, so the bytecode is the same.
-
-**Example:**
-
+### Syntax
 ```java
-Integer iOb = Integer.valueOf(100);   // manual boxing
-Integer auto = 100;                   // auto-boxing
-int plain = auto;                     // auto-unboxing
-auto++;                               // unbox, add one, box again
+Wrapper w = value;   int p = w;
 ```
 
-**Syntax:**
-
+### Example
 ```java
-Integer objectName = primitiveValue;   // auto-boxing form
-primitiveType value = objectName;      // auto-unboxing form
+Integer w = 100;
+int p = w;
+Integer sum = w + 25;
+System.out.println(p + " " + sum);
 ```
 
-### Program (programs/Q11/TypeWrappersAndAutobox.java)
-
-```java
-public class TypeWrappersAndAutobox {
-    public static void main(String[] args) {
-        // old style: boxing and unboxing done by hand
-        Integer manual = Integer.valueOf(100);
-        int x = manual.intValue();
-
-        // new style: Java does it automatically
-        Integer auto = 200;
-        int y = auto;
-
-        System.out.println("manually boxed value   : " + manual);
-        System.out.println("manually unboxed value : " + x);
-        System.out.println("auto boxed value       : " + auto);
-        System.out.println("auto unboxed value     : " + y);
-        System.out.println("used in expression     : " + (auto + 50));
-    }
-}
-```
-
-**Output:**
-```
-manually boxed value   : 100
-manually unboxed value : 100
-auto boxed value       : 200
-auto unboxed value     : 200
-used in expression     : 250
-```
-
-**Conclusion:**
-
-Type wrappers give a simple value an object form.
-Auto-boxing and auto-unboxing move values between the two forms.
-
-Source: *Dec2024-Jan2025, Q.10(b) - 10 marks*.
+### Exam tip
+Write wrapper, boxing, unboxing in three lines, then the cache point. 8 minutes for 10 marks.
 
 ---
 
 ## Q12. List and Discuss the Numeric type wrappers methods.
 
 ### Definition
+The numeric wrappers share six value methods.
+Each one pours the value out in another numeric form.
+Like measuring cups that pour the same milk in different units.
 
-Think of the six numeric wrappers as a set of measuring cups.
-Each cup can pour its value out in a different unit.
-They also read text and show the limits.
+### Remember
+**S-D-L-P-T** = Small, Decimal, Loss, Parse, Text.
 
 ### Points
+1. **xxxValue()** = six methods, all from `Number`.
+2. **Small types** = `byteValue()`, `shortValue()`, `intValue()`, `longValue()`.
+3. **Decimals** = `floatValue()` and `doubleValue()`.
+4. **Loss** = a smaller type can lose data.
+5. **Truncation** = `Double.valueOf(45.67).intValue()` gives 45.
+6. **parseInt()** = static, turns text into an `int`.
+7. **parseDouble()** = static, turns text into a `double`.
+8. **Bad text** = a parse method throws `NumberFormatException`.
+9. **Text out** = `toString()`, `toBinaryString()` and `toHexString()`.
+10. **Limits** = `MAX_VALUE` and `MIN_VALUE` are static final.
 
-1. The six `xxxValue()` methods come from `Number`.
-2. `byteValue()`, `shortValue()`, `intValue()` and `longValue()` return small types.
-3. `floatValue()` and `doubleValue()` return decimal values.
-4. A conversion to a smaller type can lose data.
-5. `Double.valueOf(45.67).intValue()` gives 45, because the fraction is dropped.
-6. `parseInt()` and `parseDouble()` are static methods.
-7. They throw `NumberFormatException` when the text is not a number.
-8. `toString()` gives the text that printing the object gives.
-9. `toBinaryString()` and `toHexString()` help in digital logic work.
-10. `MAX_VALUE` and `MIN_VALUE` are static final constants of each wrapper.
-
-**Example:**
-
+### Syntax
 ```java
-Integer iOb = Integer.valueOf(100);
-int i = iOb.intValue();            // 100
-int n = Integer.parseInt("250");   // 250
-System.out.println(Integer.MAX_VALUE);
+int n = Integer.parseInt(text);   int big = Integer.MAX_VALUE;
 ```
 
-**Syntax:**
-
+### Example
 ```java
-int number = Integer.parseInt(String text);
-int big = Integer.MAX_VALUE;
+Integer i = Integer.valueOf(100);
+System.out.println(i.intValue() + " " + i.doubleValue());
+System.out.println(Integer.parseInt("250"));
+System.out.println(Double.valueOf(45.67).intValue());
 ```
 
-### Program (programs/Q12/NumericWrapperMethods.java)
-
-```java
-public class NumericWrapperMethods {
-    public static void main(String[] args) {
-        Integer iOb = Integer.valueOf(100);
-
-        System.out.println("intValue()    : " + iOb.intValue());
-        System.out.println("doubleValue() : " + iOb.doubleValue());
-        System.out.println("byteValue()   : " + iOb.byteValue());
-        System.out.println("toString()    : " + iOb.toString());
-        System.out.println("MAX_VALUE     : " + Integer.MAX_VALUE);
-        System.out.println("MIN_VALUE     : " + Integer.MIN_VALUE);
-        System.out.println("parseInt()    : " + Integer.parseInt("250"));
-        System.out.println("compare(10,20): " + Integer.compare(10, 20));
-        System.out.println("equals()      : " + Integer.valueOf(5).equals(Integer.valueOf(5)));
-
-        Double dOb = Double.valueOf(45.67);
-        System.out.println("doubleValue() : " + dOb.doubleValue());
-        System.out.println("intValue()    : " + dOb.intValue());
-
-        Long lOb = Long.valueOf(7000L);
-        System.out.println("longValue()   : " + lOb.longValue());
-        System.out.println("floatValue()  : " + lOb.floatValue());
-    }
-}
-```
-
-**Output:**
-```
-intValue()    : 100
-doubleValue() : 100.0
-byteValue()   : 100
-toString()    : 100
-MAX_VALUE     : 2147483647
-MIN_VALUE     : -2147483648
-parseInt()    : 250
-compare(10,20): -1
-equals()      : true
-doubleValue() : 45.67
-intValue()    : 45
-longValue()   : 7000
-floatValue()  : 7000.0
-```
-
-**Conclusion:**
-
-The numeric wrappers share the `xxxValue()` methods.
-They add parsing, formatting, comparison and limit constants of their own.
-
-Source: *BCS306A11, Q.10(b) - 6 marks*.
+### Exam tip
+Write the six value methods in one line, then parse and limits. 5 minutes for 6 marks.
 
 ---
 
 ## Q13. Develop a Java program for automatic conversion of wrapper class type into corresponding primitive type that demonstrates unboxing.
 
 ### Definition
+Unboxing opens the wrapper and takes the value out.
+Java does it for us since JDK 5.
+Like an envelope: open it and take the note out.
 
-Think of a wrapper as an envelope with a note inside.
-Unboxing opens the envelope and takes the note out.
-Java opens it for us since JDK 5.
+### Remember
+**R-C-P-O-N** = Reverse, Compiler, Places, Operators, Null.
 
 ### Points
+1. **Unboxing** = a wrapper object back to a simple value.
+2. **Reverse** = it is the opposite of boxing.
+3. **Compiler** = adds the matching `xxxValue()` call.
+4. **Integer** = the call is `intValue()`.
+5. **Places** = assignment, arithmetic, comparison and method call.
+6. **Operators** = need simple values, so both sides are unboxed.
+7. **Widening** = a wrapper may unbox into a wider type.
+8. **Null** = unboxing `null` throws `NullPointerException`.
+9. **Fixed** = the wrapper object itself never changes.
+10. **Manual** = `iOb.intValue()` still works and is the old way.
 
-1. Auto-unboxing is the reverse of auto-boxing.
-2. Boxing goes from value to object, and unboxing goes back.
-3. The compiler adds the matching `xxxValue()` call for you.
-4. For `Integer` the call is `intValue()`.
-5. Unboxing happens in assignments, arithmetic, comparisons and method calls.
-6. Operators like `+` and `>` work on simple values only.
-7. So Java unboxes both sides before it applies the operator.
-8. A wrapper can unbox into a wider simple type.
-9. Unboxing a `null` wrapper throws `NullPointerException`.
-10. The wrapper object does not change, because it cannot change.
-
-**Example:**
-
+### Syntax
 ```java
-Integer iOb = Integer.valueOf(500);
-int i = iOb;              // auto-unboxing, i is 500
-int j = iOb.intValue();   // manual unboxing
-Double dOb = 9.75;
-double d = dOb;           // d is 9.75
+int p = wrapper;   int q = wrapper.intValue();
 ```
 
-**Syntax:**
-
+### Example
 ```java
-primitiveType value = wrapperObject;              // auto-unboxing form
-primitiveType value = wrapperObject.intValue();   // manual form
+Integer i = Integer.valueOf(500);
+int a = i;
+int b = i.intValue();
+System.out.println(a + b);
 ```
 
-### Program (programs/Q13/UnboxingDemo.java)
-
-```java
-public class UnboxingDemo {
-    public static void main(String[] args) {
-        Integer iOb = Integer.valueOf(500);
-        Double dOb = Double.valueOf(9.75);
-        Character cOb = Character.valueOf('K');
-        Boolean bOb = Boolean.valueOf(true);
-
-        int i = iOb;
-        double d = dOb;
-        char c = cOb;
-        boolean b = bOb;
-
-        System.out.println("Integer   " + iOb + " -> int     " + i);
-        System.out.println("Double    " + dOb + " -> double  " + d);
-        System.out.println("Character " + cOb + " -> char    " + c);
-        System.out.println("Boolean   " + bOb + " -> boolean " + b);
-
-        int old = iOb.intValue();
-        System.out.println("intValue() gives " + old);
-
-        int sum = iOb + 20;
-        System.out.println("after adding 20  " + sum);
-    }
-}
-```
-
-**Output:**
-```
-Integer   500 -> int     500
-Double    9.75 -> double  9.75
-Character K -> char    K
-Boolean   true -> boolean true
-intValue() gives 500
-after adding 20  520
-```
-
-**Conclusion:**
-
-Unboxing takes the simple value out of a wrapper.
-Since JDK 5 the compiler does it wherever a simple value is needed.
-
-Source: *Dec2023-Jan2024, Q.9(c) - 8 marks*.
+### Exam tip
+Write the definition, then the program with two output lines. 7 minutes for 8 marks.
 
 ---
 
 ## Q14. Explain Autoboxing/Unboxing that occurs in expressions and operators.
 
 ### Definition
+In a sum Java opens the wrapper first.
+The operator then runs on plain values.
+Like unpacking a parcel before you use the item.
 
-Think of a wrapper as a boxed value in a shop.
-In a sum, Java first takes the value out of the box.
-It works with the plain value.
-Then it puts the answer in a new box if needed.
+### Remember
+**A-R-B-C-P** = Arithmetic, Result, Boxing, Comparison, Promotion.
 
 ### Points
+1. **Arithmetic** = needs simple values, so wrapper operands unbox.
+2. **Result** = the arithmetic gives a plain value.
+3. **Boxing** = happens only when the result enters a wrapper.
+4. **Plus plus** = `++iOb` means unbox, add one, box.
+5. **Compound** = `iOb += 5` means unbox, add, box.
+6. **Comparison** = unboxes both sides, so `iOb > 150` is legal.
+7. **Boolean** = the `boolean` result can be boxed.
+8. **Mixed** = an `Integer` plus a `Double` gives a `double`.
+9. **Promotion** = the usual number rules apply after unboxing.
+10. **Danger** = `==` between two wrappers compares references.
 
-1. Arithmetic operators work on simple values, so wrapper operands are unboxed.
-2. The result of the arithmetic is a plain value.
-3. It is boxed only when it goes into a wrapper.
-4. `++iOb` means unbox, add one, and box the new value.
-5. `iOb += 5` means unbox, add five, and box the sum.
-6. Comparison operators unbox both sides, so `iOb > 150` is legal.
-7. A comparison result is a `boolean`, and it can be boxed.
-8. Mixed wrapper types are unboxed and then promoted by number rules.
-9. So `Integer` plus `Double` gives a `double`.
-10. `==` between two wrappers compares references, not values.
-
-**Example:**
-
+### Syntax
 ```java
-Integer iOb = 100;
-++iOb;                        // iOb is 101
-Integer r = iOb * 2;          // unbox, multiply, box
-boolean b = iOb > 50;         // unbox, compare
+Wrapper r = wrapper op value;
 ```
 
-**Syntax:**
-
+### Example
 ```java
-Integer resultName = wrapperName operator value;   // unbox, operate, box
+Integer i = 100;
+++i;
+Integer r = i * 2;
+boolean b = i > 50;
+System.out.println(r + " " + b);
 ```
 
-### Program (programs/Q14/AutoboxExpressions.java)
-
-```java
-public class AutoboxExpressions {
-    public static void main(String[] args) {
-        Integer iOb = 100;
-        System.out.println("start         : " + iOb);
-
-        ++iOb;
-        System.out.println("after ++iOb   : " + iOb);
-
-        Integer iOb2 = iOb + (iOb / 3);
-        System.out.println("iOb + iOb/3   : " + iOb2);
-
-        iOb *= 2;
-        System.out.println("after iOb *= 2: " + iOb);
-
-        int i = iOb + 5;
-        System.out.println("mixed with int: " + i);
-
-        if (iOb > 150) {
-            System.out.println("iOb is greater than 150");
-        }
-    }
-}
-```
-
-**Output:**
-```
-start         : 100
-after ++iOb   : 101
-iOb + iOb/3   : 134
-after iOb *= 2: 202
-mixed with int: 207
-iOb is greater than 150
-```
-
-**Conclusion:**
-
-In an expression Java unboxes the operands first.
-It runs the operator on plain values.
-Then it boxes the result if it goes into a wrapper.
-
-Source: *Dec2023-Jan2024, Q.10(b) - 6 marks*.
+### Exam tip
+Write the three steps (unbox, operate, box) first, then the example. 5 minutes for 6 marks.
 
 ---
 
 ## Q15. Explain the concept of autoboxing/unboxing in expressions and methods.
 
 ### Definition
+A method is a machine with an inlet and an outlet.
+Java boxes at the inlet and unboxes inside.
+Like a parcel counter: drop a parcel, get a parcel back.
 
-Think of a method as a machine with an inlet and an outlet.
-The inlet can take a box, and the machine opens it.
-The outlet can hand back a new box.
-Java does the packing at both ends.
+### Remember
+**E-B-R-O-N** = Expression, Box, Return, Overload, Null.
 
 ### Points
+1. **Expression** = wrapper operands unbox before the operator runs.
+2. **Box** = only the wrapper result is boxed.
+3. **Mixed types** = unboxed, then promoted by number rules.
+4. **Parameter** = a method may take a wrapper.
+5. **Call** = the argument is boxed at the call.
+6. **Return** = a method may declare a wrapper return type.
+7. **Both ways** = a simple parameter can return a wrapper.
+8. **Overload** = widening beats boxing when a method is overloaded.
+9. **So** = for an `int`, `f(long)` wins over `f(Integer)`.
+10. **Null** = a wrapper argument may be `null`.
 
-1. In an expression, wrapper operands are unboxed before the operator runs.
-2. The result is boxed only for a wrapper variable.
-3. Mixed types are promoted after unboxing, by the usual number rules.
-4. A method can take a wrapper and get a simple value.
-5. The argument is boxed at the call, with no extra code.
-6. A method can declare a wrapper return type.
-7. A method can take a simple value and give a wrapper.
-8. Widening beats boxing when a method is overloaded.
-9. For an `int` argument, `f(long)` is chosen before `f(Integer)`.
-10. A wrapper argument may be `null`.
-
-**Example:**
-
+### Syntax
 ```java
-static int square(Integer v) { return v * v; }   // unboxed inside
-static Integer makeBox(int v) { return v; }      // boxed on return
-square(7);              // 7 is boxed at the call
-int x = makeBox(25);    // result is unboxed
+int m(Wrapper p) { return p; }   Wrapper n(int p) { return p; }
 ```
 
-**Syntax:**
-
+### Example
 ```java
-returnType methodName(WrapperType param) { }   // argument boxed at the call
-WrapperType methodName(primitiveType param) { return value; }  // boxed on return
+static int square(Integer v) { return v * v; }
+static Integer box(int v) { return v; }
+System.out.println(square(7));
+System.out.println(box(25) + 5);
 ```
 
-### Program (programs/Q15/AutoboxExpressionsMethods.java)
-
-```java
-public class AutoboxExpressionsMethods {
-    static int square(Integer v) {
-        return v * v;
-    }
-
-    static Integer makeBox(int v) {
-        return v;
-    }
-
-    public static void main(String[] args) {
-        Integer iOb = 7;
-
-        System.out.println("square(7)   : " + square(iOb));
-        Integer boxed = makeBox(25);
-        System.out.println("makeBox(25) : " + boxed);
-
-        int plain = boxed + 5;
-        System.out.println("boxed + 5   : " + plain);
-
-        Double dOb = 2.5;
-        System.out.println("dOb * 4     : " + (dOb * 4));
-    }
-}
-```
-
-**Output:**
-```
-square(7)   : 49
-makeBox(25) : 25
-boxed + 5   : 30
-dOb * 4     : 10.0
-```
-
-**Conclusion:**
-
-Auto-boxing and auto-unboxing let simple values and wrappers mix freely.
-The compiler inserts every conversion for you.
-
-Source: *JuneJuly2024, Q.10(c) - 6 marks*.
+### Exam tip
+Write one method that takes a wrapper, one that returns it. 5 minutes for 6 marks.
 
 ---
 
 ## Q16. What is Autoboxing? Write a Java Program that demonstrates autoboxing/unboxing occurs inside expressions.
 
 ### Definition
+Autoboxing wraps a simple value into an object for you.
+Auto-unboxing unwraps it again.
+Like a gift shop that wraps and unwraps for free.
 
-Think of autoboxing as a shop that wraps your gift for free.
-You hand over a plain value, and you get a neat parcel back.
-Autoboxing means Java wraps a simple value into an object by itself.
-Auto-unboxing is the unwrapping.
-Both arrived in JDK 5.
+### Remember
+**A-U-C-P-G** = Autoboxing, Unboxing, Compiler, Places, Generics.
 
 ### Points
+1. **Autoboxing** = Java wraps a value into an object.
+2. **Unboxing** = Java takes the value back out.
+3. **JDK 5** = both came with this release.
+4. **Compiler** = adds `Integer.valueOf(10)` for boxing.
+5. **Compiler** = adds `iOb.intValue()` for unboxing.
+6. **Places** = assignment, expression, method call and return.
+7. **Also** = array setup, `switch` and conditions.
+8. **Expression** = wrapper operands are unboxed first.
+9. **Generics** = need it, because `T` needs an object.
+10. **Null** = unboxing `null` throws `NullPointerException`.
 
-1. The compiler adds `Integer.valueOf(10)` for boxing.
-2. It adds `iOb.intValue()` for unboxing.
-3. It works in assignments, expressions, method calls and returns.
-4. It also works in array setup lines, `switch` and conditions.
-5. Inside an expression, wrapper operands are unboxed first.
-6. The arithmetic runs on plain values.
-7. It removes the old manual code.
-8. Generics need it, because `T` cannot be a simple type.
-9. Collections need it, because a `List` stores objects only.
-10. Unboxing a `null` wrapper throws `NullPointerException`.
-
-**Example:**
-
+### Syntax
 ```java
-Integer a = 10;        // auto-boxing
-int b = a;             // auto-unboxing
-Integer c = a + 5;     // unbox, add, box
+Wrapper w = value;   int p = w;
 ```
 
-**Syntax:**
-
+### Example
 ```java
-WrapperType objectName = primitiveValue;   // auto-boxing
-primitiveType value = objectName;          // auto-unboxing
+Integer a = 10, b = 3;
+Integer sum = a + b;
+int plain = sum;
+Boolean big = (a > b);
+System.out.println(sum + " " + plain + " " + big);
 ```
 
-### Program (programs/Q16/AutoboxInsideExpressions.java)
-
-```java
-public class AutoboxInsideExpressions {
-    public static void main(String[] args) {
-        Integer a = 10, b = 3;
-
-        Integer sum = a + b;
-        Integer diff = a - b;
-        Integer prod = a * b;
-
-        System.out.println("sum  = " + sum);
-        System.out.println("diff = " + diff);
-        System.out.println("prod = " + prod);
-
-        Boolean big = (a > b);
-        System.out.println("a > b is " + big);
-
-        Character ch = 'A';
-        char next = (char) (ch + 1);
-        System.out.println("ch = " + ch + ", next = " + next);
-
-        int total = sum + prod + diff;
-        System.out.println("total = " + total);
-    }
-}
-```
-
-**Output:**
-```
-sum  = 13
-diff = 7
-prod = 30
-a > b is true
-ch = A, next = B
-total = 50
-```
-
-**Conclusion:**
-
-Autoboxing is the automatic value to wrapper conversion.
-Inside an expression it lets wrappers join ordinary arithmetic.
-
-Source: *JuneJuly2025, Q.10(b) - 10 marks*.
+### Exam tip
+Write the definition and the three step rule first. 8 minutes for 10 marks.
 
 ---
 
 ## Q17. Implement Java code to demonstrate auto-boxing and auto-unboxing of type wrappers.
 
 ### Definition
-
-Think of an array of boxes on a shelf.
-You can fill each box with a plain number.
+An array of wrappers is a shelf of boxes.
 Java packs each number as it goes in.
-It unpacks each number when you add them up.
+Like a shelf of jars: fill each jar, then empty it to cook.
+
+### Remember
+**B-A-R-C-R** = Before, Array, Return, Cache, Risk.
 
 ### Points
+1. **Before** = boxing needed `new Integer(10)` or `valueOf()`.
+2. **Before** = unboxing needed `iOb.intValue()`.
+3. **Since JDK 5** = the compiler adds those calls.
+4. **Variable** = `Integer a = 10` boxes at once.
+5. **Array** = `Integer[] a = {10, 20}` boxes each value.
+6. **Argument** = a wrapper parameter accepts a plain value.
+7. **Return** = a wrapper return type accepts a plain value.
+8. **Arithmetic** = unboxes, so a loop can add wrapper values.
+9. **Cache** = -128 to 127 reuse objects, so `==` fails.
+10. **Risk** = unboxing `null` throws `NullPointerException`.
 
-1. Before JDK 5, boxing needed `Integer.valueOf(10)` or `new Integer(10)`.
-2. Before JDK 5, unboxing needed `iOb.intValue()`.
-3. Since JDK 5 the compiler adds those calls for you.
-4. Auto-boxing works in a variable, an array and a method argument.
-5. It also works in a return statement.
-6. Auto-unboxing works in arithmetic, comparisons and `switch`.
-7. An array of wrappers can be filled with plain numbers.
-8. Mixed wrapper types are unboxed and then promoted.
-9. Values from -128 to 127 are cached, so `==` is unreliable.
-10. Unboxing `null` throws `NullPointerException`, which is the main risk.
-
-**Example:**
-
+### Syntax
 ```java
-Integer[] nums = { 10, 20, 30 };   // auto-boxing in an array
+Wrapper[] a = { v1, v2 };   int t = a[0];
+```
+
+### Example
+```java
+Integer[] nums = { 10, 20, 30 };
 int total = 0;
-for (Integer n : nums) total = total + n;   // auto-unboxing
-Double price = 99.5;               // auto-boxing
-double gst = price * 0.18;         // auto-unboxing
+for (Integer n : nums) total = total + n;
+Double price = 99.5;
+System.out.println(total + " " + price * 0.18);
 ```
 
-**Syntax:**
-
-```java
-Integer[] arrayName = { value1, value2 };   // boxing in an array
-int total = total + arrayName[0];           // unboxing in arithmetic
-```
-
-### Program (programs/Q17/AutoboxUnboxWrappers.java)
-
-```java
-public class AutoboxUnboxWrappers {
-    public static void main(String[] args) {
-        Integer[] nums = {10, 20, 30};
-        int total = 0;
-        for (Integer n : nums) {
-            total = total + n;
-        }
-        System.out.println("total = " + total);
-
-        Double price = 99.5;
-        double gst = price * 0.18;
-        Double bill = price + gst;
-        System.out.println("price = " + price);
-        System.out.println("gst   = " + gst);
-        System.out.println("bill  = " + bill);
-
-        Character grade = 'B';
-        System.out.println("grade is a letter : " + Character.isLetter(grade));
-    }
-}
-```
-
-**Output:**
-```
-total = 60
-price = 99.5
-gst   = 17.91
-bill  = 117.41
-grade is a letter : true
-```
-
-**Conclusion:**
-
-Auto-boxing and auto-unboxing work with every wrapper class.
-They also work wherever a simple value and an object type meet.
-
-Source: *JuneJuly2025-Makeup, Q.9(c) - 10 marks*.
+### Exam tip
+Write the array loop first, because it shows both steps. 8 minutes for 10 marks.
 
 ---
 
 ## Q18. Explain autoboxing / unboxing in expressions.
 
 ### Definition
+A wrapper is a sealed packet.
+Inside an expression Java opens it first.
+Like a packet: open it, use the item, seal a new one.
 
-Think of a wrapper as a sealed packet.
-Inside an expression Java opens the packet first.
-The sum runs on plain values.
-Then Java seals the answer in a new packet.
+### Remember
+**U-P-B-I-T** = Unbox, Plain, Box, Increment, Ternary.
 
 ### Points
+1. **Unbox first** = wrapper operands open before the operator.
+2. **Plain result** = the arithmetic gives a simple value.
+3. **Box later** = only for a wrapper variable.
+4. **Increment** = `++` and `--` work on wrappers.
+5. **Compound** = `+=` and `*=` work the same way.
+6. **Logical** = comparison and logical operators unbox too.
+7. **Boolean** = the `boolean` result can be boxed.
+8. **Ternary** = returns a wrapper when both branches fit.
+9. **Mixed** = types are unboxed and then promoted.
+10. **Null** = a `null` wrapper throws `NullPointerException`.
 
-1. Arithmetic operators need simple values, so wrapper operands are unboxed first.
-2. The result of the arithmetic is a simple value.
-3. That result is boxed when it is stored in a wrapper.
-4. `++` and `--` work on wrappers, with unbox and box steps.
-5. Compound operators like `+=` and `*=` work the same way.
-6. Comparison and logical operators unbox their operands.
-7. They produce a `boolean`, which can be boxed into a `Boolean`.
-8. The ternary operator returns a wrapper when both branches fit.
-9. Mixed wrapper types are unboxed and promoted by number rules.
-10. A `null` wrapper in an expression throws `NullPointerException`.
-
-**Example:**
-
+### Syntax
 ```java
-Integer iOb = 10;
-iOb++;                 // 11
-Integer res = iOb * 2; // 22
-boolean b = res > 25;  // false
+Wrapper r = wrapper op value;   boolean b = wrapper > value;
 ```
 
-**Syntax:**
-
+### Example
 ```java
-wrapperName++;                                 // unbox, increment, box
-WrapperType resultName = wrapperName * value;  // unbox, multiply, box
+Integer i = 10;
+i++;
+Integer r = i * 2;
+boolean b = r > 25;
+System.out.println(r + " " + b);
 ```
 
-### Program (programs/Q18/AutoboxExprOperators.java)
-
-```java
-public class AutoboxExprOperators {
-    public static void main(String[] args) {
-        Integer iOb = 10;
-
-        iOb++;
-        System.out.println("after iOb++  : " + iOb);
-
-        iOb += 5;
-        System.out.println("after iOb += 5: " + iOb);
-
-        Integer res = iOb * 2;
-        System.out.println("iOb * 2      : " + res);
-
-        boolean bigger = res > 25;
-        System.out.println("res > 25     : " + bigger);
-
-        Integer small = (res > 25) ? res : 0;
-        System.out.println("ternary      : " + small);
-
-        iOb--;
-        System.out.println("after iOb--  : " + iOb);
-    }
-}
-```
-
-**Output:**
-```
-after iOb++  : 11
-after iOb += 5: 16
-iOb * 2      : 32
-res > 25     : true
-ternary      : 32
-after iOb--  : 15
-```
-
-**Conclusion:**
-
-In an expression Java unboxes the wrapper operands first.
-It runs the operator on plain values.
-Then it boxes the result if it is stored in a wrapper.
-
-Source: *Dec2025-Jan2026, Q.10(c) - 6 marks*.
+### Exam tip
+Write unbox, operate, box in one line, then the example. 5 minutes for 6 marks.
 
 ---
 
 ## Q19. Explain auto-boxing/unboxing in expressions.
 
 ### Definition
-
-Think of a wrapper as a coat over a value.
-In a sum, Java takes the coat off first.
+In a sum Java takes the coat off the value.
 The arithmetic runs on the bare value.
-A new coat goes on only for a wrapper.
+Like a coat: take it off to work, put it on to store.
+
+### Remember
+**C-B-S-M-E** = Clean, Before, Simple, Mixed, Equals.
 
 ### Points
+1. **Clean source** = the compiler adds the conversion calls.
+2. **Before operator** = unboxing happens first.
+3. **Operators** = are written for simple values only.
+4. **Wrapper target** = boxed only for a wrapper.
+5. **Simple target** = a simple variable keeps the result simple.
+6. **Mixed types** = unboxed, then normal promotion applies.
+7. **Division** = `Integer` division drops the fraction.
+8. **Comparison** = unboxes and returns a `boolean`.
+9. **Null** = a `null` wrapper cannot be unboxed.
+10. **equals()** = use it for wrappers, because `==` compares references.
 
-1. The compiler adds the conversion calls, so the source stays clean.
-2. Unboxing happens before the operator runs.
-3. Operators are written for simple values, so wrappers need unboxing.
-4. The result is boxed only for a wrapper variable.
-5. A result assigned to a simple type stays simple.
-6. Mixed wrapper types are unboxed, and the usual number promotion applies.
-7. Division follows the operand types, so `Integer` division drops the fraction.
-8. Comparison operators unbox and return a `boolean`.
-9. A wrapper that holds `null` cannot be unboxed.
-10. `==` between two wrappers compares references, so use `equals()`.
-
-**Example:**
-
+### Syntax
 ```java
-Integer iOb = 5;
-Double dOb = 2.5;
-double total = iOb + dOb;   // both unboxed, 7.5
-int half = iOb / 2;         // 2, integer division
+double t = w1 + w2;   Wrapper r = w1 + w2;
 ```
 
-**Syntax:**
-
+### Example
 ```java
-double totalName = wrapperOne + wrapperTwo;         // unbox both, add
-WrapperType resultName = wrapperOne + wrapperTwo;   // then box
+Integer i = 5;
+Double d = 2.5;
+double total = i + d;
+Integer half = i / 2;
+System.out.println(total + " " + half);
 ```
 
-### Program (programs/Q19/AutoboxExpressionsDemo.java)
-
-```java
-public class AutoboxExpressionsDemo {
-    public static void main(String[] args) {
-        Integer iOb = 5;
-        Double dOb = 2.5;
-
-        double total = iOb + dOb;
-        System.out.println("iOb + dOb   : " + total);
-
-        Double boxed = iOb + dOb;
-        System.out.println("boxed result: " + boxed);
-
-        Integer half = iOb / 2;
-        System.out.println("iOb / 2     : " + half);
-
-        System.out.println("iOb * dOb   : " + (iOb * dOb));
-        System.out.println("dOb > iOb   : " + (dOb > iOb));
-    }
-}
-```
-
-**Output:**
-```
-iOb + dOb   : 7.5
-boxed result: 7.5
-iOb / 2     : 2
-iOb * dOb   : 12.5
-dOb > iOb   : false
-```
-
-**Conclusion:**
-
-In expressions the wrapper objects are unboxed first.
-The arithmetic follows the normal simple rules.
-The result is boxed only for a wrapper.
-
-Source: *ModelSet1, Q.10(c) - 6 marks*.
+### Exam tip
+Write the mixed type line first, because it shows both steps. 5 minutes for 6 marks.
 
 ---
 
 ## Q20. Write a program to demonstrate the following: (i) A type wrapper (ii) Autoboxing/Unboxing
 
-Two parts. I answer each part with its own short program.
-
 ### Definition
+Part one builds a wrapper object.
+Part two moves a value in and out.
+Like a jar: fill it, label it, then empty it.
 
-Think of a wrapper as a labelled jar that holds one value.
-`Integer` is the jar for an `int`.
-Boxing puts the value in the jar, and unboxing takes it out.
-Since JDK 5 Java does both steps for us.
+### Remember
+**B-C-M-A-F** = Build, Class, Manual, Auto, Fixed.
 
 ### Points
+1. **Build** = `Integer.valueOf(75)` makes a wrapper object.
+2. **Class check** = `getClass().getName()` shows `java.lang.Integer`.
+3. **Proof** = it is an object, not a plain value.
+4. **Manual out** = `intValue()` takes the value out.
+5. **Auto box** = `Integer auto = 75` adds `valueOf()`.
+6. **Auto unbox** = `int plain = auto` adds `intValue()`.
+7. **Arithmetic** = a wrapper works directly in a sum.
+8. **Fixed** = wrapper objects cannot change their value.
+9. **Generics** = boxing lets values enter generics and collections.
+10. **Return** = unboxing brings them back as simple values.
 
-1. `Integer.valueOf(75)` builds a wrapper object that holds 75.
-2. `getClass().getName()` shows the class is `java.lang.Integer`.
-3. That proves the value is an object, not a simple value.
-4. `intValue()` is the manual way to take the value out.
-5. `Integer auto = 75` is auto-boxing, and the compiler adds `valueOf()`.
-6. `int plain = auto` is auto-unboxing, and the compiler adds `intValue()`.
-7. A wrapper object can be used directly in arithmetic.
-8. Wrapper objects cannot change, so arithmetic makes a new value.
-9. Auto-boxing lets simple values go into generics and collections.
-10. Auto-unboxing lets those stored values come back as simple values.
-
-**Example:**
-
+### Syntax
 ```java
-Integer iOb = Integer.valueOf(75);   // type wrapper, manual boxing
-Integer auto = 75;                   // auto-boxing
-int plain = auto;                    // auto-unboxing
-int sum = auto + 25;                 // unboxing in arithmetic
+Wrapper w = Wrapper.valueOf(value);   int p = w;
 ```
 
-**Syntax:**
-
+### Example
 ```java
-WrapperType objectName = WrapperType.valueOf(primitiveValue);  // wrapper form
-primitiveType value = objectName;                              // unboxing form
+Integer i = Integer.valueOf(75);
+System.out.println(i.getClass().getName());
+Integer auto = 75;
+int plain = auto;
+System.out.println(plain + 25);
 ```
 
-### Program (programs/Q20/TypeWrapperAndBoxing.java)
-
-```java
-public class TypeWrapperAndBoxing {
-    public static void main(String[] args) {
-        // (i) a type wrapper
-        Integer iOb = Integer.valueOf(75);
-        System.out.println("(i) wrapper object : " + iOb);
-        System.out.println("    class name     : " + iOb.getClass().getName());
-        System.out.println("    intValue()     : " + iOb.intValue());
-
-        // (ii) autoboxing and unboxing
-        Integer auto = 75;
-        int plain = auto;
-        System.out.println("(ii) autoboxed     : " + auto);
-        System.out.println("     auto-unboxed  : " + plain);
-        System.out.println("     auto + 25     : " + (auto + 25));
-    }
-}
-```
-
-**Output:**
-```
-(i) wrapper object : 75
-    class name     : java.lang.Integer
-    intValue()     : 75
-(ii) autoboxed     : 75
-     auto-unboxed  : 75
-     auto + 25     : 100
-```
-
-**Conclusion:**
-
-A type wrapper holds a simple value as an object.
-Autoboxing and unboxing move values between the two forms.
-No manual calls are needed.
-
-Source: *BCS306A11, Q.10(c) - 8 marks*.
+### Exam tip
+Write the object proof line first, then the two auto lines. 7 minutes for 8 marks.
 
 ---
 
 ## Q21. Autoboxing and unboxing of Boolean and Character values
 
-This part needs a short answer.
-The papers ask about autoboxing in general terms.
-The syllabus lists this sub topic here.
-The idea is the same as for numbers.
-
 ### Definition
+A `Boolean` is a switch, on or off.
+A `Character` is a tile with one letter.
+Like a light switch and a letter tile.
 
-Think of a light switch and a letter tile.
-A `Boolean` is the switch, on or off.
-A `Character` is the tile with one letter.
-Java boxes and unboxes both of them just like numbers.
+### Remember
+**N-B-C-H-C** = Not Number, Boolean, Character, Helper, Cache.
 
 ### Points
+1. **Not Number** = `Boolean` and `Character` are wrappers, not numbers.
+2. **So** = they have no `intValue()` or `doubleValue()`.
+3. **Their methods** = `booleanValue()` and `charValue()`.
+4. **Box** = `Boolean b = true` needs no method call.
+5. **Condition** = `if (b)` unboxes the `Boolean`.
+6. **Character sum** = `char` is a number, so `ch + 1` works.
+7. **Helpers** = `isDigit()` and `isWhitespace()`.
+8. **Text** = `Boolean.valueOf("false")` builds a `Boolean`.
+9. **Cache** = `Boolean.TRUE` and `Boolean.FALSE` are ready objects.
+10. **Null** = unboxing `null` throws `NullPointerException`.
 
-1. `Boolean` and `Character` are wrappers but not `Number` subclasses.
-2. So they have no `intValue()` or `doubleValue()`.
-3. Their value methods are `booleanValue()` and `charValue()`.
-4. `Boolean b = true` needs no method call.
-5. Auto-unboxing works in conditions, so `if (b)` unboxes the `Boolean`.
-6. A `Character` can be unboxed and used in arithmetic.
-7. `char` is a number, so `ch + 1` gives the next code.
-8. `Character` gives helpers like `isDigit()` and `isWhitespace()`.
-9. `Boolean.valueOf("false")` builds a `Boolean` from text.
-10. `Boolean.TRUE` and `Boolean.FALSE` are cached objects.
-
-**Example:**
-
+### Syntax
 ```java
-Boolean flag = true;      // auto-boxing
-Character ch = 'x';       // auto-boxing
-boolean b = flag;         // auto-unboxing
-char c = ch;              // auto-unboxing
+Boolean b = flag;   char c = letterWrapper;
 ```
 
-**Syntax:**
-
+### Example
 ```java
-Boolean flagName = booleanValue;   // auto-boxing of a boolean
-char letterName = charWrapper;     // auto-unboxing of a Character
+Boolean flag = true;
+Character ch = 'x';
+boolean b = flag;
+char c = ch;
+System.out.println(b + " " + c);
 ```
 
-### Program (programs/Q21/BooleanCharacterBoxing.java)
-
-```java
-public class BooleanCharacterBoxing {
-    public static void main(String[] args) {
-        Boolean flag = true;
-        Character ch = 'x';
-
-        boolean plainFlag = flag;
-        char plainCh = ch;
-
-        System.out.println("flag      : " + flag);
-        System.out.println("plainFlag : " + plainFlag);
-        System.out.println("ch        : " + ch);
-        System.out.println("plainCh   : " + plainCh);
-
-        Boolean fromText = Boolean.valueOf("false");
-        System.out.println("valueOf(\"false\") : " + fromText);
-
-        Character upper = Character.valueOf((char) (ch - 32));
-        System.out.println("uppercase : " + upper);
-        System.out.println("isLetter  : " + Character.isLetter(ch));
-        System.out.println("flag && !fromText : " + (flag && !fromText));
-    }
-}
-```
-
-**Output:**
-```
-flag      : true
-plainFlag : true
-ch        : x
-plainCh   : x
-valueOf("false") : false
-uppercase : X
-isLetter  : true
-flag && !fromText : true
-```
-
-**Conclusion:**
-
-`Boolean` and `Character` box like the numeric wrappers.
-They give `booleanValue()` and `charValue()` instead of the `Number` methods.
-
-Source: *Syllabus sub topic, not printed as a separate question in these eight papers*.
+### Exam tip
+Write the two wrapper names and their value methods first. 4 minutes.
 
 ---
 
 ## Q22. Explain a simple generics example (generic class with one type parameter)
 
-One type parameter. This class stores one value of that type.
-
 ### Definition
+A generic class (one that takes a type) works with that type later.
+`T` is a blank that we fill in at use.
+Like a labelled box that holds anything you name.
 
-Think of a labelled box that can hold anything.
-A generic (a class that works with any type) is that box.
-The real type comes later, when we use the class.
-`T` is the blank we fill in later.
+### Remember
+**T-C-E-D-E** = Type, Check, Early error, Diamond, Erasure.
 
 ### Points
+1. **Type** = `T` stands for the real type given later.
+2. **Reuse** = one class works with `Integer`, `String` or `Double`.
+3. **Check** = the compiler checks every use.
+4. **Mismatch** = `Gen<String>` cannot go into `Gen<Integer>`.
+5. **Early error** = a wrong type fails at compile time.
+6. **No cast** = `getOb()` already returns the right type.
+7. **Object only** = a type argument must be an object.
+8. **Diamond** = `<>` lets the compiler guess the type.
+9. **Erasure** = type information is removed at compile time.
+10. **Letters** = `T` type, `E` element, `K` key, `V` value.
 
-1. `T` stands for the real type given later.
-2. The same class works with `Integer`, `String` or `Double`.
-3. The compiler checks each use, so type errors appear early.
-4. `Gen<String>` cannot be assigned to `Gen<Integer>`.
-5. So a wrong type is caught at compile time.
-6. No cast is needed, because `getOb()` returns the right type.
-7. A type argument must be an object type.
-8. The diamond operator `<>` lets the compiler guess the type.
-9. Type erasure removes the type information at compile time.
-10. Common letters are `T` for type and `E` for element.
-
-**Example:**
-
+### Syntax
 ```java
-class Gen<T> {
-    T ob;                       // field of type T
-    Gen(T o) { ob = o; }        // constructor takes T
-    T getOb() { return ob; }    // returns T
-}
-Gen<Integer> iOb = new Gen<>(88);
+class Name<T> { T f; T m(T p) { return p; } }
 ```
 
-**Syntax:**
-
-```java
-class ClassName<T> { T fieldName; T methodName(T param) { } }
-ClassName<ActualType> objectName = new ClassName<>(value);
-```
-
-### Program (programs/Q22/SimpleGenericsDemo.java)
-
+### Example
 ```java
 class Gen<T> {
     T ob;
-
-    Gen(T o) {
-        ob = o;
-    }
-
-    T getOb() {
-        return ob;
-    }
-
-    void showType() {
-        System.out.println("Type of T is " + ob.getClass().getName());
-    }
+    Gen(T o) { ob = o; }
+    T getOb() { return ob; }
 }
-
-public class SimpleGenericsDemo {
-    public static void main(String[] args) {
-        Gen<Integer> iOb = new Gen<>(88);
-        iOb.showType();
-        int v = iOb.getOb();
-        System.out.println("value : " + v);
-
-        Gen<String> strOb = new Gen<>("Generics Test");
-        strOb.showType();
-        String s = strOb.getOb();
-        System.out.println("value : " + s);
-    }
-}
+Gen<Integer> g = new Gen<>(88);
 ```
 
-**Output:**
-```
-Type of T is java.lang.Integer
-value : 88
-Type of T is java.lang.String
-value : Generics Test
-```
-
-**Conclusion:**
-
-A generic class takes a type parameter.
-The same class then works with any object type.
-The compiler checks every use.
-
-Source: *Syllabus topic, not printed in these eight papers*.
+### Exam tip
+Write the class with three T lines first, then one object. 8 minutes.
 
 ---
 
 ## Q23. Explain a generic class with two type parameters
 
-Two type parameters. Each one is independent.
-
 ### Definition
+A two parameter class (a generic with two types) has two blanks.
+Each blank takes its own type.
+Like a form with two labelled boxes.
 
-Think of a form with two blanks instead of one.
-`class TwoGen<T, V>` has two labels to fill.
-Each label takes its own type.
-So one object can hold an `Integer` and a `String`.
+### Remember
+**D-O-F-G-E** = Declaration, Order, Free pair, Getters, Erasure.
 
 ### Points
+1. **Declaration** = `class TwoGen<T, V>`.
+2. **Use** = `TwoGen<Integer, String>`.
+3. **Order** = arguments must match the parameter order.
+4. **Each one** = a field type or a return type.
+5. **Free pair** = any two types may be chosen.
+6. **Diamond** = guesses both types from the arguments.
+7. **Good fit** = a pair, or key and value.
+8. **Getters** = `getOb1()` returns `T`, `getOb2()` returns `V`.
+9. **No cast** = the caller gets the exact types back.
+10. **Erasure** = both parameters become `Object` at run time.
 
-1. The declaration is `class TwoGen<T, V>`.
-2. The use is `TwoGen<Integer, String>`.
-3. The order of the type arguments must match the parameter order.
-4. Each parameter can be a field or return type.
-5. The parameters are independent, so any pair of types works.
-6. The diamond operator guesses both types from the arguments.
-7. Two parameters suit a pair or a key and value.
-8. `getOb1()` returns `T` and `getOb2()` returns `V`.
-9. So the caller gets the exact types back with no cast.
-10. Erasure removes both parameters, so the runtime sees plain `Object` fields.
+### Syntax
+```java
+class Name<T, V> { T a; V b; }
+```
 
-**Example:**
-
+### Example
 ```java
 class TwoGen<T, V> {
-    T ob1;
-    V ob2;
-    TwoGen(T o1, V o2) { ob1 = o1; ob2 = o2; }
+    T ob1; V ob2;
+    TwoGen(T a, V b) { ob1 = a; ob2 = b; }
 }
-TwoGen<Integer, String> tg = new TwoGen<>(88, "Generics");
+TwoGen<Integer, String> t = new TwoGen<>(88, "Generics");
 ```
 
-**Syntax:**
-
-```java
-class ClassName<T, V> { T fieldOne; V fieldTwo; }
-ClassName<ActualType1, ActualType2> objectName = new ClassName<>(value1, value2);
-```
-
-### Program (programs/Q23/TwoTypeParams.java)
-
-```java
-class TwoGen<T, V> {
-    T ob1;
-    V ob2;
-
-    TwoGen(T o1, V o2) {
-        ob1 = o1;
-        ob2 = o2;
-    }
-
-    void showTypes() {
-        System.out.println("Type of T is " + ob1.getClass().getName());
-        System.out.println("Type of V is " + ob2.getClass().getName());
-    }
-
-    T getOb1() {
-        return ob1;
-    }
-
-    V getOb2() {
-        return ob2;
-    }
-}
-
-public class TwoTypeParams {
-    public static void main(String[] args) {
-        TwoGen<Integer, String> tg = new TwoGen<>(88, "Generics");
-        tg.showTypes();
-        System.out.println("value of T : " + tg.getOb1());
-        System.out.println("value of V : " + tg.getOb2());
-
-        TwoGen<String, Double> tg2 = new TwoGen<>("Price", 45.5);
-        tg2.showTypes();
-        System.out.println("value of T : " + tg2.getOb1());
-        System.out.println("value of V : " + tg2.getOb2());
-    }
-}
-```
-
-**Output:**
-```
-Type of T is java.lang.Integer
-Type of V is java.lang.String
-value of T : 88
-value of V : Generics
-Type of T is java.lang.String
-Type of V is java.lang.Double
-value of T : Price
-value of V : 45.5
-```
-
-**Conclusion:**
-
-A generic class can take two type parameters.
-Each object then supplies its own pair of type arguments in the same order.
-
-Source: *Syllabus topic, not printed in these eight papers*.
+### Exam tip
+Write the class line with two parameters first, then the object. 8 minutes.
 
 ---
 
 ## Q24. Explain the general form of a generic class
 
-The full form. It has a name and a type parameter list.
-
 ### Definition
+The general form has a name and a list of type parameters.
+A bound limits what may fill a parameter.
+Like a form with named blanks and a rule for each.
 
-Think of a form with a name line and a list of blanks.
-The general form is `class class-name<type-param-list> { }`.
-The list holds the blanks, and a bound limits what can go in.
-Real object types replace them when the class is used.
+### Remember
+**F-L-B-I-E** = Form, List, Bound, Interface, Erasure.
 
 ### Points
+1. **Form** = `class class-name<type-param-list> { }`.
+2. **List** = one or more names, separated by commas.
+3. **Bound** = an optional limit, written with `extends`.
+4. **Both** = `extends` works for a class or interface.
+5. **Interface** = `interface Name<T>` uses the same list.
+6. **Method** = its list goes before the return type.
+7. **Object only** = so `Stats<int>` fails to compile.
+8. **No new T** = `new T()` and `new T[10]` are illegal.
+9. **Static** = no type parameter in a static member.
+10. **Erasure** = the parameter becomes its bound, or `Object`.
 
-1. The general form is `class class-name<type-param-list> { }`.
-2. The list holds one or more names, separated by commas.
-3. Each parameter may have a bound, written with `extends`.
-4. The bound `extends` is used for classes and for interfaces.
-5. A generic interface uses the same list, as in `interface Name<T>`.
-6. A generic method puts its own list before the return type.
-7. A type argument must be an object type, so `Stats<int>` fails.
-8. You cannot write `new T()` or `new T[10]`.
-9. A type parameter cannot be used in a static member.
-10. Erasure replaces the parameter with its bound, or with `Object`.
+### Syntax
+```java
+class Name<T1, T2 extends Bound> { }
+```
 
-**Example:**
-
+### Example
 ```java
 class Stats<T extends Number> {
     T[] nums;
     Stats(T[] o) { nums = o; }
-    double average() { ... }
+    double first() { return nums[0].doubleValue(); }
 }
-Stats<Integer> s1 = new Stats<>(ints);
+Stats<Integer> s = new Stats<>(new Integer[]{1, 2});
 ```
 
-**Syntax:**
-
-```java
-class ClassName<T1, T2> { }
-class ClassName<T extends Bound> extends Parent<T> { }
-```
-
-### Program (programs/Q24/GenericClassGeneralForm.java)
-
-```java
-class Stats<T extends Number> {
-    T[] nums;
-
-    Stats(T[] o) {
-        nums = o;
-    }
-
-    double average() {
-        double sum = 0.0;
-        for (T n : nums) {
-            sum += n.doubleValue();
-        }
-        return sum / nums.length;
-    }
-}
-
-public class GenericClassGeneralForm {
-    public static void main(String[] args) {
-        Integer[] ints = {1, 2, 3, 4, 5};
-        Stats<Integer> s1 = new Stats<>(ints);
-        System.out.println("Integer average = " + s1.average());
-
-        Double[] dbls = {1.5, 2.5, 3.5};
-        Stats<Double> s2 = new Stats<>(dbls);
-        System.out.println("Double average  = " + s2.average());
-    }
-}
-```
-
-**Output:**
-```
-Integer average = 3.0
-Double average  = 2.5
-```
-
-**Conclusion:**
-
-The general form is `class name<T1, T2>`.
-The bounds are optional and use `extends`.
-The type arguments at object creation decide the real types.
-
-Source: *Syllabus topic, not printed in these eight papers*.
+### Exam tip
+Write the general form line first, then one bound. 8 minutes.
 
 ---
 
 ## Last minute revision
 
-A quick list to recall the key terms.
-
-- An enumeration is a class with a fixed list of constants.
-- `values()` has the form `public static enum-type[] values()`.
-- `valueOf()` has the form `public static enum-type valueOf(String)`.
-- `ordinal()` gives the position of a constant, starting at 0.
-- `compareTo()` compares two constants by their ordinal.
-- `equals()` checks identity, and it acts like `==`.
-- A type wrapper is a class that holds one simple value.
-- Java has eight wrappers, and all of them live in `java.lang`.
+- An enum is a class with a fixed list of constant objects.
+- `values()` returns all constants in declaration order.
+- `valueOf()` turns an exact name into its constant.
+- `ordinal()` gives the position, and counting starts at 0.
+- `compareTo()` compares two constants by that position.
+- `equals()` checks identity, so it acts like `==`.
+- Java has eight wrappers, all in `java.lang`.
 - `Number` is the parent of the six numeric wrappers.
-- Boxing turns a simple value into a wrapper object.
-- Unboxing turns a wrapper object back into a simple value.
-- Auto-boxing means the compiler does the boxing for you.
-- Auto-unboxing means the compiler does the unboxing for you.
+- Boxing turns a value into a wrapper object.
+- Unboxing brings the value back out.
+- Autoboxing and auto-unboxing are done by the compiler.
 - A generic class is written as `class Gen<T> { }`.
 - Two type parameters are written as `class TwoGen<T, V> { }`.
-- Type erasure removes generic type information at compile time.
+- Erasure removes type information at compile time.
 
-Three short lines cover most of the module.
-An enum is a class with a fixed set of constant objects.
-It also gives two free methods, `values()` and `valueOf()`.
-A type wrapper is the object form of a simple value.
-Autoboxing and unboxing move values between the two forms.
-A generic class takes its type as a parameter.
-That gives compile time type safety and removes casts.
+Read the Remember letters first, then say the points.
+That order works in the exam hall.

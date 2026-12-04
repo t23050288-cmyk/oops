@@ -7,50 +7,43 @@ Questions from this paper that belong to Module 3, with full answers.
 
 ## Q.5a Write a program to illustrate multilevel inheritance with three levels
 
-**Multilevel**.
+*Multilevel.*
 
 ### Definition
-Think of a family with grandfather, father and son. The son gets habits from both the father and the grandfather. In Java C extends B and B extends A, so C gets both.
+Multilevel inheritance is a chain of three or more classes. Each class extends the one above it.
+Like grandfather, father and son in one family line.
+
+### Remember
+**C-T-S-A-O** = Chain, Top down, super, Add members, Override.
 
 ### Points
-1. Three or more classes form one straight chain.
-2. The chain reads `C extends B` and `B extends A`.
-3. The last class gets members from every class above.
-4. Constructors run from the top parent down to the child.
-5. `super(args)` (the parent call) passes values up one level.
-6. Each level can add its own fields, like `usn`.
-7. Each level can add its own methods, like `showStudent()`.
-8. A method can be overridden (rewritten) at any level.
-9. Java sets no limit, but long chains are hard to read.
-10. Keep chains short, so the code stays clear.
+1. **Chain** = three or more classes in one straight line.
+2. **Order** = `C extends B` and `B extends A`.
+3. **Full reach** = the last class gets every level above.
+4. **Top down** = constructors run from the top parent to the child.
+5. **super(args)** = the parent call that passes values up one level.
+6. **Add fields** = each level adds its own data, like `usn`.
+7. **Add methods** = each level adds its own work, like `showStudent()`.
+8. **Override** = any level can rewrite a method from above.
+9. **Middle role** = the middle class is child and parent at once.
+10. **Short chains** = long chains are hard to read, so keep three.
 
 ### Syntax
 ```java
-class MiddleClassName extends TopClassName { }
-class LastClassName extends MiddleClassName { }
+class LastClassName extends MiddleClassName { }   // Middle already extends Top
 ```
 
-**Example**.
+### Example
 ```java
 class Person { String name = "Ravi"; }
 class Student extends Person { int usn = 101; }
-class GraduateStudent extends Student { String subject = "Java"; }
-GraduateStudent g = new GraduateStudent();
+class Graduate extends Student { String subject = "Java"; }
+Graduate g = new Graduate();
 System.out.println(g.name + " " + g.usn + " " + g.subject);
 ```
 
-### Program
-Program: `programs/Q3/MultilevelInheritance.java`
-
-### Output
-```
-Name: Ravi, Age: 21
-USN: 101
-Specialisation: Java
-```
-
-### Conclusion
-The last class gets every level.
+### Exam tip
+Draw the three boxes A, B, C first, then write the code. 8 marks in 8 minutes.
 
 ---
 
@@ -58,29 +51,33 @@ The last class gets every level.
 
 ## Q.5c Explain method overriding with syntax
 
-**Overriding**.
+*Overriding.*
 
 ### Definition
-Imagine the father teaches a recipe, and the son cooks it his own way. Same dish name, different taste. In Java the child class writes the same method again with its own body. This is called run time polymorphism (the object picks the method).
+Overriding means the child writes a parent method again with the same name and parameters. The child body replaces the parent body.
+Like a father's recipe cooked the son's own way.
+
+### Remember
+**S-P-R-V** = Same name, Parameters, Return type, Visibility.
 
 ### Points
-1. The method name and the parameter list must match.
-2. The return type must match, or be a smaller type.
-3. It needs two classes with a parent child link.
-4. The child cannot make the method more private.
-5. `final`, `static` and `private` methods cannot be overridden.
-6. `@Override` is optional, but it catches spelling mistakes.
-7. The child can still call the parent copy with `super.method()`.
-8. The child cannot throw a wider checked error than the parent.
-9. Constructors are not overridden, because they are not passed down.
-10. The real object picks the body, which is run time polymorphism.
+1. **Same name** = the method name must match the parent exactly.
+2. **Same parameters** = a different list would be overloading instead.
+3. **Return type** = it must match, or be a smaller type.
+4. **Parent link** = the two classes need an inheritance (IS-A) link.
+5. **Visibility** = the child cannot make the method more private.
+6. **Blocked** = `final`, `static` and `private` methods cannot be overridden.
+7. **@Override** = optional tag that catches spelling mistakes.
+8. **Parent copy** = `super.method()` still runs the parent body.
+9. **Errors** = the child cannot throw a wider checked error.
+10. **Polymorphism** = the real object picks the body at run time.
 
 ### Syntax
 ```java
-class ChildClassName extends ParentClassName { @Override returnType methodName(parameters) { } }
+@Override returnType methodName(sameParameters) { }
 ```
 
-**Example**.
+### Example
 ```java
 class Animal { void sound() { System.out.println("Animal sound"); } }
 class Dog extends Animal {
@@ -89,19 +86,8 @@ class Dog extends Animal {
 new Dog().sound();      // the Dog version runs
 ```
 
-### Program
-Program: `programs/Q7/OverridingDemo.java`
-
-### Output
-```
-Animal makes a sound
-Dog barks
-Cat meows
-Animal makes a sound
-```
-
-### Conclusion
-The child body replaces the parent body.
+### Exam tip
+Write the five rules in one line each, then the small example. 8 marks in 7 minutes.
 
 ---
 
@@ -109,29 +95,33 @@ The child body replaces the parent body.
 
 ## Q.5b Illustrate multiple inheritance through interfaces
 
-**Multiple**.
+*Many parents.*
 
 ### Definition
-Think of a child who learns cooking from mother and driving from father. The child gets both skills, with no clash. In Java one class can take many interfaces (job lists), but only one parent class.
+One class can implement many interfaces, but it can extend only one class. This gives many parent types with no data clash.
+Like a child who learns cooking from mother and driving from father.
+
+### Remember
+**I-N-S-D** = implements list, No fields, Same method, Diamond safe.
 
 ### Points
-1. `class C implements A, B` takes two promises at once.
-2. Interfaces have no object fields, so no data clashes.
-3. If both name the same method, one public method satisfies both.
-4. The same constant name in both needs the full name.
-5. An interface can extend several interfaces with `extends`.
-6. The class must write every abstract method of every interface.
-7. One object can be seen through either interface type.
-8. Two clashing `default` methods must be overridden by the class.
-9. This gives many parent types, not many parent bodies.
-10. It avoids the diamond problem (two copies of one parent).
+1. **implements list** = `class C implements A, B` takes two promises.
+2. **No fields** = interfaces hold no object fields, so data cannot clash.
+3. **Same method** = one public method satisfies both interfaces.
+4. **Same constant** = the class must use the full name.
+5. **extends many** = an interface can extend several interfaces.
+6. **Write all** = the class must write every abstract method.
+7. **Two views** = one object can be seen through either interface type.
+8. **Default clash** = two same default methods must be overridden.
+9. **Types not bodies** = many parent types, not parent bodies.
+10. **Diamond safe** = it avoids two copies of one grandparent.
 
 ### Syntax
 ```java
 class ClassName implements FirstName, SecondName { }
 ```
 
-**Example**.
+### Example
 ```java
 interface Father { void habit(); }
 interface Mother { void cooking(); }
@@ -141,20 +131,8 @@ class Child implements Father, Mother {
 Father f = new Child(); f.habit();
 ```
 
-### Program
-Program: `programs/Q19/MultipleInheritance.java`
-
-### Output
-```
-Child follows father's habits
-Child learns mother's cooking
-Child follows father's habits
-m1() implemented
-m2() implemented
-```
-
-### Conclusion
-Many promises, no diamond problem.
+### Exam tip
+Draw one child with two arrows above it, then the code. 8 marks in 7 minutes.
 
 ---
 
@@ -162,49 +140,42 @@ Many promises, no diamond problem.
 
 ## Q.6a Write a program to illustrate single level inheritance
 
-**Single level**.
+*Single level.*
 
 ### Definition
-Imagine one father and one son. The son gets all that the father has, then adds a little of his own. In Java one child class extends one parent class.
+Single level inheritance has one parent class and one child class. The child takes the parent members and adds its own.
+Like one father and one son: the son gets the family name.
+
+### Remember
+**T-E-P-O-I** = Two classes, Extends, Parent first, Own fields, IS-A.
 
 ### Points
-1. Only two classes take part, one parent and one child.
-2. The child calls the parent methods with no extra work.
-3. The child also keeps its own fields, like `brand`.
-4. The parent constructor runs first when the child is born.
-5. A child object also counts as a parent object.
-6. A parent reference can hold a child object.
-7. Then only parent members are seen through that reference.
-8. There is no chain here, just one step up.
-9. Use it when two classes are general and special.
+1. **Two classes** = one parent and one child only.
+2. **extends** = the single link between them.
+3. **Inherited call** = the child uses parent methods directly.
+4. **Own members** = the child adds its own fields, like `brand`.
+5. **Parent first** = the parent constructor runs before the child.
+6. **IS-A** = a child object also counts as a parent.
+7. **Parent reference** = it can hold a child object.
+8. **Limited view** = that reference shows parent members only.
+9. **One step** = there is no chain, just one level up.
 
 ### Syntax
 ```java
 class ChildClassName extends ParentClassName { }
 ```
 
-**Example**.
+### Example
 ```java
 class Vehicle { int speed = 60; void show() { } }
 class Car extends Vehicle { String brand = "Toyota"; }
 Car c = new Car();
-c.show();                      // parent method
-System.out.println(c.brand);   // own field
+c.show();                        // parent method
+System.out.println(c.brand);     // own field
 ```
 
-### Program
-Program: `programs/Q2/SingleInheritance.java`
-
-### Output
-```
-Vehicle speed = 60 km/h
-Brand = Toyota
-Inherited speed = 60
-Car IS-A Vehicle = true
-```
-
-### Conclusion
-One child reuses one parent.
+### Exam tip
+Write the two class lines first, then the main lines. 6 marks in 7 minutes.
 
 ---
 
@@ -212,29 +183,33 @@ One child reuses one parent.
 
 ## Q.6b Explain the role/importance of super keyword (two uses)
 
-**super**.
+*super.*
 
 ### Definition
-Think of `super` as the elder you ask for help. In Java it points to the parent part of the object. It has two jobs: call the parent constructor, and reach a hidden parent member.
+`super` has two jobs. It calls the parent constructor and it reaches a hidden parent member.
+Like asking an elder for help with family matters.
+
+### Remember
+**C-M-F-T** = Constructor, Member, First line, This clash.
 
 ### Points
-1. Use one: `super()` calls the parent constructor with no values.
-2. Also use one: `super(args)` calls the constructor that takes values.
-3. Use two: `super.member` reaches a parent field or method.
-4. `super()` must be the first line of the child constructor.
-5. If it is not written, Java puts it in for you.
-6. `super()` and `this()` cannot sit in one constructor.
-7. If the parent has only a value constructor, use `super(args)`.
-8. `super.field` is needed when the child repeats the field name.
-9. `super.method()` is used when the child still wants parent work.
-10. It keeps parent code in one place, so nothing is copied.
+1. **Use one** = `super()` calls the empty parent constructor.
+2. **Use one with values** = `super(args)` passes values to the parent.
+3. **Use two** = `super.member` reaches a parent field or method.
+4. **First line** = `super()` must be the first statement.
+5. **Auto add** = Java inserts `super()` if you skip it.
+6. **this clash** = `super()` and `this()` cannot share one constructor.
+7. **Value parent** = a parent with no empty constructor needs `super(args)`.
+8. **Hidden field** = `super.field` is needed when the child repeats the name.
+9. **Parent work** = `super.method()` keeps the parent steps in the child.
+10. **One copy** = parent code sits in one place only.
 
 ### Syntax
 ```java
 class ChildClassName extends ParentClassName { ChildClassName() { super(); } }
 ```
 
-**Example**.
+### Example
 ```java
 class Vehicle { int maxSpeed = 200; void start() { System.out.println("Key"); } }
 class Car extends Vehicle {
@@ -244,21 +219,8 @@ class Car extends Vehicle {
 new Car().show();     // prints 200, then Key
 ```
 
-### Program
-Program: `programs/Q5/SuperDemo.java`
-
-### Output
-```
-Vehicle constructor runs
-Car constructor runs
-Car maxSpeed    = 150
-Vehicle maxSpeed = 200
-Vehicle starts with a key
-Car starts with a button
-```
-
-### Conclusion
-Two uses, one keyword.
+### Exam tip
+Write both uses in the first two lines, then the example. 8 marks in 7 minutes.
 
 ---
 
@@ -266,29 +228,33 @@ Two uses, one keyword.
 
 ## Q.6c Explain abstract class and abstract method with example
 
-**Abstract**.
+*Abstract.*
 
 ### Definition
-Think of a house plan with one room left blank. The plan cannot be used until someone fills that room. In Java an abstract class (a half finished class) cannot be created with `new`.
+An abstract class is a half finished class that cannot be created with `new`. An abstract method has a name and no body.
+Like a house plan with one room left blank.
+
+### Remember
+**A-C-F-S** = Abstract method, Cannot create, Final clash, Shared code.
 
 ### Points
-1. `abstract` is written on the class and on the method.
-2. An abstract method ends with a semicolon, not braces.
-3. `new Shape()` fails when `Shape` is abstract.
-4. The class can still have a constructor, used by `super()`.
-5. It can have normal methods with full bodies.
-6. It can hold fields, static members and even `main`.
-7. One abstract method makes the whole class abstract.
-8. The child must write every abstract method.
-9. An abstract class cannot be `final`.
-10. Use it when shared code and forced work live together.
+1. **abstract** = the word sits on the class and on the method.
+2. **No body** = an abstract method ends with a semicolon.
+3. **No new** = `new Shape()` fails when `Shape` is abstract.
+4. **Constructor** = it can have one, and children call it with `super()`.
+5. **Normal methods** = full methods with bodies are allowed too.
+6. **Fields** = it can hold fields, static members and even `main`.
+7. **One enough** = one abstract method makes the whole class abstract.
+8. **Child duty** = the child must write every abstract method.
+9. **No final** = an abstract class cannot be `final`.
+10. **Use** = shared code and forced work live together here.
 
 ### Syntax
 ```java
 abstract class ClassName { abstract returnType methodName(parameters); }
 ```
 
-**Example**.
+### Example
 ```java
 abstract class Shape { abstract double area(); }
 class Circle extends Shape {
@@ -298,17 +264,8 @@ Shape s = new Circle();
 System.out.println(s.area());
 ```
 
-### Program
-Program: `programs/Q13/AbstractDemo.java`
-
-### Output
-```
-Area = 28.27
-Area = 20.00
-```
-
-### Conclusion
-Children must fill the gaps.
+### Exam tip
+Write the two abstract rules first, then the small shape code. 8 marks in 7 minutes.
 
 ---
 
@@ -316,30 +273,33 @@ Children must fill the gaps.
 
 ## Q.7a Explain mechanism to create and import a package with code
 
-**Packages**.
+*Packages.*
 
 ### Definition
-Think of a courier parcel with a full address on it. The address tells the system where the parcel lives. In Java the `package` line (a folder name) sits first. Then `import` brings a class from that folder.
+A package is a folder of related classes. The `package` line names the folder, and `import` brings a class from it.
+Like a courier parcel with a full address on it.
+
+### Remember
+**P-F-C-I** = Package line, Folder, Compile, Import.
 
 ### Points
-1. Write `package pack;` as the first statement of the file.
-2. Keep the file in a folder named `pack`.
-3. Compile from the parent folder with `javac -d . pack/Addition.java`.
-4. The `-d` option builds the folder structure for you.
-5. `import pack.*;` brings in all public classes.
-6. `import pack.Addition;` brings in one class only.
-7. `pack.Addition` works with no import at all.
-8. Set the class path so the JVM finds the package.
-9. Only `public` classes can be used from another package.
-10. Package names are lowercase, and sub packages use dots.
+1. **First line** = write `package pack;` as the first statement.
+2. **Folder** = keep the file in a folder named `pack`.
+3. **Compile** = run `javac -d . pack/Addition.java` from the parent folder.
+4. **-d option** = it builds the folder structure for you.
+5. **Star import** = `import pack.*;` brings all public classes.
+6. **Single import** = `import pack.Addition;` brings one class only.
+7. **No import** = `pack.Addition` works with no import at all.
+8. **Class path** = set it so the JVM finds the package.
+9. **public only** = only public classes can be used from another package.
+10. **Naming** = package names are lowercase, and sub packages use dots.
 
 ### Syntax
 ```java
-package packName;
-import packName.ClassName;
+package packName; import packName.ClassName;
 ```
 
-**Example**.
+### Example
 ```java
 // file pack/Addition.java
 package pack;
@@ -349,19 +309,8 @@ import pack.*;
 class UsePack { void use() { new Addition().sum(); } }
 ```
 
-### Program
-Program: `programs/Q23/pack` with `programs/Q23/UsePack.java` and `programs/Q23/UseQualified.java`
-
-### Output
-```
-Sum : 25
-Difference : 5
-Sum : 12
-Difference : 5
-```
-
-### Conclusion
-Folder plus package line.
+### Exam tip
+Write the folder name and the package line first, then the import. 8 marks in 7 minutes.
 
 ---
 
@@ -369,30 +318,33 @@ Folder plus package line.
 
 ## Q.8a Explain mechanism to create and import a package with code
 
-**Packages**.
+*Packages.*
 
 ### Definition
-Think of a courier parcel with a full address on it. The address tells the system where the parcel lives. In Java the `package` line (a folder name) sits first. Then `import` brings a class from that folder.
+A package is a folder of related classes. The `package` line names the folder, and `import` brings a class from it.
+Like a courier parcel with a full address on it.
+
+### Remember
+**P-F-C-I** = Package line, Folder, Compile, Import.
 
 ### Points
-1. Write `package pack;` as the first statement of the file.
-2. Keep the file in a folder named `pack`.
-3. Compile from the parent folder with `javac -d . pack/Addition.java`.
-4. The `-d` option builds the folder structure for you.
-5. `import pack.*;` brings in all public classes.
-6. `import pack.Addition;` brings in one class only.
-7. `pack.Addition` works with no import at all.
-8. Set the class path so the JVM finds the package.
-9. Only `public` classes can be used from another package.
-10. Package names are lowercase, and sub packages use dots.
+1. **First line** = write `package pack;` as the first statement.
+2. **Folder** = keep the file in a folder named `pack`.
+3. **Compile** = run `javac -d . pack/Addition.java` from the parent folder.
+4. **-d option** = it builds the folder structure for you.
+5. **Star import** = `import pack.*;` brings all public classes.
+6. **Single import** = `import pack.Addition;` brings one class only.
+7. **No import** = `pack.Addition` works with no import at all.
+8. **Class path** = set it so the JVM finds the package.
+9. **public only** = only public classes can be used from another package.
+10. **Naming** = package names are lowercase, and sub packages use dots.
 
 ### Syntax
 ```java
-package packName;
-import packName.ClassName;
+package packName; import packName.ClassName;
 ```
 
-**Example**.
+### Example
 ```java
 // file pack/Addition.java
 package pack;
@@ -402,19 +354,8 @@ import pack.*;
 class UsePack { void use() { new Addition().sum(); } }
 ```
 
-### Program
-Program: `programs/Q23/pack` with `programs/Q23/UsePack.java` and `programs/Q23/UseQualified.java`
-
-### Output
-```
-Sum : 25
-Difference : 5
-Sum : 12
-Difference : 5
-```
-
-### Conclusion
-Folder plus package line.
+### Exam tip
+Write the folder name and the package line first, then the import. 8 marks in 7 minutes.
 
 ---
 

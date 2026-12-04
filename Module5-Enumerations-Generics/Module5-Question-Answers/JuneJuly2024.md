@@ -8,83 +8,40 @@ Questions from this paper that belong to Module 5, with full answers.
 ## Q.9(c) Explain the use of Type wrappers in Java with example.
 
 ### Definition
+A wrapper gives a simple value an object form.
+It also gives ready helpers for text and numbers.
+Like a toolbox that turns text into numbers.
 
-Think of a toolbox that turns text into numbers.
-A type wrapper is that toolbox.
-We reach for it when Java wants an object, not a simple value.
-It also gives ready helpers for converting and testing values.
+### Remember
+**G-C-P-T-N** = Generics, Collections, Parse, Text, Null.
 
 ### Points
+1. **Generics** = need objects, so `ArrayList<Integer>` is legal.
+2. **Not allowed** = `ArrayList<int>` does not compile.
+3. **Collections** = store objects only, so every value is boxed.
+4. **Parse** = `Integer.parseInt("123")` turns text into a number.
+5. **Same family** = `Double.parseDouble()` and `Boolean.parseBoolean()`.
+6. **Number to text** = `Integer.toBinaryString(10)`.
+7. **Hex** = `Integer.toHexString(255)` gives "ff".
+8. **Character tests** = `isDigit()` and `isLetter()`.
+9. **Limits** = `Integer.MAX_VALUE` gives the int limit.
+10. **Null** = a wrapper can be `null`, meaning missing.
 
-1. Generics take object types only, so `ArrayList<Integer>` is legal.
-2. `ArrayList<int>` does not compile, so the wrapper is required.
-3. Collections store objects only, so every stored value is boxed.
-4. Wrappers turn text into numbers with `Integer.parseInt("123")`.
-5. `Double.parseDouble("4.75")` and `Boolean.parseBoolean("true")` do the same.
-6. Wrappers turn numbers into text with `Integer.toBinaryString(10)`.
-7. `Integer.toHexString(255)` gives the hexadecimal text of a number.
-8. `Character` gives tests like `isDigit()` and `isLetter()`.
-9. `Integer.MAX_VALUE` gives the limit of an `int` without hard coding.
-10. A wrapper can be `null`, so it can mean missing.
-
-**Example:**
-
+### Syntax
 ```java
-Integer iOb = Integer.valueOf(100);    // object form of an int
-int n = Integer.parseInt("123");       // text to int
-String s = Integer.toBinaryString(10); // int to binary text
+int n = Integer.parseInt(text);   Wrapper w = Wrapper.valueOf(value);
 ```
 
-**Syntax:**
-
+### Example
 ```java
-WrapperType objectName = WrapperType.valueOf(primitiveValue);
-int number = Integer.parseInt(String text);
+int n = Integer.parseInt("123");
+String bin = Integer.toBinaryString(10);
+Integer big = Integer.MAX_VALUE;
+System.out.println(n + " " + bin + " " + big);
 ```
 
-### Program (programs/Q10/TypeWrapperUseDemo.java)
-
-```java
-public class TypeWrapperUseDemo {
-    public static void main(String[] args) {
-        int n = Integer.parseInt("123");
-        double d = Double.parseDouble("4.75");
-
-        System.out.println("parseInt      : " + n);
-        System.out.println("parseDouble   : " + d);
-        System.out.println("10 in binary  : " + Integer.toBinaryString(10));
-        System.out.println("255 in hex    : " + Integer.toHexString(255));
-
-        Character c = Character.valueOf('a');
-        System.out.println("isDigit('7')  : " + Character.isDigit('7'));
-        System.out.println("isLetter('a') : " + Character.isLetter(c));
-        System.out.println("toUpperCase   : " + Character.toUpperCase(c));
-
-        System.out.println("parseBoolean  : " + Boolean.parseBoolean("true"));
-        System.out.println("Integer MAX   : " + Integer.MAX_VALUE);
-    }
-}
-```
-
-**Output:**
-```
-parseInt      : 123
-parseDouble   : 4.75
-10 in binary  : 1010
-255 in hex    : ff
-isDigit('7')  : true
-isLetter('a') : true
-toUpperCase   : A
-parseBoolean  : true
-Integer MAX   : 2147483647
-```
-
-**Conclusion:**
-
-Type wrappers turn simple values into objects.
-They also give ready made conversion and testing methods.
-
-Source: *JuneJuly2024, Q.9(c) - 6 marks*.
+### Exam tip
+Write the generics reason first, then three helper methods. 5 minutes for 6 marks.
 
 ---
 
@@ -93,83 +50,40 @@ Source: *JuneJuly2024, Q.9(c) - 6 marks*.
 ## Q.10(c) Explain the concept of autoboxing/unboxing in expressions and methods.
 
 ### Definition
+A method is a machine with an inlet and an outlet.
+Java boxes at the inlet and unboxes inside.
+Like a parcel counter: drop a parcel, get a parcel back.
 
-Think of a method as a machine with an inlet and an outlet.
-The inlet can take a box, and the machine opens it.
-The outlet can hand back a new box.
-Java does the packing at both ends.
+### Remember
+**E-B-R-O-N** = Expression, Box, Return, Overload, Null.
 
 ### Points
+1. **Expression** = wrapper operands unbox before the operator runs.
+2. **Box** = only the wrapper result is boxed.
+3. **Mixed types** = unboxed, then promoted by number rules.
+4. **Parameter** = a method may take a wrapper.
+5. **Call** = the argument is boxed at the call.
+6. **Return** = a method may declare a wrapper return type.
+7. **Both ways** = a simple parameter can return a wrapper.
+8. **Overload** = widening beats boxing when a method is overloaded.
+9. **So** = for an `int`, `f(long)` wins over `f(Integer)`.
+10. **Null** = a wrapper argument may be `null`.
 
-1. In an expression, wrapper operands are unboxed before the operator runs.
-2. The result is boxed only for a wrapper variable.
-3. Mixed types are promoted after unboxing, by the usual number rules.
-4. A method can take a wrapper and get a simple value.
-5. The argument is boxed at the call, with no extra code.
-6. A method can declare a wrapper return type.
-7. A method can take a simple value and give a wrapper.
-8. Widening beats boxing when a method is overloaded.
-9. For an `int` argument, `f(long)` is chosen before `f(Integer)`.
-10. A wrapper argument may be `null`.
-
-**Example:**
-
+### Syntax
 ```java
-static int square(Integer v) { return v * v; }   // unboxed inside
-static Integer makeBox(int v) { return v; }      // boxed on return
-square(7);              // 7 is boxed at the call
-int x = makeBox(25);    // result is unboxed
+int m(Wrapper p) { return p; }   Wrapper n(int p) { return p; }
 ```
 
-**Syntax:**
-
+### Example
 ```java
-returnType methodName(WrapperType param) { }   // argument boxed at the call
-WrapperType methodName(primitiveType param) { return value; }  // boxed on return
+static int square(Integer v) { return v * v; }
+static Integer box(int v) { return v; }
+System.out.println(square(7));
+System.out.println(box(25) + 5);
 ```
 
-### Program (programs/Q15/AutoboxExpressionsMethods.java)
-
-```java
-public class AutoboxExpressionsMethods {
-    static int square(Integer v) {
-        return v * v;
-    }
-
-    static Integer makeBox(int v) {
-        return v;
-    }
-
-    public static void main(String[] args) {
-        Integer iOb = 7;
-
-        System.out.println("square(7)   : " + square(iOb));
-        Integer boxed = makeBox(25);
-        System.out.println("makeBox(25) : " + boxed);
-
-        int plain = boxed + 5;
-        System.out.println("boxed + 5   : " + plain);
-
-        Double dOb = 2.5;
-        System.out.println("dOb * 4     : " + (dOb * 4));
-    }
-}
-```
-
-**Output:**
-```
-square(7)   : 49
-makeBox(25) : 25
-boxed + 5   : 30
-dOb * 4     : 10.0
-```
-
-**Conclusion:**
-
-Auto-boxing and auto-unboxing let simple values and wrappers mix freely.
-The compiler inserts every conversion for you.
-
-Source: *JuneJuly2024, Q.10(c) - 6 marks*.
+### Exam tip
+Write one method that takes a wrapper, one that returns it. 5 minutes for 6 marks.
 
 ---
 

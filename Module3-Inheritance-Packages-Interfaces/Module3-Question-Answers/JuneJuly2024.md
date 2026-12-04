@@ -7,29 +7,33 @@ Questions from this paper that belong to Module 3, with full answers.
 
 ## Q.5a Explain the role/importance of super keyword (two uses)
 
-**super**.
+*super.*
 
 ### Definition
-Think of `super` as the elder you ask for help. In Java it points to the parent part of the object. It has two jobs: call the parent constructor, and reach a hidden parent member.
+`super` has two jobs. It calls the parent constructor and it reaches a hidden parent member.
+Like asking an elder for help with family matters.
+
+### Remember
+**C-M-F-T** = Constructor, Member, First line, This clash.
 
 ### Points
-1. Use one: `super()` calls the parent constructor with no values.
-2. Also use one: `super(args)` calls the constructor that takes values.
-3. Use two: `super.member` reaches a parent field or method.
-4. `super()` must be the first line of the child constructor.
-5. If it is not written, Java puts it in for you.
-6. `super()` and `this()` cannot sit in one constructor.
-7. If the parent has only a value constructor, use `super(args)`.
-8. `super.field` is needed when the child repeats the field name.
-9. `super.method()` is used when the child still wants parent work.
-10. It keeps parent code in one place, so nothing is copied.
+1. **Use one** = `super()` calls the empty parent constructor.
+2. **Use one with values** = `super(args)` passes values to the parent.
+3. **Use two** = `super.member` reaches a parent field or method.
+4. **First line** = `super()` must be the first statement.
+5. **Auto add** = Java inserts `super()` if you skip it.
+6. **this clash** = `super()` and `this()` cannot share one constructor.
+7. **Value parent** = a parent with no empty constructor needs `super(args)`.
+8. **Hidden field** = `super.field` is needed when the child repeats the name.
+9. **Parent work** = `super.method()` keeps the parent steps in the child.
+10. **One copy** = parent code sits in one place only.
 
 ### Syntax
 ```java
 class ChildClassName extends ParentClassName { ChildClassName() { super(); } }
 ```
 
-**Example**.
+### Example
 ```java
 class Vehicle { int maxSpeed = 200; void start() { System.out.println("Key"); } }
 class Car extends Vehicle {
@@ -39,21 +43,8 @@ class Car extends Vehicle {
 new Car().show();     // prints 200, then Key
 ```
 
-### Program
-Program: `programs/Q5/SuperDemo.java`
-
-### Output
-```
-Vehicle constructor runs
-Car constructor runs
-Car maxSpeed    = 150
-Vehicle maxSpeed = 200
-Vehicle starts with a key
-Car starts with a button
-```
-
-### Conclusion
-Two uses, one keyword.
+### Exam tip
+Write both uses in the first two lines, then the example. 8 marks in 7 minutes.
 
 ---
 
@@ -61,29 +52,33 @@ Two uses, one keyword.
 
 ## Q.5b Explain method overriding with syntax
 
-**Overriding**.
+*Overriding.*
 
 ### Definition
-Imagine the father teaches a recipe, and the son cooks it his own way. Same dish name, different taste. In Java the child class writes the same method again with its own body. This is called run time polymorphism (the object picks the method).
+Overriding means the child writes a parent method again with the same name and parameters. The child body replaces the parent body.
+Like a father's recipe cooked the son's own way.
+
+### Remember
+**S-P-R-V** = Same name, Parameters, Return type, Visibility.
 
 ### Points
-1. The method name and the parameter list must match.
-2. The return type must match, or be a smaller type.
-3. It needs two classes with a parent child link.
-4. The child cannot make the method more private.
-5. `final`, `static` and `private` methods cannot be overridden.
-6. `@Override` is optional, but it catches spelling mistakes.
-7. The child can still call the parent copy with `super.method()`.
-8. The child cannot throw a wider checked error than the parent.
-9. Constructors are not overridden, because they are not passed down.
-10. The real object picks the body, which is run time polymorphism.
+1. **Same name** = the method name must match the parent exactly.
+2. **Same parameters** = a different list would be overloading instead.
+3. **Return type** = it must match, or be a smaller type.
+4. **Parent link** = the two classes need an inheritance (IS-A) link.
+5. **Visibility** = the child cannot make the method more private.
+6. **Blocked** = `final`, `static` and `private` methods cannot be overridden.
+7. **@Override** = optional tag that catches spelling mistakes.
+8. **Parent copy** = `super.method()` still runs the parent body.
+9. **Errors** = the child cannot throw a wider checked error.
+10. **Polymorphism** = the real object picks the body at run time.
 
 ### Syntax
 ```java
-class ChildClassName extends ParentClassName { @Override returnType methodName(parameters) { } }
+@Override returnType methodName(sameParameters) { }
 ```
 
-**Example**.
+### Example
 ```java
 class Animal { void sound() { System.out.println("Animal sound"); } }
 class Dog extends Animal {
@@ -92,19 +87,8 @@ class Dog extends Animal {
 new Dog().sound();      // the Dog version runs
 ```
 
-### Program
-Program: `programs/Q7/OverridingDemo.java`
-
-### Output
-```
-Animal makes a sound
-Dog barks
-Cat meows
-Animal makes a sound
-```
-
-### Conclusion
-The child body replaces the parent body.
+### Exam tip
+Write the five rules in one line each, then the small example. 8 marks in 7 minutes.
 
 ---
 
@@ -112,29 +96,33 @@ The child body replaces the parent body.
 
 ## Q.5c SHAPE / CIRCLE / TRIANGLE / SQUARE program using inheritance and polymorphism
 
-**SHAPE**.
+*SHAPE.*
 
 ### Definition
-Think of a drawing book with one page for each shape. Each page says draw me, and each shape does it its own way. In Java `SHAPE` is the parent class, and three children write its methods again.
+`SHAPE` is the parent class with the common method names. Three children write those methods their own way.
+Like a drawing book with one page for each shape.
+
+### Remember
+**O-A-R-L** = Override, Area, Reference array, Loop.
 
 ### Points
-1. `SHAPE` holds the common method names for all shapes.
-2. The three children extend `SHAPE`, so one parent has many children.
-3. Each child overrides `DRAW()`, `ERASE()` and `AREA()`.
-4. `AREA()` returns `double`, because areas have decimals.
-5. A `SHAPE[]` array holds objects of three different classes.
-6. The loop uses one reference type and one set of calls.
-7. The real object picks the version at run time.
-8. Circle uses `3.14*r*r` and Triangle uses `0.5*b*h`.
-9. Square uses `side*side`, so its area is a whole number.
-10. A new shape needs one new class only.
+1. **Parent** = `SHAPE` holds the common method names.
+2. **Children** = three classes extend `SHAPE`.
+3. **Override** = each child rewrites `DRAW()`, `ERASE()` and `AREA()`.
+4. **double** = `AREA()` returns `double`, because areas have decimals.
+5. **Array** = a `SHAPE[]` array holds three different classes.
+6. **One loop** = one reference type and one set of calls.
+7. **Run time** = the real object picks the version.
+8. **Formulas** = Circle uses `3.14*r*r` and Triangle uses `0.5*b*h`.
+9. **Square** = it uses `side*side`, so its area is a whole number.
+10. **Growth** = a new shape needs one new class only.
 
 ### Syntax
 ```java
 class ChildClassName extends SHAPE { @Override void DRAW() { } }
 ```
 
-**Example**.
+### Example
 ```java
 class SHAPE { void DRAW() { } double AREA() { return 0; } }
 class CIRCLE extends SHAPE {
@@ -144,27 +132,8 @@ class CIRCLE extends SHAPE {
 SHAPE s = new CIRCLE(); s.DRAW();
 ```
 
-### Program
-Program: `programs/Q14/ShapePolymorphism.java`
-
-### Output
-```
-CIRCLE  : DRAW, radius 7.0
-CIRCLE  : ERASE, radius 7.0
-AREA    = 153.86
-
-TRIANGLE: DRAW, base 4.0 height 6.0
-TRIANGLE: ERASE, base 4.0 height 6.0
-AREA    = 12.0
-
-SQUARE  : DRAW, side 5.0
-SQUARE  : ERASE, side 5.0
-AREA    = 25.0
-
-```
-
-### Conclusion
-One parent type, many shapes.
+### Exam tip
+Write the parent class first, then one child, then the loop. 10 marks in 10 minutes.
 
 ---
 
@@ -172,29 +141,33 @@ One parent type, many shapes.
 
 ## Q.6a Explain the order of constructor execution in a multilevel class hierarchy
 
-**Order**.
+*Constructor order.*
 
 ### Definition
-Think of building a house from the ground up. The base is laid before the first floor. In Java the parent constructor finishes before the child constructor starts. So the order is A, then B, then C.
+A parent constructor always finishes before the child constructor starts. So the order runs from the top class down.
+Like building a house: the base is laid before the first floor.
+
+### Remember
+**T-D-S-F** = Top first, Down, super, Fields.
 
 ### Points
-1. The parent part must be ready before the child part.
-2. `super()` in the child constructor runs the parent first.
-3. That parent constructor calls its own parent, so the chain climbs.
-4. Then control comes back down and the child bodies finish.
-5. In a three level chain the order is A, B, C.
-6. If `super()` is missing, Java adds the empty one.
-7. If the parent has no empty constructor, the code fails.
-8. Field values are set after `super()` and before the body.
-9. Only one object is made, and all parts belong to it.
-10. The lowest child constructor finishes last.
+1. **Parent first** = the parent part must be ready before the child.
+2. **super()** = the child constructor starts by calling the parent.
+3. **Climb up** = that parent call goes to its own parent.
+4. **Come down** = control returns and the child bodies finish.
+5. **Order** = three level chain runs A, then B, then C.
+6. **Auto add** = a missing `super()` is added by the compiler.
+7. **No empty parent** = the child must call `super(args)`.
+8. **Field order** = fields are set after `super()` and before the body.
+9. **One object** = only one object is made, with all its parts.
+10. **Last child** = the lowest constructor finishes last.
 
 ### Syntax
 ```java
 class ChildClassName extends ParentClassName { ChildClassName() { super(); } }
 ```
 
-**Example**.
+### Example
 ```java
 class A { A() { System.out.println("A"); } }
 class B extends A { B() { super(); System.out.println("B"); } }
@@ -202,20 +175,8 @@ class C extends B { C() { super(); System.out.println("C"); } }
 new C();     // prints A, then B, then C
 ```
 
-### Program
-Program: `programs/Q6/ConstructorOrder.java`
-
-### Output
-```
-Creating object of C
-A(String) constructor: called from B
-B() constructor
-C() constructor
-Object of C ready
-```
-
-### Conclusion
-Parents finish before children.
+### Exam tip
+Write the order A, B, C as a diagram first, then the code. 6 marks in 6 minutes.
 
 ---
 
@@ -223,29 +184,33 @@ Parents finish before children.
 
 ## Q.6b Explain dynamic method dispatch with an example
 
-**Dispatch**.
+*Dispatch.*
 
 ### Definition
-Think of a remote with one button. The same button starts a TV, a fan or a light. In Java a parent reference can hold any child object. The real object then picks the method.
+Dispatch means the call to an overridden method is decided at run time. Java looks at the real object, not the reference type.
+Like one remote button that starts a TV, a fan or a light.
+
+### Remember
+**R-O-C-L** = Reference, Override, Compiler check, Late binding.
 
 ### Points
-1. It needs a parent reference and a child object.
-2. It needs at least one overridden method.
-3. The compiler checks only the reference type.
-4. The JVM checks the real object at run time.
-5. This is also called late binding.
-6. A parent array can hold objects of many children.
-7. One loop then calls different work, with no `if`.
-8. Fields are not dispatched, only instance methods are.
-9. `static` methods are fixed at compile time, so no dispatch.
-10. Abstract methods work only because of dispatch.
+1. **Parent reference** = it can hold a child object.
+2. **Overridden method** = at least one rewritten method is needed.
+3. **Compiler check** = it checks only the reference type.
+4. **Run time check** = the JVM (Java machine) checks the real object.
+5. **Late binding** = the body joins the call at run time.
+6. **One array** = a parent array can hold many child objects.
+7. **One loop** = the same call runs different work, with no `if`.
+8. **Methods only** = fields are not dispatched, only instance methods.
+9. **static** = static methods are fixed early, so no dispatch.
+10. **Abstract** = abstract methods work only because of dispatch.
 
 ### Syntax
 ```java
 ParentClassName ref = new ChildClassName(); ref.methodName();
 ```
 
-**Example**.
+### Example
 ```java
 class Shape { void draw() { System.out.println("shape"); } }
 class Circle extends Shape { void draw() { System.out.println("circle"); } }
@@ -253,19 +218,8 @@ Shape[] all = { new Shape(), new Circle() };
 for (Shape s : all) s.draw();      // shape, then circle
 ```
 
-### Program
-Program: `programs/Q11/DynamicDispatch.java`
-
-### Output
-```
-Drawing a general shape
-Drawing a circle
-Drawing a rectangle
-Drawing a triangle
-```
-
-### Conclusion
-One call, many behaviours.
+### Exam tip
+Write the two lines of dispatch first, then the loop. 8 marks in 7 minutes.
 
 ---
 
@@ -273,29 +227,33 @@ One call, many behaviours.
 
 ## Q.6c Resizable interface with resizeWidth/resizeHeight implemented by Rectangle
 
-**Two methods**.
+*Two methods.*
 
 ### Definition
-Think of a photo you can stretch sideways or up and down. Each direction has its own handle. In Java `Resizable` names two jobs, and `Rectangle` writes both.
+`Resizable` names two methods, `resizeWidth` and `resizeHeight`. `Rectangle` implements both.
+Like a photo you can stretch sideways or up and down.
+
+### Remember
+**T-B-C-R** = Two methods, Both written, Constructor, Reference.
 
 ### Points
-1. Two abstract methods mean the class must write both.
-2. `Rectangle` keeps `width` and `height` as private fields.
-3. The constructor sets the first values, 10 and 5.
-4. `resizeWidth(int width)` changes only the width.
-5. `resizeHeight(int height)` changes only the height.
-6. `show()` prints width, height and area.
-7. `show()` is not part of the interface.
-8. `Resizable ref = r;` uses the interface as the type.
-9. Both resize calls go through that reference.
-10. The area is `width * height`, so 50 becomes 160.
+1. **Two methods** = both abstract methods must be written.
+2. **Private fields** = `Rectangle` keeps `width` and `height` private.
+3. **Constructor** = it sets the first values, 10 and 5.
+4. **resizeWidth** = it changes only the width.
+5. **resizeHeight** = it changes only the height.
+6. **show()** = it prints width, height and area.
+7. **Not in interface** = `show()` belongs to `Rectangle` only.
+8. **Reference** = `Resizable ref = r;` uses the interface as the type.
+9. **Two calls** = both resize calls go through that reference.
+10. **Area** = `width * height`, so 50 becomes 160.
 
 ### Syntax
 ```java
 interface InterfaceName { void methodOne(int value); void methodTwo(int value); }
 ```
 
-**Example**.
+### Example
 ```java
 interface Resizable { void resizeWidth(int w); void resizeHeight(int h); }
 class Rectangle implements Resizable {
@@ -305,17 +263,8 @@ class Rectangle implements Resizable {
 }
 ```
 
-### Program
-Program: `programs/Q21/ResizableRectangle.java`
-
-### Output
-```
-Width = 10, Height = 5, Area = 50
-Width = 20, Height = 8, Area = 160
-```
-
-### Conclusion
-Two methods, one object.
+### Exam tip
+Write the two method names first, then the Rectangle class. 6 marks in 6 minutes.
 
 ---
 
@@ -323,29 +272,33 @@ Two methods, one object.
 
 ## Q.7a Explain four categories of visibility for class members based on packages
 
-**Four levels**.
+*Four levels.*
 
 ### Definition
-Think of a house with four doors. One opens only for you, one for the family, one for relatives, one for all. In Java the four levels are `private`, default, `protected` and `public`. The package (a folder of related classes) decides the two middle levels.
+Java has four visibility levels for members: `private`, default, `protected` and `public`. The package (folder of classes) decides the two middle levels.
+Like a house with four doors, from one person to everyone.
+
+### Remember
+**P-D-P-P** = Private, Default, Protected, Public.
 
 ### Points
-1. `private` works only inside the same class.
-2. Default, with no keyword, works inside the same package only.
-3. `protected` adds child classes, even in other packages.
-4. `public` works everywhere, in every package and class.
-5. A protected member of another package comes only through inheritance.
-6. `private` is the tightest and `public` the widest.
-7. The order is private, default, protected, public.
-8. A top level class can be `public` or default only.
-9. The compiler checks access, so a wrong use fails.
-10. Good practice keeps fields private and shows little.
+1. **private** = it works only inside the same class.
+2. **default** = no keyword, and it works inside the same package.
+3. **protected** = it adds child classes, even in other packages.
+4. **public** = it works everywhere, in every package and class.
+5. **Other package** = a protected member comes only through inheritance.
+6. **Tightest** = private is the narrowest and public the widest.
+7. **Order** = private, default, protected, public.
+8. **Top class** = it can be public or default only.
+9. **Compiler check** = a wrong use fails at compile time.
+10. **Good practice** = keep fields private and show only what is needed.
 
 ### Syntax
 ```java
 package pkgName; public class ClassName { protected int variableName; }
 ```
 
-**Example**.
+### Example
 ```java
 package pkg1;
 public class Protection {
@@ -355,53 +308,8 @@ public class Protection {
 }
 ```
 
-### Program
-Program: `programs/Q22/pkg1` and `programs/Q22/pkg2`
-
-### Output
-Run of `pkg1`:
-```
-base constructor of pkg1.Protection
-n      = 1
-n_priv = 2
-n_prot = 3
-n_publ = 4
-same package, derived class
-n      = 1
-n_prot = 3
-n_publ = 4
-base constructor of pkg1.Protection
-n      = 1
-n_priv = 2
-n_prot = 3
-n_publ = 4
-same package, non subclass
-n      = 1
-n_prot = 3
-n_publ = 4
-```
-
-Run of `pkg2`:
-```
-base constructor of pkg1.Protection
-n      = 1
-n_priv = 2
-n_prot = 3
-n_publ = 4
-other package, derived class
-n_prot = 3
-n_publ = 4
-base constructor of pkg1.Protection
-n      = 1
-n_priv = 2
-n_prot = 3
-n_publ = 4
-other package, non subclass
-n_publ = 4
-```
-
-### Conclusion
-Packages decide visibility.
+### Exam tip
+Draw the four row access table first, then one line each. 8 marks in 7 minutes.
 
 ---
 

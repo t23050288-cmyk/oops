@@ -7,88 +7,41 @@ Questions from this paper that belong to Module 5, with full answers.
 
 ## Q.9(c) Discuss values() and value Of() methods in Enumerations with suitable examples.
 
-The printed text "value Of()" is the OCR form of `valueOf()`.
-
 ### Definition
+`values()` is a printed list on the wall.
+`valueOf()` is the finger that finds one name on it.
+Like a price list: read every row, or point at one row.
 
-Think of `values()` as a printed list on the wall.
-`valueOf()` is the finger that finds one name on that list.
-Both methods come free with every enum type.
+### Remember
+**P-C-R-S** = Public, Count, Reverse, Switch.
 
 ### Points
+1. **Both public** = and static, so no object is needed.
+2. **Printing** = `values()` prints every choice in order.
+3. **Combo box** = the array fills a menu list.
+4. **Count** = `values().length` avoids hard coded numbers.
+5. **Reverse** = `valueOf()` undoes the printing of a constant.
+6. **Text back** = `valueOf()` turns the printed name back.
+7. **Strict** = case sensitive, and a wrong name throws.
+8. **Safe pattern** = check the input against `values()` first.
+9. **switch** = enums work in `switch`, which is often shorter.
+10. **Order** = the array order is the declaration order.
 
-1. Both methods are public and static.
-2. `values()` is the usual way to print all choices.
-3. It is also used to fill a combo box.
-4. The array follows declaration order, so output repeats.
-5. `values().length` gives the count without hard coding it.
-6. `valueOf()` is the reverse of `toString()`.
-7. Printing a constant gives its name, and `valueOf()` turns it back.
-8. `valueOf()` is case sensitive and throws `IllegalArgumentException`.
-9. A safe pattern is to check input against `values()`.
-10. Enums also work in `switch`, which is often shorter.
-
-**Example:**
-
+### Syntax
 ```java
-Month[] months = Month.values();   // 12 constants
-Month m = Month.valueOf("AUG");    // m is AUG
-System.out.println(m.ordinal());   // 7
+Name[] a = Name.values();  Name c = Name.valueOf(text);
 ```
 
-**Syntax:**
-
+### Example
 ```java
-enum-type[] array = enum-type.values();
-enum-type constant = enum-type.valueOf(String str);
+enum Month { JAN, FEB, MAR }
+for (Month m : Month.values()) System.out.print(m + " ");
+Month m = Month.valueOf("FEB");
+System.out.println("picked " + m);
 ```
 
-### Program (programs/Q7/EnumValuesDiscuss.java)
-
-```java
-enum Month { JAN, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC }
-
-public class EnumValuesDiscuss {
-    public static void main(String[] args) {
-        Month[] months = Month.values();
-        System.out.println("Number of months = " + months.length);
-
-        System.out.print("All constants    : ");
-        for (Month m : months) {
-            System.out.print(m + " ");
-        }
-        System.out.println();
-
-        Month m = Month.valueOf("AUG");
-        System.out.println("valueOf(\"AUG\") ordinal = " + m.ordinal());
-
-        switch (m) {
-            case DEC:
-            case JAN:
-            case FEB:
-                System.out.println("Season is winter");
-                break;
-            default:
-                System.out.println("Season is not winter");
-        }
-    }
-}
-```
-
-**Output:**
-```
-Number of months = 12
-All constants    : JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC 
-valueOf("AUG") ordinal = 7
-Season is not winter
-```
-
-**Conclusion:**
-
-`values()` shows the full constant list in declaration order.
-`valueOf()` turns a name string back into its constant, which menus need.
-
-Source: *ModelSet1, Q.9(c) - 6 marks*.
+### Exam tip
+Write the loop and the lookup, then one output line. 5 minutes for 6 marks.
 
 ---
 
@@ -97,80 +50,41 @@ Source: *ModelSet1, Q.9(c) - 6 marks*.
 ## Q.10(c) Explain auto-boxing/unboxing in expressions.
 
 ### Definition
-
-Think of a wrapper as a coat over a value.
-In a sum, Java takes the coat off first.
+In a sum Java takes the coat off the value.
 The arithmetic runs on the bare value.
-A new coat goes on only for a wrapper.
+Like a coat: take it off to work, put it on to store.
+
+### Remember
+**C-B-S-M-E** = Clean, Before, Simple, Mixed, Equals.
 
 ### Points
+1. **Clean source** = the compiler adds the conversion calls.
+2. **Before operator** = unboxing happens first.
+3. **Operators** = are written for simple values only.
+4. **Wrapper target** = boxed only for a wrapper.
+5. **Simple target** = a simple variable keeps the result simple.
+6. **Mixed types** = unboxed, then normal promotion applies.
+7. **Division** = `Integer` division drops the fraction.
+8. **Comparison** = unboxes and returns a `boolean`.
+9. **Null** = a `null` wrapper cannot be unboxed.
+10. **equals()** = use it for wrappers, because `==` compares references.
 
-1. The compiler adds the conversion calls, so the source stays clean.
-2. Unboxing happens before the operator runs.
-3. Operators are written for simple values, so wrappers need unboxing.
-4. The result is boxed only for a wrapper variable.
-5. A result assigned to a simple type stays simple.
-6. Mixed wrapper types are unboxed, and the usual number promotion applies.
-7. Division follows the operand types, so `Integer` division drops the fraction.
-8. Comparison operators unbox and return a `boolean`.
-9. A wrapper that holds `null` cannot be unboxed.
-10. `==` between two wrappers compares references, so use `equals()`.
-
-**Example:**
-
+### Syntax
 ```java
-Integer iOb = 5;
-Double dOb = 2.5;
-double total = iOb + dOb;   // both unboxed, 7.5
-int half = iOb / 2;         // 2, integer division
+double t = w1 + w2;   Wrapper r = w1 + w2;
 ```
 
-**Syntax:**
-
+### Example
 ```java
-double totalName = wrapperOne + wrapperTwo;         // unbox both, add
-WrapperType resultName = wrapperOne + wrapperTwo;   // then box
+Integer i = 5;
+Double d = 2.5;
+double total = i + d;
+Integer half = i / 2;
+System.out.println(total + " " + half);
 ```
 
-### Program (programs/Q19/AutoboxExpressionsDemo.java)
-
-```java
-public class AutoboxExpressionsDemo {
-    public static void main(String[] args) {
-        Integer iOb = 5;
-        Double dOb = 2.5;
-
-        double total = iOb + dOb;
-        System.out.println("iOb + dOb   : " + total);
-
-        Double boxed = iOb + dOb;
-        System.out.println("boxed result: " + boxed);
-
-        Integer half = iOb / 2;
-        System.out.println("iOb / 2     : " + half);
-
-        System.out.println("iOb * dOb   : " + (iOb * dOb));
-        System.out.println("dOb > iOb   : " + (dOb > iOb));
-    }
-}
-```
-
-**Output:**
-```
-iOb + dOb   : 7.5
-boxed result: 7.5
-iOb / 2     : 2
-iOb * dOb   : 12.5
-dOb > iOb   : false
-```
-
-**Conclusion:**
-
-In expressions the wrapper objects are unboxed first.
-The arithmetic follows the normal simple rules.
-The result is boxed only for a wrapper.
-
-Source: *ModelSet1, Q.10(c) - 6 marks*.
+### Exam tip
+Write the mixed type line first, because it shows both steps. 5 minutes for 6 marks.
 
 ---
 
