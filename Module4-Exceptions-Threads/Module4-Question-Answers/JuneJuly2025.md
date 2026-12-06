@@ -48,6 +48,46 @@ Write the five keywords in order first, then one line each. 8 minutes.
 
 ---
 
+### Program (`programs/Q03/FiveKeywordsDemo.java`)
+```java
+class AgeCheck {
+    static void check(int age) throws IllegalArgumentException {   // throws
+        if (age < 18)
+            throw new IllegalArgumentException("Age " + age + " is below 18");  // throw
+        System.out.println("Allowed, age " + age);
+    }
+}
+public class FiveKeywordsDemo {
+    public static void main(String[] args) {
+        int[] ages = {20, 15};
+        for (int age : ages) {
+            try {                              // try
+                AgeCheck.check(age);
+            } catch (IllegalArgumentException e) {   // catch
+                System.out.println("Caught: " + e.getMessage());
+            } finally {                        // finally
+                System.out.println("checked age " + age);
+            }
+        }
+    }
+}
+```
+
+**Output:**
+```
+Allowed, age 20
+checked age 20
+Caught: Age 15 is below 18
+checked age 15
+```
+
+
+### Conclusion
+Five keywords have five jobs. try guards, catch handles, throw raises, throws
+warns and finally cleans up.
+
+---
+
 ---
 
 ## Q.8(b) Explain the following terms with respect to packages (i) Built-in Exceptions (ii) Access protection for packages
@@ -142,6 +182,53 @@ Write the extends line first, then the constructor. 8 minutes.
 
 ---
 
+### Program (`programs/Q17/MyExceptionDemo.java`)
+```java
+class MyException extends Exception {
+    private int marks;
+    MyException(int marks) {
+        super("Invalid marks: " + marks);
+        this.marks = marks;
+    }
+    MyException(String msg) {
+        super(msg);
+    }
+    int getMarks() { return marks; }
+}
+public class MyExceptionDemo {
+    static void checkMarks(int marks) throws MyException {
+        if (marks < 0 || marks > 100)
+            throw new MyException(marks);
+        System.out.println("valid marks " + marks);
+    }
+    public static void main(String[] args) {
+        try {
+            checkMarks(75);
+            checkMarks(150);
+        } catch (MyException e) {
+            System.out.println("Caught: " + e.getMessage());
+            System.out.println("bad value was " + e.getMarks());
+        }
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+valid marks 75
+Caught: Invalid marks: 150
+bad value was 150
+main ends
+```
+
+
+### Conclusion
+Write the class, extend `Exception`, pass the message to `super`. Then throw it
+where the rule breaks and catch it at the caller.
+
+---
+
 ---
 
 ## Q.9(a) What is multithreading? List and explain the methods to implement multithreading.
@@ -183,6 +270,46 @@ b.start();
 
 ### Exam tip
 Write the definition and two ways first, then the benefits. 8 minutes.
+
+---
+
+### Program (`programs/Q28/MultithreadMethodsDemo.java`)
+```java
+class ByThread extends Thread {
+    public void run() {
+        System.out.println(getName() + " from Thread class");
+    }
+}
+class ByRunnable implements Runnable {
+    public void run() {
+        System.out.println(Thread.currentThread().getName() + " from Runnable interface");
+    }
+}
+public class MultithreadMethodsDemo {
+    public static void main(String[] args) throws InterruptedException {
+        ByThread t1 = new ByThread();            // method 1
+        Thread t2 = new Thread(new ByRunnable(), "R1");  // method 2
+        t1.setName("T1");
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+T1 from Thread class
+R1 from Runnable interface
+main ends
+```
+
+
+### Conclusion
+Multithreading means many flows of control in one program. Java gives Thread,
+Runnable, lambdas and thread pools.
 
 ---
 

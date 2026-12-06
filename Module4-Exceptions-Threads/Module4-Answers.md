@@ -63,6 +63,40 @@ Write the word exception, its two kinds and the five keywords first. 8 minutes.
 
 ---
 
+### Program (`programs/Q01/ExceptionDemo.java`)
+```java
+public class ExceptionDemo {
+    public static void main(String[] args) {
+        int a = 10, b = 0;
+        try {
+            int r = a / b;                        // risky line
+            System.out.println("Result " + r);    // never reached
+        } catch (ArithmeticException e) {
+            System.out.println("Caught: " + e);
+        }
+        int[] marks = {40, 55, 60};
+        try {
+            System.out.println(marks[5]);         // only 3 elements
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Caught: " + e);
+        }
+        System.out.println("Program continues normally");
+    }
+}
+```
+
+**Output:**
+```
+Caught: java.lang.ArithmeticException: / by zero
+Caught: java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 3
+Program continues normally
+```
+
+
+### Conclusion
+A power cut does not end the day. The generator starts and the work carries on.
+
+---
 ## Q2. Discuss about exception handling in Java. Give the framework of the exception handling block. List the types of exception.
 
 *Dec2024/Jan2025, Q.7(b), 8 marks.*
@@ -106,6 +140,38 @@ Write the try-catch-finally framework first, then the type table. 7 minutes.
 
 ---
 
+### Program (`programs/Q02/TryCatchFramework.java`)
+```java
+public class TryCatchFramework {
+    public static void main(String[] args) {
+        String text = "12a";
+        try {
+            int n = Integer.parseInt(text);
+            System.out.println("Number is " + n);
+        } catch (NumberFormatException e) {
+            System.out.println("Not a number: " + text);
+        } finally {
+            System.out.println("finally block runs");
+        }
+        System.out.println("Rest of the program runs");
+    }
+}
+```
+
+**Output:**
+```
+Not a number: 12a
+finally block runs
+Rest of the program runs
+```
+
+
+### Conclusion
+The shape is one try, many catch blocks and one finally.
+The error climbs up the call stack (the list of running methods).
+It stops at the first handler that takes it.
+
+---
 ## Q3. Define an exception, with syntax explain all five keywords used in exception handling.
 
 *Dec2025/Jan2026, Q.7(c), 6 marks. Also June/July 2025, Q.7(b), 10 marks.*
@@ -149,6 +215,45 @@ Write the five keywords in order first, then one line each. 8 minutes.
 
 ---
 
+### Program (`programs/Q03/FiveKeywordsDemo.java`)
+```java
+class AgeCheck {
+    static void check(int age) throws IllegalArgumentException {   // throws
+        if (age < 18)
+            throw new IllegalArgumentException("Age " + age + " is below 18");  // throw
+        System.out.println("Allowed, age " + age);
+    }
+}
+public class FiveKeywordsDemo {
+    public static void main(String[] args) {
+        int[] ages = {20, 15};
+        for (int age : ages) {
+            try {                              // try
+                AgeCheck.check(age);
+            } catch (IllegalArgumentException e) {   // catch
+                System.out.println("Caught: " + e.getMessage());
+            } finally {                        // finally
+                System.out.println("checked age " + age);
+            }
+        }
+    }
+}
+```
+
+**Output:**
+```
+Allowed, age 20
+checked age 20
+Caught: Age 15 is below 18
+checked age 15
+```
+
+
+### Conclusion
+Five keywords have five jobs. try guards, catch handles, throw raises, throws
+warns and finally cleans up.
+
+---
 ## Q4. Define an exception. What are the key terms used in exception handling? Explain.
 
 *Model Set 1, Q.7(c), 6 marks.*
@@ -278,6 +383,49 @@ Write the general form first, then the order rule. 7 minutes.
 
 ---
 
+### Program (`programs/Q06/MultipleCatchDemo.java`)
+```java
+public class MultipleCatchDemo {
+    static void test(int a, int b, int index) {
+        int[] arr = {10, 20, 30};
+        try {
+            int q = a / b;
+            System.out.println("quotient = " + q);
+            System.out.println("element = " + arr[index]);
+        } catch (ArithmeticException e) {
+            System.out.println("ArithmeticException: divide by zero");
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("ArrayIndexOutOfBoundsException: bad index " + index);
+        } catch (Exception e) {
+            System.out.println("Some other exception");
+        }
+        System.out.println("--- end of test ---");
+    }
+    public static void main(String[] args) {
+        test(20, 4, 1);
+        test(20, 0, 1);
+        test(20, 4, 5);
+    }
+}
+```
+
+**Output:**
+```
+quotient = 5
+element = 20
+--- end of test ---
+ArithmeticException: divide by zero
+--- end of test ---
+quotient = 5
+ArrayIndexOutOfBoundsException: bad index 5
+--- end of test ---
+```
+
+
+### Conclusion
+Many catch blocks let one try handle several failures. Only the first match runs.
+
+---
 ## Q7. Explain the general form of an exception handling block and throws clause in Java exception handling.
 
 *June/July 2025 Makeup, Q.8(b), 5 marks.*
@@ -319,6 +467,41 @@ Write the block order first, then the throws line. 5 minutes.
 
 # Part B: Nested try, throw and throws, finally
 
+### Program (`programs/Q07/ThrowsClauseDemo.java`)
+```java
+public class ThrowsClauseDemo {
+    static int divide(int a, int b) throws ArithmeticException {
+        if (b == 0)
+            throw new ArithmeticException("denominator is zero");
+        return a / b;
+    }
+    public static void main(String[] args) {
+        try {
+            System.out.println("10 / 2 = " + divide(10, 2));
+            System.out.println("10 / 0 = " + divide(10, 0));
+        } catch (ArithmeticException e) {
+            System.out.println("Caught in main: " + e.getMessage());
+        }
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+10 / 2 = 5
+Caught in main: denominator is zero
+main ends
+```
+
+
+### Conclusion
+The block handles the error where it happens. The throws clause tells the caller
+what may come.
+
+---
+
+# Part B: Nested try, throw and throws, finally
 ## Q8. Demonstrate the working of a nested try block with an example.
 
 *Dec2025/Jan2026, Q.8(c), 6 marks. Also Model Set 1, Q.8(c), 6 marks.*
@@ -359,6 +542,47 @@ Draw two boxes first, then the five line example. 6 minutes.
 
 ---
 
+### Program (`programs/Q08/NestedTryDemo.java`)
+```java
+public class NestedTryDemo {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 0};
+        try {
+            System.out.println("outer try starts");
+            try {
+                int q = 100 / arr[2];               // inner try: divide by 0
+                System.out.println("quotient = " + q);
+            } catch (ArithmeticException e) {
+                System.out.println("inner catch 1: " + e.getMessage());
+            }
+            try {
+                System.out.println(arr[7]);         // inner try: bad index
+            } catch (ArithmeticException e) {
+                System.out.println("inner catch 2: arithmetic");
+            }
+            System.out.println("outer try ends");
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("outer catch: " + e.getMessage());
+        }
+        System.out.println("after nested try");
+    }
+}
+```
+
+**Output:**
+```
+outer try starts
+inner catch 1: / by zero
+outer catch: Index 7 out of bounds for length 3
+after nested try
+```
+
+
+### Conclusion
+Nested try gives two levels of protection. The inner block handles local errors
+and the outer block is the safety net.
+
+---
 ## Q9. Write a program to illustrate for nested try statements.
 
 *BCS306A set 11, Q.8(a), 6 marks.*
@@ -400,6 +624,42 @@ Write the two guards first, then the five line snippet. 6 minutes.
 
 ---
 
+### Program (`programs/Q09/NestedTryDivision.java`)
+```java
+public class NestedTryDivision {
+    static void divide(String s1, String s2) {
+        try {
+            int a = Integer.parseInt(s1);
+            int b = Integer.parseInt(s2);
+            try {
+                System.out.println(a + " / " + b + " = " + (a / b));
+            } catch (ArithmeticException e) {
+                System.out.println("divide by zero");
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Incorrect argument type");
+        }
+    }
+    public static void main(String[] args) {
+        divide("10", "4");
+        divide("10", "0");
+        divide("10", "aa");
+    }
+}
+```
+
+**Output:**
+```
+10 / 4 = 2
+divide by zero
+Incorrect argument type
+```
+
+
+### Conclusion
+Two try blocks give two different messages. The program never crashes on a bad input.
+
+---
 ## Q10. Discuss about throw and throws features.
 
 *BCS306A set 11, Q.7(c), 4 marks.*
@@ -441,6 +701,39 @@ Write the two words and their places first, then the table. 4 minutes.
 
 ---
 
+### Program (`programs/Q10/ThrowThrowsDemo.java`)
+```java
+public class ThrowThrowsDemo {
+    // throws: this method warns the caller
+    static void withdraw(int balance, int amount) throws Exception {
+        if (amount > balance)
+            throw new Exception("not enough balance");   // throw: actual object
+        System.out.println("withdrawn " + amount + ", left " + (balance - amount));
+    }
+    public static void main(String[] args) {
+        try {
+            withdraw(5000, 2000);
+            withdraw(5000, 9000);
+        } catch (Exception e) {
+            System.out.println("Caught: " + e.getMessage());
+        }
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+withdrawn 2000, left 3000
+Caught: not enough balance
+main ends
+```
+
+
+### Conclusion
+`throw` raises one object at run time. `throws` declares the risk at compile time.
+
+---
 ## Q11. Compare throw and throws keyword by providing suitable example program.
 
 *Dec2024/Jan2025, Q.8(a), 10 marks.*
@@ -481,6 +774,52 @@ Draw a two column table first, then one example. 8 minutes.
 
 ---
 
+### Program (`programs/Q11/ThrowVsThrows.java`)
+```java
+public class ThrowVsThrows {
+    static void validate(int marks) {                    // no throws needed
+        if (marks < 0 || marks > 100)
+            throw new IllegalArgumentException("marks out of range: " + marks);
+        System.out.println("marks accepted: " + marks);
+    }
+    static void readFile(String name) throws java.io.IOException {   // throws
+        if (!name.endsWith(".txt"))
+            throw new java.io.IOException("only .txt files allowed");
+        System.out.println("file ok: " + name);
+    }
+    public static void main(String[] args) {
+        try {
+            validate(80);
+            validate(120);
+        } catch (IllegalArgumentException e) {
+            System.out.println("throw caught: " + e.getMessage());
+        }
+        try {
+            readFile("notes.txt");
+            readFile("notes.pdf");
+        } catch (java.io.IOException e) {
+            System.out.println("throws caught: " + e.getMessage());
+        }
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+marks accepted: 80
+throw caught: marks out of range: 120
+file ok: notes.txt
+throws caught: only .txt files allowed
+main ends
+```
+
+
+### Conclusion
+`throw` is the action and `throws` is the declaration. A method throws an object
+and declares the type.
+
+---
 ## Q12. Write a program that contains one method that will throw an IllegalAccessException and use proper exception handles so that the exception should be printed.
 
 *Model Set 1, Q.7(b), 7 marks.*
@@ -520,6 +859,43 @@ Write the header with throws first, then the try-catch. 6 minutes.
 
 ---
 
+### Program (`programs/Q12/IllegalAccessDemo.java`)
+```java
+public class IllegalAccessDemo {
+    static void openVault(boolean isAdmin) throws IllegalAccessException {
+        if (!isAdmin)
+            throw new IllegalAccessException("You are not allowed to open the vault");
+        System.out.println("Vault opened");
+    }
+    public static void main(String[] args) {
+        try {
+            openVault(false);
+        } catch (IllegalAccessException e) {
+            System.out.println("Caught: " + e);
+        }
+        try {
+            openVault(true);
+        } catch (IllegalAccessException e) {
+            System.out.println("Caught: " + e);
+        }
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+Caught: java.lang.IllegalAccessException: You are not allowed to open the vault
+Vault opened
+main ends
+```
+
+
+### Conclusion
+The thrower declares the error and the caller catches it. Then it prints cleanly
+instead of killing the program.
+
+---
 ## Q13. Explain about the need for finally block.
 
 *Dec2024/Jan2025, Q.8(b), 8 marks.*
@@ -564,6 +940,46 @@ Write the four situations first, then the return rule. 8 minutes.
 
 # Part C: Java's Built-in Exceptions
 
+### Program (`programs/Q13/FinallyDemo.java`)
+```java
+public class FinallyDemo {
+    static int divide(int x) {
+        try {
+            int r = 10 / x;
+            return r;
+        } catch (ArithmeticException e) {
+            System.out.println("catch: " + e.getMessage());
+            return -1;
+        } finally {
+            System.out.println("finally runs for x = " + x);
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println("returned " + divide(2));
+        System.out.println("returned " + divide(0));
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+finally runs for x = 2
+returned 5
+catch: / by zero
+finally runs for x = 0
+returned -1
+main ends
+```
+
+
+### Conclusion
+`finally` is the cleanup promise of Java. Whatever path the try block takes, the
+finally block runs.
+
+---
+
+# Part C: Java's Built-in Exceptions
 ## Q14. Enlist any three java Built-in exceptions and explain.
 
 *BCS306A set 11, Q.8(b), 6 marks.*
@@ -607,6 +1023,57 @@ Write three names and one line each first. 6 minutes.
 
 ---
 
+### Program (`programs/Q14/BuiltInExceptionsDemo.java`)
+```java
+public class BuiltInExceptionsDemo {
+    public static void main(String[] args) {
+        try {
+            int a = 10 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("1. " + e);
+        }
+        try {
+            int[] a = new int[3];
+            a[5] = 1;
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("2. " + e);
+        }
+        try {
+            int n = Integer.parseInt("abc");
+        } catch (NumberFormatException e) {
+            System.out.println("3. " + e);
+        }
+        try {
+            String s = null;
+            System.out.println(s.length());
+        } catch (NullPointerException e) {
+            System.out.println("4. " + e);
+        }
+        try {
+            Object o = "hello";
+            Integer i = (Integer) o;
+        } catch (ClassCastException e) {
+            System.out.println("5. " + e);
+        }
+    }
+}
+```
+
+**Output:**
+```
+1. java.lang.ArithmeticException: / by zero
+2. java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 3
+3. java.lang.NumberFormatException: For input string: "abc"
+4. java.lang.NullPointerException: Cannot invoke "String.length()" because "<local1>" is null
+5. java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
+```
+
+
+### Conclusion
+Java already has an exception for every common mistake. We write our own only for
+our app rules.
+
+---
 ## Q15. Explain Null Pointer Exception and Arithmetic Exception with an example.
 
 *June/July 2024, Q.8(b), 7 marks.*
@@ -650,6 +1117,43 @@ Write both names and their causes first, then the fixes. 7 minutes.
 
 ---
 
+### Program (`programs/Q15/NullArithmeticDemo.java`)
+```java
+public class NullArithmeticDemo {
+    static int lengthOf(String s) {
+        return s.length();          // NullPointerException if s is null
+    }
+    public static void main(String[] args) {
+        String name = null;
+        try {
+            System.out.println(lengthOf(name));
+        } catch (NullPointerException e) {
+            System.out.println("NullPointerException: " + e.getMessage());
+        }
+        int total = 100, count = 0;
+        try {
+            System.out.println(total / count);
+        } catch (ArithmeticException e) {
+            System.out.println("ArithmeticException: " + e.getMessage());
+        }
+        System.out.println("program continues");
+    }
+}
+```
+
+**Output:**
+```
+NullPointerException: Cannot invoke "String.length()" because "<parameter1>" is null
+ArithmeticException: / by zero
+program continues
+```
+
+
+### Conclusion
+NullPointerException means we used nothing as an object. ArithmeticException means
+we divided a whole number by zero. Both are unchecked and easy to catch.
+
+---
 ## Q16. Explain the following terms with respect to packages (i) Built-in Exceptions (ii) Access protection for packages
 
 *June/July 2025, Q.8(b), 10 marks.*
@@ -740,6 +1244,52 @@ Write the extends line first, then the constructor. 8 minutes.
 
 ---
 
+### Program (`programs/Q17/MyExceptionDemo.java`)
+```java
+class MyException extends Exception {
+    private int marks;
+    MyException(int marks) {
+        super("Invalid marks: " + marks);
+        this.marks = marks;
+    }
+    MyException(String msg) {
+        super(msg);
+    }
+    int getMarks() { return marks; }
+}
+public class MyExceptionDemo {
+    static void checkMarks(int marks) throws MyException {
+        if (marks < 0 || marks > 100)
+            throw new MyException(marks);
+        System.out.println("valid marks " + marks);
+    }
+    public static void main(String[] args) {
+        try {
+            checkMarks(75);
+            checkMarks(150);
+        } catch (MyException e) {
+            System.out.println("Caught: " + e.getMessage());
+            System.out.println("bad value was " + e.getMarks());
+        }
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+valid marks 75
+Caught: Invalid marks: 150
+bad value was 150
+main ends
+```
+
+
+### Conclusion
+Write the class, extend `Exception`, pass the message to `super`. Then throw it
+where the rule breaks and catch it at the caller.
+
+---
 ## Q18. Build a Java program for a banking application to throw an exception, where a person tries to withdraw the amount even though he/she has lesser than minimum balance (Create a custom exception)
 
 *Dec2023/Jan2024, Q.7(b), 10 marks.*
@@ -782,6 +1332,52 @@ Write the exception class first, then withdraw and the caller. 8 minutes.
 
 ---
 
+### Program (`programs/Q18/BankDemo.java`)
+```java
+class MinimumBalanceException extends Exception {
+    MinimumBalanceException(String msg) {
+        super(msg);
+    }
+}
+class Account {
+    private int balance;
+    private final int MIN = 1000;
+    Account(int balance) { this.balance = balance; }
+    void withdraw(int amount) throws MinimumBalanceException {
+        if (balance - amount < MIN)
+            throw new MinimumBalanceException(
+                "Cannot withdraw " + amount + ". Balance " + balance + " would fall below minimum " + MIN);
+        balance = balance - amount;
+        System.out.println("Withdrawn " + amount + ", balance " + balance);
+    }
+}
+public class BankDemo {
+    public static void main(String[] args) {
+        Account acc = new Account(5000);
+        try {
+            acc.withdraw(2000);
+            acc.withdraw(4000);          // would leave 1000-1000 = below min
+        } catch (MinimumBalanceException e) {
+            System.out.println("Transaction failed: " + e.getMessage());
+        }
+        System.out.println("Thank you for banking with us");
+    }
+}
+```
+
+**Output:**
+```
+Withdrawn 2000, balance 3000
+Transaction failed: Cannot withdraw 4000. Balance 3000 would fall below minimum 1000
+Thank you for banking with us
+```
+
+
+### Conclusion
+The custom exception protects the minimum balance rule. The program still runs
+after refusing the deal.
+
+---
 ## Q19. Write a custom exception in Java called "less marks" and raise this exception when marks entered by valuator in the range [30-34]
 
 *June/July 2024, Q.7(c), 7 marks.*
@@ -824,6 +1420,48 @@ Write the class and the condition first, then the loop. 7 minutes.
 
 ---
 
+### Program (`programs/Q19/LessMarksDemo.java`)
+```java
+class LessMarksException extends Exception {
+    LessMarksException(String msg) {
+        super(msg);
+    }
+}
+public class LessMarksDemo {
+    static void evaluate(int marks) throws LessMarksException {
+        if (marks >= 30 && marks <= 34)
+            throw new LessMarksException("Marks " + marks + " are in the 30-34 range, needs revaluation");
+        if (marks < 30)
+            System.out.println("Marks " + marks + ": fail");
+        else
+            System.out.println("Marks " + marks + ": pass");
+    }
+    public static void main(String[] args) {
+        int[] marks = {72, 32, 25};
+        for (int m : marks) {
+            try {
+                evaluate(m);
+            } catch (LessMarksException e) {
+                System.out.println("Exception: " + e.getMessage());
+            }
+        }
+    }
+}
+```
+
+**Output:**
+```
+Marks 72: pass
+Exception: Marks 32 are in the 30-34 range, needs revaluation
+Marks 25: fail
+```
+
+
+### Conclusion
+The exception fires only for the 30 to 34 band. Other values take their normal
+path.
+
+---
 ## Q20. Develop a Java program to create custom exception for Negative odd numbers.
 
 *June/July 2024, Q.8(c), 7 marks.*
@@ -865,6 +1503,46 @@ Write the condition line first, then the exception class. 7 minutes.
 
 ---
 
+### Program (`programs/Q20/NegativeOddDemo.java`)
+```java
+class NegativeOddException extends Exception {
+    NegativeOddException(int n) {
+        super(n + " is a negative odd number");
+    }
+}
+public class NegativeOddDemo {
+    static void check(int n) throws NegativeOddException {
+        if (n < 0 && n % 2 != 0)
+            throw new NegativeOddException(n);
+        System.out.println(n + " is accepted");
+    }
+    public static void main(String[] args) {
+        int[] nums = {4, -3, -8, 7};
+        for (int n : nums) {
+            try {
+                check(n);
+            } catch (NegativeOddException e) {
+                System.out.println("Caught: " + e.getMessage());
+            }
+        }
+    }
+}
+```
+
+**Output:**
+```
+4 is accepted
+Caught: -3 is a negative odd number
+-8 is accepted
+7 is accepted
+```
+
+
+### Conclusion
+The custom exception separates a bad value from a good one. The loop keeps running
+after each rejection.
+
+---
 ## Q21. Develop a Java program to raise a custom exception for division by zero using try, catch, throw and finally.
 
 *Dec2024/Jan2025, Q.7(c), 8 marks. Also June/July 2025 Makeup, Q.8(c), 10 marks.*
@@ -909,6 +1587,50 @@ Write the five step flow first, then the try-catch-finally. 8 minutes.
 
 # Part E: Chained Exceptions
 
+### Program (`programs/Q21/DivisionCustomDemo.java`)
+```java
+class DivideByZeroException extends Exception {
+    DivideByZeroException(String msg) {
+        super(msg);
+    }
+}
+public class DivisionCustomDemo {
+    static int divide(int a, int b) throws DivideByZeroException {
+        if (b == 0)
+            throw new DivideByZeroException("Cannot divide " + a + " by zero");
+        return a / b;
+    }
+    public static void main(String[] args) {
+        int[][] pairs = {{20, 4}, {20, 0}};
+        for (int[] p : pairs) {
+            try {
+                System.out.println("answer = " + divide(p[0], p[1]));
+            } catch (DivideByZeroException e) {
+                System.out.println("Caught: " + e.getMessage());
+            } finally {
+                System.out.println("finally: attempt finished");
+            }
+        }
+    }
+}
+```
+
+**Output:**
+```
+answer = 5
+finally: attempt finished
+Caught: Cannot divide 20 by zero
+finally: attempt finished
+```
+
+
+### Conclusion
+try, catch, throw, throws and finally all sit in one small program. The finally
+line runs on both paths.
+
+---
+
+# Part E: Chained Exceptions
 ## Q22. Discuss about chained exceptions.
 
 *Dec2024/Jan2025, Q.8(c), 8 marks.*
@@ -952,6 +1674,44 @@ Write the two line reason first, then the constructor form. 8 minutes.
 
 ---
 
+### Program (`programs/Q22/ChainedExceptionDemo.java`)
+```java
+public class ChainedExceptionDemo {
+    static void lowLevel() {
+        int[] a = new int[2];
+        System.out.println(a[5]);            // causes ArrayIndexOutOfBounds
+    }
+    static void highLevel() {
+        try {
+            lowLevel();
+        } catch (ArrayIndexOutOfBoundsException e) {
+            // wrap the real cause inside a new exception
+            throw new RuntimeException("Failed while reading record", e);
+        }
+    }
+    public static void main(String[] args) {
+        try {
+            highLevel();
+        } catch (RuntimeException e) {
+            System.out.println("Outer: " + e.getMessage());
+            System.out.println("Cause: " + e.getCause());
+        }
+    }
+}
+```
+
+**Output:**
+```
+Outer: Failed while reading record
+Cause: java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 2
+```
+
+
+### Conclusion
+Chaining means this failed because that failed. `getCause()` lets the handler walk
+back to the root reason.
+
+---
 ## Q23. What is chained exception? Give an example that illustrates the mechanics of handling chained exceptions.
 
 *BCS306A set 11, Q.8(c), 8 marks. Also Dec2025/Jan2026, Q.7(b), 7 marks.*
@@ -997,6 +1757,62 @@ Draw the three layers first, then the constructor call. 8 minutes.
 
 # Part F: The Java Thread Model and Creating Threads
 
+### Program (`programs/Q23/ChainedMechanicsDemo.java`)
+```java
+class DatabaseException extends Exception {
+    DatabaseException(String msg, Throwable cause) {
+        super(msg, cause);                 // pass the cause up
+    }
+}
+class ServiceException extends Exception {
+    ServiceException(String msg, Throwable cause) {
+        super(msg, cause);
+    }
+}
+public class ChainedMechanicsDemo {
+    static void readTable() throws DatabaseException {
+        try {
+            int x = 10 / 0;
+        } catch (ArithmeticException e) {
+            throw new DatabaseException("table read failed", e);
+        }
+    }
+    static void getStudent() throws ServiceException {
+        try {
+            readTable();
+        } catch (DatabaseException e) {
+            throw new ServiceException("student service failed", e);
+        }
+    }
+    public static void main(String[] args) {
+        try {
+            getStudent();
+        } catch (ServiceException e) {
+            System.out.println("Top message : " + e.getMessage());
+            Throwable c1 = e.getCause();
+            System.out.println("Cause 1     : " + c1);
+            Throwable c2 = c1.getCause();
+            System.out.println("Root cause  : " + c2);
+        }
+    }
+}
+```
+
+**Output:**
+```
+Top message : student service failed
+Cause 1     : DatabaseException: table read failed
+Root cause  : java.lang.ArithmeticException: / by zero
+```
+
+
+### Conclusion
+Chaining keeps a friendly message on top and the technical truth underneath.
+`getCause()` is the tool that reads it.
+
+---
+
+# Part F: The Java Thread Model and Creating Threads
 ## Q24. Define a thread. Also discuss the different ways of creating a thread.
 
 *Dec2023/Jan2024, Q.9(a), 6 marks. Also Model Set 1, Q.9(a), 7 marks.*
@@ -1040,6 +1856,50 @@ Write the definition and the two ways first. 6 minutes.
 
 ---
 
+### Program (`programs/Q24/TwoWaysDemo.java`)
+```java
+class ThreadOne extends Thread {              // way 1: extends Thread
+    public void run() {
+        for (int i = 1; i <= 3; i++)
+            System.out.println("Thread class way : " + i);
+    }
+}
+class RunnableOne implements Runnable {       // way 2: implements Runnable
+    public void run() {
+        for (int i = 1; i <= 3; i++)
+            System.out.println("Runnable way     : " + i);
+    }
+}
+public class TwoWaysDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new ThreadOne();
+        Thread t2 = new Thread(new RunnableOne());
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+Runnable way     : 1
+Thread class way : 1
+Thread class way : 2
+Thread class way : 3
+Runnable way     : 2
+Runnable way     : 3
+main ends
+```
+
+
+### Conclusion
+A thread is one flow of control. Java gives two ways to make one: extend Thread or
+implement Runnable.
+
+---
 ## Q25. Explain the two ways in which Java threads can be instantiated. Support your explanation with a sample program.
 
 *Dec2024/Jan2025, Q.9(b), 10 marks.*
@@ -1082,6 +1942,45 @@ Write both ways with three steps each, then one example. 8 minutes.
 
 ---
 
+### Program (`programs/Q25/ThreadInstantiateDemo.java`)
+```java
+class MyThread extends Thread {
+    MyThread(String name) { super(name); }
+    public void run() {
+        System.out.println(getName() + " is running");
+    }
+}
+class MyRunnable implements Runnable {
+    public void run() {
+        System.out.println(Thread.currentThread().getName() + " is running");
+    }
+}
+public class ThreadInstantiateDemo {
+    public static void main(String[] args) throws InterruptedException {
+        MyThread t1 = new MyThread("Child-Thread");   // first way
+        Thread t2 = new Thread(new MyRunnable(), "Runnable-Thread");  // second way
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println("main thread ends");
+    }
+}
+```
+
+**Output:**
+```
+Child-Thread is running
+Runnable-Thread is running
+main thread ends
+```
+
+
+### Conclusion
+Extending Thread gives a thread object directly. Implementing Runnable gives a
+task that a Thread runs. Both end with `start()`.
+
+---
 ## Q26. Explain the different methods of creating threads in Java.
 
 *June/July 2025 Makeup, Q.9(b), 5 marks.*
@@ -1100,9 +1999,9 @@ Like several doors that open into the same room.
 3. **Anonymous** = a class with no name, written inside `new Thread()`.
 4. **Anonymous form** = `new Thread() { public void run() { } }.start();`
 5. **Lambda** = `new Thread(() -> work()).start();`
-5. **Executor** = `Executors.newFixedThreadPool(3)` then `submit(task)`.
-6. **Reuse** = an executor (a pool manager) reuses threads.
-7. **Same core** = `run()` holds the code, `start()` launches it.
+6. **Executor** = `Executors.newFixedThreadPool(3)` then `submit(task)`.
+7. **Reuse** = an executor (a pool manager) reuses threads.
+8. **Same core** = `run()` holds the code, `start()` launches it.
 
 ### Syntax
 ```java
@@ -1162,6 +2061,48 @@ Draw one heap box and two stack boxes first. 7 minutes.
 
 ---
 
+### Program (`programs/Q27/MainThreadDemo.java`)
+```java
+public class MainThreadDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.currentThread();
+        System.out.println("Current thread : " + t);
+        System.out.println("Name           : " + t.getName());
+        System.out.println("Priority       : " + t.getPriority());
+        System.out.println("State          : " + t.getState());
+        t.setName("MyThread");
+        System.out.println("After rename   : " + t);
+
+        Thread child = new Thread(() -> {
+            try { Thread.sleep(200); } catch (InterruptedException e) { }
+        }, "Child");
+        System.out.println("Child before start : " + child.getState());
+        child.start();
+        System.out.println("Child after start  : " + child.getState());
+        child.join();
+        System.out.println("Child after join   : " + child.getState());
+    }
+}
+```
+
+**Output:**
+```
+Current thread : Thread[main,5,main]
+Name           : main
+Priority       : 5
+State          : RUNNABLE
+After rename   : Thread[MyThread,5,main]
+Child before start : NEW
+Child after start  : RUNNABLE
+Child after join   : TERMINATED
+```
+
+
+### Conclusion
+The model is many flows of control on one shared heap. One scheduler runs them,
+and each thread moves through five states.
+
+---
 ## Q28. What is multithreading? List and explain the methods to implement multithreading.
 
 *June/July 2025, Q.9(a), 10 marks.*
@@ -1204,6 +2145,45 @@ Write the definition and two ways first, then the benefits. 8 minutes.
 
 ---
 
+### Program (`programs/Q28/MultithreadMethodsDemo.java`)
+```java
+class ByThread extends Thread {
+    public void run() {
+        System.out.println(getName() + " from Thread class");
+    }
+}
+class ByRunnable implements Runnable {
+    public void run() {
+        System.out.println(Thread.currentThread().getName() + " from Runnable interface");
+    }
+}
+public class MultithreadMethodsDemo {
+    public static void main(String[] args) throws InterruptedException {
+        ByThread t1 = new ByThread();            // method 1
+        Thread t2 = new Thread(new ByRunnable(), "R1");  // method 2
+        t1.setName("T1");
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+T1 from Thread class
+R1 from Runnable interface
+main ends
+```
+
+
+### Conclusion
+Multithreading means many flows of control in one program. Java gives Thread,
+Runnable, lambdas and thread pools.
+
+---
 ## Q29. List and explain benefits of multi-threading.
 
 *June/July 2025, Q.10(a), 10 marks.*
@@ -1332,6 +2312,58 @@ Write the definition first, then the class and two start lines. 6 minutes.
 
 ---
 
+### Program (`programs/Q31/MultipleThreadsDemo.java`)
+```java
+class Counter implements Runnable {
+    String name;
+    Counter(String name) { this.name = name; }
+    public void run() {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println(name + " -> " + i);
+            try { Thread.sleep(200); } catch (InterruptedException e) { }
+        }
+        System.out.println(name + " finished");
+    }
+}
+public class MultipleThreadsDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread(new Counter("Thread-A"));
+        Thread t2 = new Thread(new Counter("Thread-B"));
+        Thread t3 = new Thread(new Counter("Thread-C"));
+        t1.start();
+        t2.start();
+        t3.start();
+        t1.join();
+        t2.join();
+        t3.join();
+        System.out.println("main thread ends");
+    }
+}
+```
+
+**Output:**
+```
+Thread-B -> 1
+Thread-A -> 1
+Thread-C -> 1
+Thread-B -> 2
+Thread-C -> 2
+Thread-A -> 2
+Thread-C -> 3
+Thread-B -> 3
+Thread-A -> 3
+Thread-C finished
+Thread-B finished
+Thread-A finished
+main thread ends
+```
+
+
+### Conclusion
+Three thread objects, three `start()` calls and three `join()` calls. The program
+then has three children running with main.
+
+---
 ## Q32. Write a program to create multiple threads in JAVA.
 
 *BCS306A set 11, Q.9(a), 10 marks. Also Dec2024/Jan2025, Q.9(a), 10 marks.*
@@ -1376,6 +2408,54 @@ Write the class with super(name) first, then main. 8 minutes.
 
 ---
 
+### Program (`programs/Q32/MultipleThreadsNamed.java`)
+```java
+class Worker extends Thread {
+    Worker(String name) { super(name); }
+    public void run() {
+        for (int i = 1; i <= 2; i++) {
+            System.out.println(getName() + " prints " + i);
+            try { Thread.sleep(150); } catch (InterruptedException e) { }
+        }
+        System.out.println(getName() + " done");
+    }
+}
+public class MultipleThreadsNamed {
+    public static void main(String[] args) throws InterruptedException {
+        Worker w1 = new Worker("One");
+        Worker w2 = new Worker("Two");
+        Worker w3 = new Worker("Three");
+        w1.start();
+        w2.start();
+        w3.start();
+        w1.join();
+        w2.join();
+        w3.join();
+        System.out.println("All child threads finished");
+    }
+}
+```
+
+**Output:**
+```
+Three prints 1
+Two prints 1
+One prints 1
+Three prints 2
+Two prints 2
+One prints 2
+Two done
+Three done
+One done
+All child threads finished
+```
+
+
+### Conclusion
+Three named threads run together. The join calls make main print its last line only
+after all children finish.
+
+---
 ## Q33. Write a Java program to create 4 threads and each thread when run, will sleep for 500 milliseconds and print its name before "Before Quitting".
 
 *June/July 2024, Q.9(b), 8 marks.*
@@ -1418,6 +2498,46 @@ Write the class first, then the start loop and join loop. 8 minutes.
 
 ---
 
+### Program (`programs/Q33/FourThreadsSleep.java`)
+```java
+class Sleeper extends Thread {
+    Sleeper(String name) { super(name); }
+    public void run() {
+        try {
+            Thread.sleep(500);              // suspend for 500 ms
+        } catch (InterruptedException e) {
+            System.out.println(getName() + " interrupted");
+        }
+        System.out.println(getName() + " Before Quitting");
+    }
+}
+public class FourThreadsSleep {
+    public static void main(String[] args) throws InterruptedException {
+        Sleeper[] t = new Sleeper[4];
+        for (int i = 0; i < 4; i++) {
+            t[i] = new Sleeper("Thread-" + (i + 1));
+            t[i].start();
+        }
+        for (Sleeper s : t) s.join();
+        System.out.println("All four threads have quit");
+    }
+}
+```
+
+**Output:**
+```
+Thread-4 Before Quitting
+Thread-2 Before Quitting
+Thread-3 Before Quitting
+Thread-1 Before Quitting
+All four threads have quit
+```
+
+
+### Conclusion
+Four threads sleep for 500 ms each. Each one prints its name just before it quits.
+
+---
 ## Q34. Write a Java program to create 4 Thread and each Thread generates random number and prints it and sleeps for 800 msec and quits.
 
 *June/July 2024, Q.10(b), 8 marks.*
@@ -1460,6 +2580,56 @@ Write the run body first, then the four start calls. 8 minutes.
 
 ---
 
+### Program (`programs/Q34/FourThreadsRandom.java`)
+```java
+import java.util.Random;
+
+class RandomThread extends Thread {
+    RandomThread(String name) { super(name); }
+    public void run() {
+        Random r = new Random();
+        int n = r.nextInt(100) + 1;         // 1 to 100
+        System.out.println(getName() + " generated " + n);
+        try {
+            Thread.sleep(800);
+        } catch (InterruptedException e) {
+            System.out.println(getName() + " interrupted");
+        }
+        System.out.println(getName() + " quitting");
+    }
+}
+public class FourThreadsRandom {
+    public static void main(String[] args) throws InterruptedException {
+        RandomThread[] t = new RandomThread[4];
+        for (int i = 0; i < 4; i++) {
+            t[i] = new RandomThread("T" + (i + 1));
+            t[i].start();
+        }
+        for (RandomThread x : t) x.join();
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+T1 generated 41
+T3 generated 13
+T2 generated 25
+T4 generated 24
+T1 quitting
+T2 quitting
+T4 quitting
+T3 quitting
+main ends
+```
+
+
+### Conclusion
+Each thread prints one random number, waits 800 ms and quits. The four numbers
+appear before any quitting line.
+
+---
 ## Q35. Develop a Java program to create a class myThread. Call the base class constructor in this class's constructor using super and start the thread. The run method of the class starts after this. It can be observed that both main thread and created child thread are executed concurrently.
 
 *Dec2023/Jan2024, Q.10(c), 8 marks.*
@@ -1503,6 +2673,56 @@ Write the constructor with super and start first. 8 minutes.
 
 ---
 
+### Program (`programs/Q35/MyThreadSuper.java`)
+```java
+class myThread extends Thread {
+    myThread(String name) {
+        super(name);                    // call base class constructor
+        System.out.println("child constructor finished, starting " + getName());
+        start();                        // start the thread from constructor
+    }
+    public void run() {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println(getName() + " : " + i);
+            try { Thread.sleep(300); } catch (InterruptedException e) { }
+        }
+        System.out.println(getName() + " finished");
+    }
+}
+public class MyThreadSuper {
+    public static void main(String[] args) throws InterruptedException {
+        System.out.println("main thread starts");
+        myThread t = new myThread("Child-1");
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("main : " + i);
+            Thread.sleep(300);
+        }
+        t.join();
+        System.out.println("main thread ends");
+    }
+}
+```
+
+**Output:**
+```
+main thread starts
+child constructor finished, starting Child-1
+main : 1
+Child-1 : 1
+main : 2
+Child-1 : 2
+main : 3
+Child-1 : 3
+Child-1 finished
+main thread ends
+```
+
+
+### Conclusion
+`super(name)` sets the name and `start()` in the constructor launches the thread.
+Then main and the child run side by side.
+
+---
 ## Q36. Develop a Java program to illustrate creation of threads using runnable interface (start method start each of the newly created thread. Inside the run method there is sleep() method for suspending the thread for 500 milliseconds).
 
 *June/July 2025 Makeup, Q.10(c), 10 marks.*
@@ -1548,6 +2768,55 @@ Write the Runnable class first, then the Thread wrap. 8 minutes.
 
 # Part H: Thread Methods, isAlive(), join() and Priorities
 
+### Program (`programs/Q36/RunnableSleep.java`)
+```java
+class Task implements Runnable {
+    String name;
+    Task(String name) { this.name = name; }
+    public void run() {
+        for (int i = 1; i <= 2; i++) {
+            System.out.println(name + " step " + i);
+            try {
+                Thread.sleep(500);          // suspend 500 ms
+            } catch (InterruptedException e) {
+                System.out.println(name + " interrupted");
+            }
+        }
+        System.out.println(name + " completed");
+    }
+}
+public class RunnableSleep {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread(new Task("Task-1"));
+        Thread t2 = new Thread(new Task("Task-2"));
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+Task-2 step 1
+Task-1 step 1
+Task-2 step 2
+Task-1 step 2
+Task-1 completed
+Task-2 completed
+main ends
+```
+
+
+### Conclusion
+Runnable, `new Thread(task)`, `start()` and `sleep(500)` give two threads. They
+pause and resume on their own.
+
+---
+
+# Part H: Thread Methods, isAlive(), join() and Priorities
 ## Q37. Explain various methods of thread class in Java.
 
 *June/July 2024, Q.9(a), 6 marks.*
@@ -1591,6 +2860,64 @@ Write the method names in a list first, then one line each. 6 minutes.
 
 ---
 
+### Program (`programs/Q37/ThreadMethodsDemo.java`)
+```java
+class Demo extends Thread {
+    Demo(String name) { super(name); }
+    public void run() {
+        System.out.println(getName() + " is running, alive = " + isAlive());
+    }
+}
+public class ThreadMethodsDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread main = Thread.currentThread();
+        System.out.println("currentThread() : " + main.getName());
+        Demo t = new Demo("Worker");
+        System.out.println("getName()       : " + t.getName());
+        t.setName("Worker-1");
+        System.out.println("setName()       : " + t.getName());
+        System.out.println("getId()         : " + t.getId());
+        System.out.println("getPriority()   : " + t.getPriority());
+        t.setPriority(Thread.MAX_PRIORITY);
+        System.out.println("setPriority(10) : " + t.getPriority());
+        System.out.println("isAlive() before: " + t.isAlive());
+        System.out.println("getState() new  : " + t.getState());
+        t.start();
+        System.out.println("getState() start: " + t.getState());
+        t.join();
+        System.out.println("getState() after: " + t.getState());
+        System.out.println("isAlive() after : " + t.isAlive());
+        System.out.println("isDaemon()      : " + t.isDaemon());
+        Thread.sleep(100);
+        System.out.println("sleep() done, main ends");
+    }
+}
+```
+
+**Output:**
+```
+currentThread() : main
+getName()       : Worker
+setName()       : Worker-1
+getId()         : 13
+getPriority()   : 5
+setPriority(10) : 10
+isAlive() before: false
+getState() new  : NEW
+getState() start: RUNNABLE
+Worker-1 is running, alive = true
+getState() after: TERMINATED
+isAlive() after : false
+isDaemon()      : false
+sleep() done, main ends
+```
+
+
+### Conclusion
+The Thread class has a button for every need. Start it, name it, pause it, check
+it, wait for it and read its state.
+
+---
 ## Q38. Explain isAlive() and join() methods of Thread with example code snippet.
 
 *June/July 2024, Q.10(a), 6 marks. Also BCS306A set 11, Q.9(b), 6 marks.*
@@ -1633,6 +2960,60 @@ Write both method names and one line each first. 6 minutes.
 
 ---
 
+### Program (`programs/Q38/IsAliveJoinDemo.java`)
+```java
+class Child extends Thread {
+    Child(String name) { super(name); }
+    public void run() {
+        for (int i = 3; i >= 1; i--) {
+            System.out.println(getName() + " : " + i);
+            try { Thread.sleep(200); } catch (InterruptedException e) { }
+        }
+        System.out.println(getName() + " exiting");
+    }
+}
+public class IsAliveJoinDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Child c1 = new Child("One");
+        Child c2 = new Child("Two");
+        c1.start();
+        c2.start();
+        System.out.println("One alive? " + c1.isAlive());
+        System.out.println("Two alive? " + c2.isAlive());
+        System.out.println("Waiting for threads to finish");
+        c1.join();
+        c2.join();
+        System.out.println("One alive? " + c1.isAlive());
+        System.out.println("Two alive? " + c2.isAlive());
+        System.out.println("main thread exiting");
+    }
+}
+```
+
+**Output:**
+```
+One alive? true
+Two alive? true
+Waiting for threads to finish
+Two : 3
+One : 3
+One : 2
+Two : 2
+Two : 1
+One : 1
+Two exiting
+One exiting
+One alive? false
+Two alive? false
+main thread exiting
+```
+
+
+### Conclusion
+`isAlive()` answers "is it still running". `join()` answers "wait until it is
+done". Together they keep main in step.
+
+---
 ## Q39. Discuss the significance of thread priorities in JAVA.
 
 *BCS306A set 11, Q.9(c), 4 marks.*
@@ -1697,3 +3078,69 @@ Write the three constants first, then the hint rule. 4 minutes.
 | Many threads | M-S-S-J | `Q31`, `Q32` |
 | isAlive and join | A-J-W | `Q38` |
 | Priority | M-N-X-I | `Q39` |
+
+### Program (`programs/Q39/ThreadPriorityDemo.java`)
+```java
+class PThread extends Thread {
+    PThread(String name) { super(name); }
+    public void run() {
+        System.out.println(getName() + " running with priority " + getPriority());
+    }
+}
+public class ThreadPriorityDemo {
+    public static void main(String[] args) throws InterruptedException {
+        System.out.println("MIN = " + Thread.MIN_PRIORITY
+                + ", NORM = " + Thread.NORM_PRIORITY
+                + ", MAX = " + Thread.MAX_PRIORITY);
+        PThread t1 = new PThread("Low");
+        PThread t2 = new PThread("Normal");
+        PThread t3 = new PThread("High");
+        t1.setPriority(Thread.MIN_PRIORITY);      // 1
+        t2.setPriority(Thread.NORM_PRIORITY);     // 5
+        t3.setPriority(Thread.MAX_PRIORITY);      // 10
+        t1.start();
+        t2.start();
+        t3.start();
+        t1.join();
+        t2.join();
+        t3.join();
+        System.out.println("main priority " + Thread.currentThread().getPriority());
+    }
+}
+```
+
+**Output:**
+```
+MIN = 1, NORM = 5, MAX = 10
+Normal running with priority 5
+Low running with priority 1
+High running with priority 10
+main priority 5
+```
+
+
+### Conclusion
+Priorities guide the scheduler to prefer important threads. They never replace
+proper synchronization.
+
+---
+
+# Quick revision table
+
+| Topic | Key line to remember | Program |
+|---|---|---|
+| Exception | run time error object, child of Throwable | `Q01` |
+| Five keywords | try, catch, throw, throws, finally | `Q03` |
+| Many catch | first match runs, specific before general | `Q06` |
+| Nested try | inner fails, outer catches | `Q08`, `Q09` |
+| throw vs throws | action vs declaration | `Q11` |
+| finally | always runs, even after return | `Q13` |
+| Built in exceptions | Arithmetic, ArrayIndex, NullPointer | `Q14` |
+| Custom exception | extends Exception, `super(msg)`, throw, catch | `Q17` |
+| Chained exception | `super(msg, cause)` and `getCause()` | `Q22`, `Q23` |
+| Thread | one flow of control, light weight process | `Q24` |
+| Two ways | extend Thread or implement Runnable | `Q25` |
+| Thread model | own stack, shared heap, five states | `Q27` |
+| Many threads | many `start()`, then `join()` | `Q31`, `Q32` |
+| isAlive / join | check it, then wait for it | `Q38` |
+| Priority | 1 to 10, hint only | `Q39` |

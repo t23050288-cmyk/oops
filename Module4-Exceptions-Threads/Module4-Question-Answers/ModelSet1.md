@@ -90,6 +90,44 @@ Write the header with throws first, then the try-catch. 6 minutes.
 
 ---
 
+### Program (`programs/Q12/IllegalAccessDemo.java`)
+```java
+public class IllegalAccessDemo {
+    static void openVault(boolean isAdmin) throws IllegalAccessException {
+        if (!isAdmin)
+            throw new IllegalAccessException("You are not allowed to open the vault");
+        System.out.println("Vault opened");
+    }
+    public static void main(String[] args) {
+        try {
+            openVault(false);
+        } catch (IllegalAccessException e) {
+            System.out.println("Caught: " + e);
+        }
+        try {
+            openVault(true);
+        } catch (IllegalAccessException e) {
+            System.out.println("Caught: " + e);
+        }
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+Caught: java.lang.IllegalAccessException: You are not allowed to open the vault
+Vault opened
+main ends
+```
+
+
+### Conclusion
+The thrower declares the error and the caller catches it. Then it prints cleanly
+instead of killing the program.
+
+---
+
 ---
 
 ## Q.8(c) Demonstrate the working of a nested try block with an example.
@@ -129,6 +167,48 @@ try {
 
 ### Exam tip
 Draw two boxes first, then the five line example. 6 minutes.
+
+---
+
+### Program (`programs/Q08/NestedTryDemo.java`)
+```java
+public class NestedTryDemo {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 0};
+        try {
+            System.out.println("outer try starts");
+            try {
+                int q = 100 / arr[2];               // inner try: divide by 0
+                System.out.println("quotient = " + q);
+            } catch (ArithmeticException e) {
+                System.out.println("inner catch 1: " + e.getMessage());
+            }
+            try {
+                System.out.println(arr[7]);         // inner try: bad index
+            } catch (ArithmeticException e) {
+                System.out.println("inner catch 2: arithmetic");
+            }
+            System.out.println("outer try ends");
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("outer catch: " + e.getMessage());
+        }
+        System.out.println("after nested try");
+    }
+}
+```
+
+**Output:**
+```
+outer try starts
+inner catch 1: / by zero
+outer catch: Index 7 out of bounds for length 3
+after nested try
+```
+
+
+### Conclusion
+Nested try gives two levels of protection. The inner block handles local errors
+and the outer block is the safety net.
 
 ---
 
@@ -177,6 +257,51 @@ Write the definition and the two ways first. 6 minutes.
 
 ---
 
+### Program (`programs/Q24/TwoWaysDemo.java`)
+```java
+class ThreadOne extends Thread {              // way 1: extends Thread
+    public void run() {
+        for (int i = 1; i <= 3; i++)
+            System.out.println("Thread class way : " + i);
+    }
+}
+class RunnableOne implements Runnable {       // way 2: implements Runnable
+    public void run() {
+        for (int i = 1; i <= 3; i++)
+            System.out.println("Runnable way     : " + i);
+    }
+}
+public class TwoWaysDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new ThreadOne();
+        Thread t2 = new Thread(new RunnableOne());
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+Runnable way     : 1
+Thread class way : 1
+Thread class way : 2
+Thread class way : 3
+Runnable way     : 2
+Runnable way     : 3
+main ends
+```
+
+
+### Conclusion
+A thread is one flow of control. Java gives two ways to make one: extend Thread or
+implement Runnable.
+
+---
+
 ---
 
 ## Q.10(a) Define Multithreading, write a program to create multiple threads in java.
@@ -218,6 +343,59 @@ new MyThread("T2").start();
 
 ### Exam tip
 Write the definition first, then the class and two start lines. 6 minutes.
+
+---
+
+### Program (`programs/Q31/MultipleThreadsDemo.java`)
+```java
+class Counter implements Runnable {
+    String name;
+    Counter(String name) { this.name = name; }
+    public void run() {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println(name + " -> " + i);
+            try { Thread.sleep(200); } catch (InterruptedException e) { }
+        }
+        System.out.println(name + " finished");
+    }
+}
+public class MultipleThreadsDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread(new Counter("Thread-A"));
+        Thread t2 = new Thread(new Counter("Thread-B"));
+        Thread t3 = new Thread(new Counter("Thread-C"));
+        t1.start();
+        t2.start();
+        t3.start();
+        t1.join();
+        t2.join();
+        t3.join();
+        System.out.println("main thread ends");
+    }
+}
+```
+
+**Output:**
+```
+Thread-B -> 1
+Thread-A -> 1
+Thread-C -> 1
+Thread-B -> 2
+Thread-C -> 2
+Thread-A -> 2
+Thread-C -> 3
+Thread-B -> 3
+Thread-A -> 3
+Thread-C finished
+Thread-B finished
+Thread-A finished
+main thread ends
+```
+
+
+### Conclusion
+Three thread objects, three `start()` calls and three `join()` calls. The program
+then has three children running with main.
 
 ---
 

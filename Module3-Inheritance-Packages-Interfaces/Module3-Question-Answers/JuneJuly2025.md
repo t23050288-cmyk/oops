@@ -46,6 +46,31 @@ Write the word inheritance, then the five shapes as a small tree. 6 marks in 6 m
 
 ---
 
+### Program
+Program: `programs/Q1/InheritanceTypes.java`
+
+### Output
+```
+-- single level --
+Animal eats food
+Dog barks
+-- multilevel --
+Animal eats food
+Dog barks
+Puppy weeps
+-- hierarchical --
+Animal eats food
+Cat meows
+-- hybrid (classes + interfaces) --
+Duck swims
+Duck flies
+```
+
+### Conclusion
+The child reuses the parent code.
+
+---
+
 ---
 
 ## Q.5b SHAPE / CIRCLE / TRIANGLE / SQUARE program using inheritance and polymorphism
@@ -88,6 +113,30 @@ SHAPE s = new CIRCLE(); s.DRAW();
 
 ### Exam tip
 Write the parent class first, then one child, then the loop. 10 marks in 10 minutes.
+
+---
+
+### Program
+Program: `programs/Q14/ShapePolymorphism.java`
+
+### Output
+```
+CIRCLE  : DRAW, radius 7.0
+CIRCLE  : ERASE, radius 7.0
+AREA    = 153.86
+
+TRIANGLE: DRAW, base 4.0 height 6.0
+TRIANGLE: ERASE, base 4.0 height 6.0
+AREA    = 12.0
+
+SQUARE  : DRAW, side 5.0
+SQUARE  : ERASE, side 5.0
+AREA    = 25.0
+
+```
+
+### Conclusion
+One parent type, many shapes.
 
 ---
 
@@ -136,6 +185,20 @@ Write the word final and its three targets first. 8 marks in 6 minutes.
 
 ---
 
+### Program
+Program: `programs/Q8/OverridingAndFinal.java`
+
+### Output
+```
+display() of Child, overridden
+final show() of Parent
+```
+
+### Conclusion
+`final` blocks the override.
+
+---
+
 ---
 
 ## Q.6b What is an interface? Give general form and implementation example
@@ -178,6 +241,23 @@ System.out.println(Vehicle.WHEELS);
 
 ### Exam tip
 Write the general form first, then the two line example. 8 marks in 7 minutes.
+
+---
+
+### Program
+Program: `programs/Q16/InterfaceBasic.java`
+
+### Output
+```
+Car starts
+Car stops
+Bike starts with kick
+Bike stops
+WHEELS = 4
+```
+
+### Conclusion
+A promise with public bodies.
 
 ---
 
@@ -226,6 +306,22 @@ Write the folder name and the package line first, then the import. 8 marks in 7 
 
 ---
 
+### Program
+Program: `programs/Q23/pack` with `programs/Q23/UsePack.java` and `programs/Q23/UseQualified.java`
+
+### Output
+```
+Sum : 25
+Difference : 5
+Sum : 12
+Difference : 5
+```
+
+### Conclusion
+Folder plus package line.
+
+---
+
 ---
 
 ## Q.8b(ii) Explain four categories of visibility for class members based on packages
@@ -268,6 +364,56 @@ public class Protection {
 
 ### Exam tip
 Draw the four row access table first, then one line each. 8 marks in 7 minutes.
+
+---
+
+### Program
+Program: `programs/Q22/pkg1` and `programs/Q22/pkg2`
+
+### Output
+Run of `pkg1`:
+```
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+same package, derived class
+n      = 1
+n_prot = 3
+n_publ = 4
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+same package, non subclass
+n      = 1
+n_prot = 3
+n_publ = 4
+```
+
+Run of `pkg2`:
+```
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+other package, derived class
+n_prot = 3
+n_publ = 4
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+other package, non subclass
+n_publ = 4
+```
+
+### Conclusion
+Packages decide visibility.
 
 ---
 

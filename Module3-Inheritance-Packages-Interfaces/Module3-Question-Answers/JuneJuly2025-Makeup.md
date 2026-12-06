@@ -48,6 +48,21 @@ Write the three targets of final first, then the example. 8 marks in 6 minutes.
 
 ---
 
+### Program
+Program: `programs/Q10/FinalDemo.java`
+
+### Output
+```
+Rate = 6.5 %
+Follow the bank rules
+Object of a final class
+```
+
+### Conclusion
+`final` blocks changes.
+
+---
+
 ---
 
 ## Q.5a Define overriding, dynamic method dispatch, abstract class and uses of super
@@ -88,6 +103,22 @@ ref.sound();      // dispatch calls the Dog version
 
 ### Exam tip
 Write the four terms as four headings, one line each. 10 marks in 8 minutes.
+
+---
+
+### Program
+Program: `programs/Q12/DefineTerms.java`
+
+### Output
+```
+Name: Tommy
+Tommy barks
+Name: Kitty
+Kitty meows
+```
+
+### Conclusion
+Four terms, one design.
 
 ---
 
@@ -136,6 +167,30 @@ Write the parent class first, then one child, then the loop. 10 marks in 10 minu
 
 ---
 
+### Program
+Program: `programs/Q14/ShapePolymorphism.java`
+
+### Output
+```
+CIRCLE  : DRAW, radius 7.0
+CIRCLE  : ERASE, radius 7.0
+AREA    = 153.86
+
+TRIANGLE: DRAW, base 4.0 height 6.0
+TRIANGLE: ERASE, base 4.0 height 6.0
+AREA    = 12.0
+
+SQUARE  : DRAW, side 5.0
+SQUARE  : ERASE, side 5.0
+AREA    = 25.0
+
+```
+
+### Conclusion
+One parent type, many shapes.
+
+---
+
 ---
 
 ## Q.6b What is an interface? Give general form and implementation example
@@ -178,6 +233,23 @@ System.out.println(Vehicle.WHEELS);
 
 ### Exam tip
 Write the general form first, then the two line example. 8 marks in 7 minutes.
+
+---
+
+### Program
+Program: `programs/Q16/InterfaceBasic.java`
+
+### Output
+```
+Car starts
+Car stops
+Bike starts with kick
+Bike stops
+WHEELS = 4
+```
+
+### Conclusion
+A promise with public bodies.
 
 ---
 
@@ -226,6 +298,23 @@ Write the four terms as four short blocks, then the example. 8 marks in 8 minute
 
 ---
 
+### Program
+Program: `programs/Q17/InterfaceTerms.java`
+
+### Output
+```
+print() called, copies = 2
+print() called, copies = 2
+show() called
+innerShow() of nested interface
+COPIES = 2
+```
+
+### Conclusion
+References, constants, nesting, many parents.
+
+---
+
 ---
 
 ## Q.6c Resizable interface with resizeWidth/resizeHeight implemented by Rectangle
@@ -268,6 +357,20 @@ class Rectangle implements Resizable {
 
 ### Exam tip
 Write the two method names first, then the Rectangle class. 6 marks in 6 minutes.
+
+---
+
+### Program
+Program: `programs/Q21/ResizableRectangle.java`
+
+### Output
+```
+Width = 10, Height = 5, Area = 50
+Width = 20, Height = 8, Area = 160
+```
+
+### Conclusion
+Two methods, one object.
 
 ---
 
@@ -316,6 +419,56 @@ Draw the four row access table first, then one line each. 8 marks in 7 minutes.
 
 ---
 
+### Program
+Program: `programs/Q22/pkg1` and `programs/Q22/pkg2`
+
+### Output
+Run of `pkg1`:
+```
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+same package, derived class
+n      = 1
+n_prot = 3
+n_publ = 4
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+same package, non subclass
+n      = 1
+n_prot = 3
+n_publ = 4
+```
+
+Run of `pkg2`:
+```
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+other package, derived class
+n_prot = 3
+n_publ = 4
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+other package, non subclass
+n_publ = 4
+```
+
+### Conclusion
+Packages decide visibility.
+
+---
+
 ---
 
 ## Q.7c Create package mypack, import it and use its class
@@ -361,6 +514,20 @@ Write the package line and the folder name first. 6 marks in 6 minutes.
 
 ---
 
+### Program
+Program: `programs/Q24/mypack` with `programs/Q24/UseMyPack.java`
+
+### Output
+```
+USN: 101, Name: Ravi
+USN: 102, Name: Anu
+```
+
+### Conclusion
+Package line plus folder.
+
+---
+
 ---
 
 ## Q.7a Define package, access protection, importing, and related terms
@@ -403,6 +570,23 @@ class Demo {
 
 ### Exam tip
 Write the package line and the four access levels first. 8 marks in 7 minutes.
+
+---
+
+### Program
+Program: `programs/Q25/PackageTerms.java`
+
+### Output
+```
+inside Demo: 1 2 3 4
+same package: b = 2
+same package: c = 3
+same package: d = 4
+Scanner sum = 30
+```
+
+### Conclusion
+Packages group and protect classes.
 
 ---
 

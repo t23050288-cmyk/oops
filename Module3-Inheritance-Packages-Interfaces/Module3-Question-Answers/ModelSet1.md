@@ -47,6 +47,21 @@ Draw the three boxes A, B, C first, then write the code. 8 marks in 8 minutes.
 
 ---
 
+### Program
+Program: `programs/Q3/MultilevelInheritance.java`
+
+### Output
+```
+Name: Ravi, Age: 21
+USN: 101
+Specialisation: Java
+```
+
+### Conclusion
+The last class gets every level.
+
+---
+
 ---
 
 ## Q.5c Explain method overriding with syntax
@@ -88,6 +103,22 @@ new Dog().sound();      // the Dog version runs
 
 ### Exam tip
 Write the five rules in one line each, then the small example. 8 marks in 7 minutes.
+
+---
+
+### Program
+Program: `programs/Q7/OverridingDemo.java`
+
+### Output
+```
+Animal makes a sound
+Dog barks
+Cat meows
+Animal makes a sound
+```
+
+### Conclusion
+The child body replaces the parent body.
 
 ---
 
@@ -136,6 +167,23 @@ Draw one child with two arrows above it, then the code. 8 marks in 7 minutes.
 
 ---
 
+### Program
+Program: `programs/Q19/MultipleInheritance.java`
+
+### Output
+```
+Child follows father's habits
+Child learns mother's cooking
+Child follows father's habits
+m1() implemented
+m2() implemented
+```
+
+### Conclusion
+Many promises, no diamond problem.
+
+---
+
 ---
 
 ## Q.6a Write a program to illustrate single level inheritance
@@ -176,6 +224,22 @@ System.out.println(c.brand);     // own field
 
 ### Exam tip
 Write the two class lines first, then the main lines. 6 marks in 7 minutes.
+
+---
+
+### Program
+Program: `programs/Q2/SingleInheritance.java`
+
+### Output
+```
+Vehicle speed = 60 km/h
+Brand = Toyota
+Inherited speed = 60
+Car IS-A Vehicle = true
+```
+
+### Conclusion
+One child reuses one parent.
 
 ---
 
@@ -224,6 +288,24 @@ Write both uses in the first two lines, then the example. 8 marks in 7 minutes.
 
 ---
 
+### Program
+Program: `programs/Q5/SuperDemo.java`
+
+### Output
+```
+Vehicle constructor runs
+Car constructor runs
+Car maxSpeed    = 150
+Vehicle maxSpeed = 200
+Vehicle starts with a key
+Car starts with a button
+```
+
+### Conclusion
+Two uses, one keyword.
+
+---
+
 ---
 
 ## Q.6c Explain abstract class and abstract method with example
@@ -266,6 +348,20 @@ System.out.println(s.area());
 
 ### Exam tip
 Write the two abstract rules first, then the small shape code. 8 marks in 7 minutes.
+
+---
+
+### Program
+Program: `programs/Q13/AbstractDemo.java`
+
+### Output
+```
+Area = 28.27
+Area = 20.00
+```
+
+### Conclusion
+Children must fill the gaps.
 
 ---
 
@@ -314,6 +410,22 @@ Write the folder name and the package line first, then the import. 8 marks in 7 
 
 ---
 
+### Program
+Program: `programs/Q23/pack` with `programs/Q23/UsePack.java` and `programs/Q23/UseQualified.java`
+
+### Output
+```
+Sum : 25
+Difference : 5
+Sum : 12
+Difference : 5
+```
+
+### Conclusion
+Folder plus package line.
+
+---
+
 ---
 
 ## Q.8a Explain mechanism to create and import a package with code
@@ -356,6 +468,22 @@ class UsePack { void use() { new Addition().sum(); } }
 
 ### Exam tip
 Write the folder name and the package line first, then the import. 8 marks in 7 minutes.
+
+---
+
+### Program
+Program: `programs/Q23/pack` with `programs/Q23/UsePack.java` and `programs/Q23/UseQualified.java`
+
+### Output
+```
+Sum : 25
+Difference : 5
+Sum : 12
+Difference : 5
+```
+
+### Conclusion
+Folder plus package line.
 
 ---
 

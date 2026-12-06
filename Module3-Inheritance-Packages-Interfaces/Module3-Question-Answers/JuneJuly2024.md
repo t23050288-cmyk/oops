@@ -48,6 +48,24 @@ Write both uses in the first two lines, then the example. 8 marks in 7 minutes.
 
 ---
 
+### Program
+Program: `programs/Q5/SuperDemo.java`
+
+### Output
+```
+Vehicle constructor runs
+Car constructor runs
+Car maxSpeed    = 150
+Vehicle maxSpeed = 200
+Vehicle starts with a key
+Car starts with a button
+```
+
+### Conclusion
+Two uses, one keyword.
+
+---
+
 ---
 
 ## Q.5b Explain method overriding with syntax
@@ -89,6 +107,22 @@ new Dog().sound();      // the Dog version runs
 
 ### Exam tip
 Write the five rules in one line each, then the small example. 8 marks in 7 minutes.
+
+---
+
+### Program
+Program: `programs/Q7/OverridingDemo.java`
+
+### Output
+```
+Animal makes a sound
+Dog barks
+Cat meows
+Animal makes a sound
+```
+
+### Conclusion
+The child body replaces the parent body.
 
 ---
 
@@ -137,6 +171,30 @@ Write the parent class first, then one child, then the loop. 10 marks in 10 minu
 
 ---
 
+### Program
+Program: `programs/Q14/ShapePolymorphism.java`
+
+### Output
+```
+CIRCLE  : DRAW, radius 7.0
+CIRCLE  : ERASE, radius 7.0
+AREA    = 153.86
+
+TRIANGLE: DRAW, base 4.0 height 6.0
+TRIANGLE: ERASE, base 4.0 height 6.0
+AREA    = 12.0
+
+SQUARE  : DRAW, side 5.0
+SQUARE  : ERASE, side 5.0
+AREA    = 25.0
+
+```
+
+### Conclusion
+One parent type, many shapes.
+
+---
+
 ---
 
 ## Q.6a Explain the order of constructor execution in a multilevel class hierarchy
@@ -180,6 +238,23 @@ Write the order A, B, C as a diagram first, then the code. 6 marks in 6 minutes.
 
 ---
 
+### Program
+Program: `programs/Q6/ConstructorOrder.java`
+
+### Output
+```
+Creating object of C
+A(String) constructor: called from B
+B() constructor
+C() constructor
+Object of C ready
+```
+
+### Conclusion
+Parents finish before children.
+
+---
+
 ---
 
 ## Q.6b Explain dynamic method dispatch with an example
@@ -220,6 +295,22 @@ for (Shape s : all) s.draw();      // shape, then circle
 
 ### Exam tip
 Write the two lines of dispatch first, then the loop. 8 marks in 7 minutes.
+
+---
+
+### Program
+Program: `programs/Q11/DynamicDispatch.java`
+
+### Output
+```
+Drawing a general shape
+Drawing a circle
+Drawing a rectangle
+Drawing a triangle
+```
+
+### Conclusion
+One call, many behaviours.
 
 ---
 
@@ -268,6 +359,20 @@ Write the two method names first, then the Rectangle class. 6 marks in 6 minutes
 
 ---
 
+### Program
+Program: `programs/Q21/ResizableRectangle.java`
+
+### Output
+```
+Width = 10, Height = 5, Area = 50
+Width = 20, Height = 8, Area = 160
+```
+
+### Conclusion
+Two methods, one object.
+
+---
+
 ---
 
 ## Q.7a Explain four categories of visibility for class members based on packages
@@ -310,6 +415,56 @@ public class Protection {
 
 ### Exam tip
 Draw the four row access table first, then one line each. 8 marks in 7 minutes.
+
+---
+
+### Program
+Program: `programs/Q22/pkg1` and `programs/Q22/pkg2`
+
+### Output
+Run of `pkg1`:
+```
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+same package, derived class
+n      = 1
+n_prot = 3
+n_publ = 4
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+same package, non subclass
+n      = 1
+n_prot = 3
+n_publ = 4
+```
+
+Run of `pkg2`:
+```
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+other package, derived class
+n_prot = 3
+n_publ = 4
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+other package, non subclass
+n_publ = 4
+```
+
+### Conclusion
+Packages decide visibility.
 
 ---
 

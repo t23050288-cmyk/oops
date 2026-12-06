@@ -45,6 +45,52 @@ Write the generics reason first, then three helper methods. 5 minutes for 6 mark
 
 ---
 
+### Program (programs/Q10/TypeWrapperUseDemo.java)
+
+```java
+public class TypeWrapperUseDemo {
+    public static void main(String[] args) {
+        int n = Integer.parseInt("123");
+        double d = Double.parseDouble("4.75");
+
+        System.out.println("parseInt      : " + n);
+        System.out.println("parseDouble   : " + d);
+        System.out.println("10 in binary  : " + Integer.toBinaryString(10));
+        System.out.println("255 in hex    : " + Integer.toHexString(255));
+
+        Character c = Character.valueOf('a');
+        System.out.println("isDigit('7')  : " + Character.isDigit('7'));
+        System.out.println("isLetter('a') : " + Character.isLetter(c));
+        System.out.println("toUpperCase   : " + Character.toUpperCase(c));
+
+        System.out.println("parseBoolean  : " + Boolean.parseBoolean("true"));
+        System.out.println("Integer MAX   : " + Integer.MAX_VALUE);
+    }
+}
+```
+
+**Output:**
+```
+parseInt      : 123
+parseDouble   : 4.75
+10 in binary  : 1010
+255 in hex    : ff
+isDigit('7')  : true
+isLetter('a') : true
+toUpperCase   : A
+parseBoolean  : true
+Integer MAX   : 2147483647
+```
+
+**Conclusion:**
+
+Type wrappers turn simple values into objects.
+They also give ready made conversion and testing methods.
+
+Source: *JuneJuly2024, Q.9(c) - 6 marks*.
+
+---
+
 ---
 
 ## Q.10(c) Explain the concept of autoboxing/unboxing in expressions and methods.
@@ -84,6 +130,51 @@ System.out.println(box(25) + 5);
 
 ### Exam tip
 Write one method that takes a wrapper, one that returns it. 5 minutes for 6 marks.
+
+---
+
+### Program (programs/Q15/AutoboxExpressionsMethods.java)
+
+```java
+public class AutoboxExpressionsMethods {
+    static int square(Integer v) {
+        return v * v;
+    }
+
+    static Integer makeBox(int v) {
+        return v;
+    }
+
+    public static void main(String[] args) {
+        Integer iOb = 7;
+
+        System.out.println("square(7)   : " + square(iOb));
+        Integer boxed = makeBox(25);
+        System.out.println("makeBox(25) : " + boxed);
+
+        int plain = boxed + 5;
+        System.out.println("boxed + 5   : " + plain);
+
+        Double dOb = 2.5;
+        System.out.println("dOb * 4     : " + (dOb * 4));
+    }
+}
+```
+
+**Output:**
+```
+square(7)   : 49
+makeBox(25) : 25
+boxed + 5   : 30
+dOb * 4     : 10.0
+```
+
+**Conclusion:**
+
+Auto-boxing and auto-unboxing let simple values and wrappers mix freely.
+The compiler inserts every conversion for you.
+
+Source: *JuneJuly2024, Q.10(c) - 6 marks*.
 
 ---
 

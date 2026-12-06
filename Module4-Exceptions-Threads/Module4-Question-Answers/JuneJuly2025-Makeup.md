@@ -92,6 +92,42 @@ Write the block order first, then the throws line. 5 minutes.
 
 # Part B: Nested try, throw and throws, finally
 
+### Program (`programs/Q07/ThrowsClauseDemo.java`)
+```java
+public class ThrowsClauseDemo {
+    static int divide(int a, int b) throws ArithmeticException {
+        if (b == 0)
+            throw new ArithmeticException("denominator is zero");
+        return a / b;
+    }
+    public static void main(String[] args) {
+        try {
+            System.out.println("10 / 2 = " + divide(10, 2));
+            System.out.println("10 / 0 = " + divide(10, 0));
+        } catch (ArithmeticException e) {
+            System.out.println("Caught in main: " + e.getMessage());
+        }
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+10 / 2 = 5
+Caught in main: denominator is zero
+main ends
+```
+
+
+### Conclusion
+The block handles the error where it happens. The throws clause tells the caller
+what may come.
+
+---
+
+# Part B: Nested try, throw and throws, finally
+
 ---
 
 ## Q.8(c) Develop a Java program to raise a custom exception for division by zero using try, catch, throw and finally.
@@ -138,6 +174,51 @@ Write the five step flow first, then the try-catch-finally. 8 minutes.
 
 # Part E: Chained Exceptions
 
+### Program (`programs/Q21/DivisionCustomDemo.java`)
+```java
+class DivideByZeroException extends Exception {
+    DivideByZeroException(String msg) {
+        super(msg);
+    }
+}
+public class DivisionCustomDemo {
+    static int divide(int a, int b) throws DivideByZeroException {
+        if (b == 0)
+            throw new DivideByZeroException("Cannot divide " + a + " by zero");
+        return a / b;
+    }
+    public static void main(String[] args) {
+        int[][] pairs = {{20, 4}, {20, 0}};
+        for (int[] p : pairs) {
+            try {
+                System.out.println("answer = " + divide(p[0], p[1]));
+            } catch (DivideByZeroException e) {
+                System.out.println("Caught: " + e.getMessage());
+            } finally {
+                System.out.println("finally: attempt finished");
+            }
+        }
+    }
+}
+```
+
+**Output:**
+```
+answer = 5
+finally: attempt finished
+Caught: Cannot divide 20 by zero
+finally: attempt finished
+```
+
+
+### Conclusion
+try, catch, throw, throws and finally all sit in one small program. The finally
+line runs on both paths.
+
+---
+
+# Part E: Chained Exceptions
+
 ---
 
 ## Q.9(b) Explain the different methods of creating threads in Java.
@@ -158,9 +239,9 @@ Like several doors that open into the same room.
 3. **Anonymous** = a class with no name, written inside `new Thread()`.
 4. **Anonymous form** = `new Thread() { public void run() { } }.start();`
 5. **Lambda** = `new Thread(() -> work()).start();`
-5. **Executor** = `Executors.newFixedThreadPool(3)` then `submit(task)`.
-6. **Reuse** = an executor (a pool manager) reuses threads.
-7. **Same core** = `run()` holds the code, `start()` launches it.
+6. **Executor** = `Executors.newFixedThreadPool(3)` then `submit(task)`.
+7. **Reuse** = an executor (a pool manager) reuses threads.
+8. **Same core** = `run()` holds the code, `start()` launches it.
 
 ### Syntax
 ```java
@@ -267,6 +348,56 @@ class Task implements Runnable {
 
 ### Exam tip
 Write the Runnable class first, then the Thread wrap. 8 minutes.
+
+---
+
+# Part H: Thread Methods, isAlive(), join() and Priorities
+
+### Program (`programs/Q36/RunnableSleep.java`)
+```java
+class Task implements Runnable {
+    String name;
+    Task(String name) { this.name = name; }
+    public void run() {
+        for (int i = 1; i <= 2; i++) {
+            System.out.println(name + " step " + i);
+            try {
+                Thread.sleep(500);          // suspend 500 ms
+            } catch (InterruptedException e) {
+                System.out.println(name + " interrupted");
+            }
+        }
+        System.out.println(name + " completed");
+    }
+}
+public class RunnableSleep {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread(new Task("Task-1"));
+        Thread t2 = new Thread(new Task("Task-2"));
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println("main ends");
+    }
+}
+```
+
+**Output:**
+```
+Task-2 step 1
+Task-1 step 1
+Task-2 step 2
+Task-1 step 2
+Task-1 completed
+Task-2 completed
+main ends
+```
+
+
+### Conclusion
+Runnable, `new Thread(task)`, `start()` and `sleep(500)` give two threads. They
+pause and resume on their own.
 
 ---
 

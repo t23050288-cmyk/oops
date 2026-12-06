@@ -47,6 +47,30 @@ Write the word inheritance, then the five shapes as a small tree. 6 marks in 6 m
 
 ---
 
+### Program
+Program: `programs/Q1/InheritanceTypes.java`
+
+### Output
+```
+-- single level --
+Animal eats food
+Dog barks
+-- multilevel --
+Animal eats food
+Dog barks
+Puppy weeps
+-- hierarchical --
+Animal eats food
+Cat meows
+-- hybrid (classes + interfaces) --
+Duck swims
+Duck flies
+```
+
+### Conclusion
+The child reuses the parent code.
+
+---
 ## Q2. Write a program to illustrate single level inheritance [Dec2025-Jan2026 Q.6a; ModelSet1 Q.6a]
 
 *Single level.*
@@ -88,6 +112,21 @@ Write the two class lines first, then the main lines. 6 marks in 7 minutes.
 
 ---
 
+### Program
+Program: `programs/Q2/SingleInheritance.java`
+
+### Output
+```
+Vehicle speed = 60 km/h
+Brand = Toyota
+Inherited speed = 60
+Car IS-A Vehicle = true
+```
+
+### Conclusion
+One child reuses one parent.
+
+---
 ## Q3. Write a program to illustrate multilevel inheritance with three levels [Dec2025-Jan2026 Q.5a; ModelSet1 Q.5a]
 
 *Multilevel.*
@@ -130,6 +169,20 @@ Draw the three boxes A, B, C first, then write the code. 8 marks in 8 minutes.
 
 ---
 
+### Program
+Program: `programs/Q3/MultilevelInheritance.java`
+
+### Output
+```
+Name: Ravi, Age: 21
+USN: 101
+Specialisation: Java
+```
+
+### Conclusion
+The last class gets every level.
+
+---
 ## Q4. Explain the use of super with example, and dynamic method dispatch [Dec2023-Jan2024 Q.5a]
 
 *super and dispatch.*
@@ -173,6 +226,23 @@ Write the two uses of super first, then the dispatch line. 10 marks in 8 minutes
 
 ---
 
+### Program
+Program: `programs/Q4/SuperAndDispatch.java`
+
+### Output
+```
+Mobile: 9 inch display
+Samsung object created
+Mobile: 9 inch display
+Samsung: 7 inch display
+Parent field through super: 9 inch display
+Apple: 7.5 inch display
+```
+
+### Conclusion
+The object picks the method.
+
+---
 ## Q5. Explain the role/importance of super keyword (two uses) [JuneJuly2024 Q.5a; Dec2025-Jan2026 Q.6b; ModelSet1 Q.6b; BCS306A11 Q.5a]
 
 *super.*
@@ -216,6 +286,23 @@ Write both uses in the first two lines, then the example. 8 marks in 7 minutes.
 
 ---
 
+### Program
+Program: `programs/Q5/SuperDemo.java`
+
+### Output
+```
+Vehicle constructor runs
+Car constructor runs
+Car maxSpeed    = 150
+Vehicle maxSpeed = 200
+Vehicle starts with a key
+Car starts with a button
+```
+
+### Conclusion
+Two uses, one keyword.
+
+---
 ## Q6. Explain the order of constructor execution in a multilevel class hierarchy [JuneJuly2024 Q.6a]
 
 *Constructor order.*
@@ -257,6 +344,22 @@ Write the order A, B, C as a diagram first, then the code. 6 marks in 6 minutes.
 
 ---
 
+### Program
+Program: `programs/Q6/ConstructorOrder.java`
+
+### Output
+```
+Creating object of C
+A(String) constructor: called from B
+B() constructor
+C() constructor
+Object of C ready
+```
+
+### Conclusion
+Parents finish before children.
+
+---
 ## Q7. Explain method overriding with syntax [JuneJuly2024 Q.5b; ModelSet1 Q.5c; BCS306A11 Q.6c]
 
 *Overriding.*
@@ -299,6 +402,21 @@ Write the five rules in one line each, then the small example. 8 marks in 7 minu
 
 ---
 
+### Program
+Program: `programs/Q7/OverridingDemo.java`
+
+### Output
+```
+Animal makes a sound
+Dog barks
+Cat meows
+Animal makes a sound
+```
+
+### Conclusion
+The child body replaces the parent body.
+
+---
 ## Q8. Explain method overriding and how to prevent it [JuneJuly2025 Q.6a]
 
 *Overriding and final.*
@@ -342,6 +460,19 @@ Write the word final and its three targets first. 8 marks in 6 minutes.
 
 ---
 
+### Program
+Program: `programs/Q8/OverridingAndFinal.java`
+
+### Output
+```
+display() of Child, overridden
+final show() of Parent
+```
+
+### Conclusion
+`final` blocks the override.
+
+---
 ## Q9. Differentiate method overloading and method overriding [Dec2023-Jan2024 Q.6a; Dec2024-Jan2025 Q.5b; Dec2025-Jan2026 Q.6c]
 
 *Overloading and overriding.*
@@ -385,6 +516,22 @@ Draw a two column table first, then the small example. 8 marks in 7 minutes.
 
 ---
 
+### Program
+Program: `programs/Q9/OverloadOverride.java`
+
+### Output
+```
+add(2,3)       = 5
+add(2.5,3.5)   = 6.0
+add(1,2,3)     = 6
+Circle area    = 12.56
+Square area    = 9.0
+```
+
+### Conclusion
+Same name, different rules.
+
+---
 ## Q10. Explain the use of final with inheritance [BCS306A11 Q.5c; JuneJuly2025-Makeup Q.5b; Dec2024-Jan2025 Q.6b]
 
 *final.*
@@ -428,6 +575,20 @@ Write the three targets of final first, then the example. 8 marks in 6 minutes.
 
 ---
 
+### Program
+Program: `programs/Q10/FinalDemo.java`
+
+### Output
+```
+Rate = 6.5 %
+Follow the bank rules
+Object of a final class
+```
+
+### Conclusion
+`final` blocks changes.
+
+---
 ## Q11. Explain dynamic method dispatch with an example [JuneJuly2024 Q.6b; Dec2025-Jan2026 Q.5c; BCS306A11 Q.5b]
 
 *Dispatch.*
@@ -469,6 +630,21 @@ Write the two lines of dispatch first, then the loop. 8 marks in 7 minutes.
 
 ---
 
+### Program
+Program: `programs/Q11/DynamicDispatch.java`
+
+### Output
+```
+Drawing a general shape
+Drawing a circle
+Drawing a rectangle
+Drawing a triangle
+```
+
+### Conclusion
+One call, many behaviours.
+
+---
 ## Q12. Define overriding, dynamic method dispatch, abstract class and uses of super [JuneJuly2025-Makeup Q.5a]
 
 *Four terms.*
@@ -510,6 +686,21 @@ Write the four terms as four headings, one line each. 10 marks in 8 minutes.
 
 ---
 
+### Program
+Program: `programs/Q12/DefineTerms.java`
+
+### Output
+```
+Name: Tommy
+Tommy barks
+Name: Kitty
+Kitty meows
+```
+
+### Conclusion
+Four terms, one design.
+
+---
 ## Q13. Explain abstract class and abstract method with example [ModelSet1 Q.6c]
 
 *Abstract.*
@@ -553,6 +744,19 @@ Write the two abstract rules first, then the small shape code. 8 marks in 7 minu
 
 ---
 
+### Program
+Program: `programs/Q13/AbstractDemo.java`
+
+### Output
+```
+Area = 28.27
+Area = 20.00
+```
+
+### Conclusion
+Children must fill the gaps.
+
+---
 ## Q14. SHAPE / CIRCLE / TRIANGLE / SQUARE program using inheritance and polymorphism [Dec2023-Jan2024 Q.6c; JuneJuly2024 Q.5c; JuneJuly2025 Q.5b; JuneJuly2025-Makeup Q.5c]
 
 *SHAPE.*
@@ -596,6 +800,29 @@ Write the parent class first, then one child, then the loop. 10 marks in 10 minu
 
 ---
 
+### Program
+Program: `programs/Q14/ShapePolymorphism.java`
+
+### Output
+```
+CIRCLE  : DRAW, radius 7.0
+CIRCLE  : ERASE, radius 7.0
+AREA    = 153.86
+
+TRIANGLE: DRAW, base 4.0 height 6.0
+TRIANGLE: ERASE, base 4.0 height 6.0
+AREA    = 12.0
+
+SQUARE  : DRAW, side 5.0
+SQUARE  : ERASE, side 5.0
+AREA    = 25.0
+
+```
+
+### Conclusion
+One parent type, many shapes.
+
+---
 ## Q15. Analyze an interface in Java and list out its scope, illustrate [Dec2024-Jan2025 Q.6a]
 
 *Interface.*
@@ -639,6 +866,20 @@ Write the five allowed members first, then the constant rule. 8 marks in 7 minut
 
 ---
 
+### Program
+Program: `programs/Q15/InterfaceImportance.java`
+
+### Output
+```
+Area = 153.94, Perimeter = 43.98
+Area = 24.00, Perimeter = 20.00
+PI from interface = 3.14159
+```
+
+### Conclusion
+One promise, many classes.
+
+---
 ## Q16. What is an interface? Give general form and implementation example [BCS306A11 Q.6a; JuneJuly2025-Makeup Q.6b; JuneJuly2025 Q.6b]
 
 *Interface.*
@@ -682,6 +923,22 @@ Write the general form first, then the two line example. 8 marks in 7 minutes.
 
 ---
 
+### Program
+Program: `programs/Q16/InterfaceBasic.java`
+
+### Output
+```
+Car starts
+Car stops
+Bike starts with kick
+Bike stops
+WHEELS = 4
+```
+
+### Conclusion
+A promise with public bodies.
+
+---
 ## Q17. Interface reference, variables, nested interface, multiple inheritance definitions [JuneJuly2025-Makeup Q.6a]
 
 *Three terms.*
@@ -725,6 +982,22 @@ Write the four terms as four short blocks, then the example. 8 marks in 8 minute
 
 ---
 
+### Program
+Program: `programs/Q17/InterfaceTerms.java`
+
+### Output
+```
+print() called, copies = 2
+print() called, copies = 2
+show() called
+innerShow() of nested interface
+COPIES = 2
+```
+
+### Conclusion
+References, constants, nesting, many parents.
+
+---
 ## Q18. Define interface. Explain nested interface with program [Dec2025-Jan2026 Q.5b; BCS306A11 Q.6b]
 
 *Nested.*
@@ -767,6 +1040,20 @@ Write the outer class with the inner interface first. 6 marks in 6 minutes.
 
 ---
 
+### Program
+Program: `programs/Q18/NestedInterface.java`
+
+### Output
+```
+show() of Test.Yes
+outerShow() of Outer
+innerShow() of Outer.Inner
+```
+
+### Conclusion
+Inner promises stay grouped.
+
+---
 ## Q19. Illustrate multiple inheritance through interfaces [ModelSet1 Q.5b]
 
 *Many parents.*
@@ -810,6 +1097,22 @@ Draw one child with two arrows above it, then the code. 8 marks in 7 minutes.
 
 ---
 
+### Program
+Program: `programs/Q19/MultipleInheritance.java`
+
+### Output
+```
+Child follows father's habits
+Child learns mother's cooking
+Child follows father's habits
+m1() implemented
+m2() implemented
+```
+
+### Conclusion
+Many promises, no diamond problem.
+
+---
 ## Q20. Resizable interface with resize(int radius) implemented by Circle [Dec2023-Jan2024 Q.5b]
 
 *Resizable.*
@@ -853,6 +1156,21 @@ Write the interface line first, then the Circle class. 6 marks in 6 minutes.
 
 ---
 
+### Program
+Program: `programs/Q20/ResizableCircle.java`
+
+### Output
+```
+Area before resize = 78.5
+Old radius = 5
+New radius = 8
+Area after resize  = 200.96
+```
+
+### Conclusion
+The interface fixes the method name.
+
+---
 ## Q21. Resizable interface with resizeWidth/resizeHeight implemented by Rectangle [JuneJuly2024 Q.6c; JuneJuly2025-Makeup Q.6c]
 
 *Two methods.*
@@ -896,6 +1214,19 @@ Write the two method names first, then the Rectangle class. 6 marks in 6 minutes
 
 ---
 
+### Program
+Program: `programs/Q21/ResizableRectangle.java`
+
+### Output
+```
+Width = 10, Height = 5, Area = 50
+Width = 20, Height = 8, Area = 160
+```
+
+### Conclusion
+Two methods, one object.
+
+---
 ## Q22. Explain four categories of visibility for class members based on packages [JuneJuly2024 Q.7a; JuneJuly2025 Q.8b(ii); JuneJuly2025-Makeup Q.7b]
 
 *Four levels.*
@@ -939,6 +1270,55 @@ Draw the four row access table first, then one line each. 8 marks in 7 minutes.
 
 ---
 
+### Program
+Program: `programs/Q22/pkg1` and `programs/Q22/pkg2`
+
+### Output
+Run of `pkg1`:
+```
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+same package, derived class
+n      = 1
+n_prot = 3
+n_publ = 4
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+same package, non subclass
+n      = 1
+n_prot = 3
+n_publ = 4
+```
+
+Run of `pkg2`:
+```
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+other package, derived class
+n_prot = 3
+n_publ = 4
+base constructor of pkg1.Protection
+n      = 1
+n_priv = 2
+n_prot = 3
+n_publ = 4
+other package, non subclass
+n_publ = 4
+```
+
+### Conclusion
+Packages decide visibility.
+
+---
 ## Q23. Explain mechanism to create and import a package with code [JuneJuly2025 Q.7a; ModelSet1 Q.7a; BCS306A11 Q.7a; Dec2025-Jan2026 Q.7a and Q.8a; ModelSet1 Q.8a]
 
 *Packages.*
@@ -982,6 +1362,21 @@ Write the folder name and the package line first, then the import. 8 marks in 7 
 
 ---
 
+### Program
+Program: `programs/Q23/pack` with `programs/Q23/UsePack.java` and `programs/Q23/UseQualified.java`
+
+### Output
+```
+Sum : 25
+Difference : 5
+Sum : 12
+Difference : 5
+```
+
+### Conclusion
+Folder plus package line.
+
+---
 ## Q24. Create package mypack, import it and use its class [JuneJuly2025-Makeup Q.7c]
 
 *mypack.*
@@ -1025,6 +1420,19 @@ Write the package line and the folder name first. 6 marks in 6 minutes.
 
 ---
 
+### Program
+Program: `programs/Q24/mypack` with `programs/Q24/UseMyPack.java`
+
+### Output
+```
+USN: 101, Name: Ravi
+USN: 102, Name: Anu
+```
+
+### Conclusion
+Package line plus folder.
+
+---
 ## Q25. Define package, access protection, importing, and related terms [JuneJuly2025-Makeup Q.7a]
 
 *Package terms.*
@@ -1065,5 +1473,22 @@ class Demo {
 
 ### Exam tip
 Write the package line and the four access levels first. 8 marks in 7 minutes.
+
+---
+
+### Program
+Program: `programs/Q25/PackageTerms.java`
+
+### Output
+```
+inside Demo: 1 2 3 4
+same package: b = 2
+same package: c = 3
+same package: d = 4
+Scanner sum = 30
+```
+
+### Conclusion
+Packages group and protect classes.
 
 ---

@@ -46,6 +46,86 @@ Write part (i) definition and two keywords, then part (ii). 10 minutes for 10 ma
 
 ---
 
+### Program (programs/Q2/EnumBasicDemo.java)
+
+```java
+enum Day { MON, TUE, WED, THU, FRI, SAT, SUN }
+
+public class EnumBasicDemo {
+    public static void main(String[] args) {
+        Day d = Day.WED;
+        System.out.println("constant   : " + d);
+        System.out.println("name()     : " + d.name());
+        System.out.println("ordinal()  : " + d.ordinal());
+        System.out.println("class      : " + d.getClass().getName());
+        System.out.println("superclass : " + d.getClass().getSuperclass().getName());
+
+        switch (d) {
+            case SAT:
+            case SUN:
+                System.out.println("It is a weekend");
+                break;
+            default:
+                System.out.println("It is a working day");
+        }
+    }
+}
+```
+
+**Output:**
+```
+constant   : WED
+name()     : WED
+ordinal()  : 2
+class      : Day
+superclass : java.lang.Enum
+It is a working day
+```
+
+The output shows three useful facts. `name()` gives the same text as the
+constant. The ordinal of `WED` is 2, so counting starts at 0.
+The parent of `Day` is `java.lang.Enum`, so an enum is a real class.
+
+### Program (programs/Q2/WrapperBasicsDemo.java)
+
+```java
+public class WrapperBasicsDemo {
+    public static void main(String[] args) {
+        Integer iOb = Integer.valueOf(50);
+        int i = iOb.intValue();
+        System.out.println("wrapper object : " + iOb + " of class " + iOb.getClass().getName());
+        System.out.println("primitive int  : " + i);
+
+        Double dOb = Double.valueOf(2.5);
+        System.out.println("double value   : " + dOb.doubleValue());
+
+        Character cOb = Character.valueOf('R');
+        System.out.println("char value     : " + cOb.charValue());
+
+        Boolean bOb = Boolean.valueOf(false);
+        System.out.println("boolean value  : " + bOb.booleanValue());
+    }
+}
+```
+
+**Output:**
+```
+wrapper object : 50 of class java.lang.Integer
+primitive int  : 50
+double value   : 2.5
+char value     : R
+boolean value  : false
+```
+
+**Conclusion:**
+
+An enum gives a fixed list of constants.
+A type wrapper gives a simple value an object form, so generics can use it.
+
+Source: *JuneJuly2025, Q.9(b) - 10 marks*.
+
+---
+
 ---
 
 ## Q.10(b) What is Autoboxing? Write a Java Program that demonstrates autoboxing/unboxing occurs inside expressions.
@@ -86,6 +166,53 @@ System.out.println(sum + " " + plain + " " + big);
 
 ### Exam tip
 Write the definition and the three step rule first. 8 minutes for 10 marks.
+
+---
+
+### Program (programs/Q16/AutoboxInsideExpressions.java)
+
+```java
+public class AutoboxInsideExpressions {
+    public static void main(String[] args) {
+        Integer a = 10, b = 3;
+
+        Integer sum = a + b;
+        Integer diff = a - b;
+        Integer prod = a * b;
+
+        System.out.println("sum  = " + sum);
+        System.out.println("diff = " + diff);
+        System.out.println("prod = " + prod);
+
+        Boolean big = (a > b);
+        System.out.println("a > b is " + big);
+
+        Character ch = 'A';
+        char next = (char) (ch + 1);
+        System.out.println("ch = " + ch + ", next = " + next);
+
+        int total = sum + prod + diff;
+        System.out.println("total = " + total);
+    }
+}
+```
+
+**Output:**
+```
+sum  = 13
+diff = 7
+prod = 30
+a > b is true
+ch = A, next = B
+total = 50
+```
+
+**Conclusion:**
+
+Autoboxing is the automatic value to wrapper conversion.
+Inside an expression it lets wrappers join ordinary arithmetic.
+
+Source: *JuneJuly2025, Q.10(b) - 10 marks*.
 
 ---
 

@@ -81,6 +81,53 @@ Write the definition and four keywords first, then the example. 8 minutes for 10
 
 ---
 
+### Program (programs/Q1/EnumDemo.java)
+
+```java
+enum Apple { A, B, C, D, E }
+
+public class EnumDemo {
+    public static void main(String[] args) {
+        System.out.println("Here are all Apple constants:");
+        for (Apple a : Apple.values()) {
+            System.out.println(a + " has ordinal " + a.ordinal());
+        }
+        System.out.println("Total constants = " + Apple.values().length);
+
+        Apple ap = Apple.valueOf("C");
+        System.out.println("valueOf(\"C\") gives " + ap);
+
+        try {
+            ap = Apple.valueOf("Winesap");
+            System.out.println(ap);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+    }
+}
+```
+
+**Output:**
+```
+Here are all Apple constants:
+A has ordinal 0
+B has ordinal 1
+C has ordinal 2
+D has ordinal 3
+E has ordinal 4
+Total constants = 5
+valueOf("C") gives C
+Exception: No enum constant Apple.Winesap
+```
+
+**Conclusion:**
+
+An enum is a fixed list of constants. `values()` walks the whole list.
+`valueOf()` turns a name into a constant.
+
+Source: *Dec2024-Jan2025, Q.10(a) - 10 marks*.
+
+---
 ## Q2. Explain the followings: (i) Enumeration (ii) Type wrappers
 
 ### Definition
@@ -122,6 +169,85 @@ Write part (i) definition and two keywords, then part (ii). 10 minutes for 10 ma
 
 ---
 
+### Program (programs/Q2/EnumBasicDemo.java)
+
+```java
+enum Day { MON, TUE, WED, THU, FRI, SAT, SUN }
+
+public class EnumBasicDemo {
+    public static void main(String[] args) {
+        Day d = Day.WED;
+        System.out.println("constant   : " + d);
+        System.out.println("name()     : " + d.name());
+        System.out.println("ordinal()  : " + d.ordinal());
+        System.out.println("class      : " + d.getClass().getName());
+        System.out.println("superclass : " + d.getClass().getSuperclass().getName());
+
+        switch (d) {
+            case SAT:
+            case SUN:
+                System.out.println("It is a weekend");
+                break;
+            default:
+                System.out.println("It is a working day");
+        }
+    }
+}
+```
+
+**Output:**
+```
+constant   : WED
+name()     : WED
+ordinal()  : 2
+class      : Day
+superclass : java.lang.Enum
+It is a working day
+```
+
+The output shows three useful facts. `name()` gives the same text as the
+constant. The ordinal of `WED` is 2, so counting starts at 0.
+The parent of `Day` is `java.lang.Enum`, so an enum is a real class.
+
+### Program (programs/Q2/WrapperBasicsDemo.java)
+
+```java
+public class WrapperBasicsDemo {
+    public static void main(String[] args) {
+        Integer iOb = Integer.valueOf(50);
+        int i = iOb.intValue();
+        System.out.println("wrapper object : " + iOb + " of class " + iOb.getClass().getName());
+        System.out.println("primitive int  : " + i);
+
+        Double dOb = Double.valueOf(2.5);
+        System.out.println("double value   : " + dOb.doubleValue());
+
+        Character cOb = Character.valueOf('R');
+        System.out.println("char value     : " + cOb.charValue());
+
+        Boolean bOb = Boolean.valueOf(false);
+        System.out.println("boolean value  : " + bOb.booleanValue());
+    }
+}
+```
+
+**Output:**
+```
+wrapper object : 50 of class java.lang.Integer
+primitive int  : 50
+double value   : 2.5
+char value     : R
+boolean value  : false
+```
+
+**Conclusion:**
+
+An enum gives a fixed list of constants.
+A type wrapper gives a simple value an object form, so generics can use it.
+
+Source: *JuneJuly2025, Q.9(b) - 10 marks*.
+
+---
 ## Q3. Define inter-thread communication, enumeration, type wrappers, auto-boxing and auto-unboxing in Java.
 
 ### Definition
@@ -163,6 +289,42 @@ Write five names with one line each, then the four line example. 6 minutes for 5
 
 ---
 
+### Program (programs/Q3/Module5TermsDemo.java)
+
+```java
+enum Color { RED, GREEN, BLUE }
+
+public class Module5TermsDemo {
+    public static void main(String[] args) {
+        Color c = Color.GREEN;
+        Integer iOb = Integer.valueOf(25);
+        Integer auto = 99;
+        int plain = auto;
+
+        System.out.println("enum constant      : " + c + " at position " + c.ordinal());
+        System.out.println("type wrapper       : " + iOb + " of class " + iOb.getClass().getSimpleName());
+        System.out.println("auto-boxed value   : " + auto);
+        System.out.println("auto-unboxed value : " + plain);
+    }
+}
+```
+
+**Output:**
+```
+enum constant      : GREEN at position 1
+type wrapper       : 25 of class Integer
+auto-boxed value   : 99
+auto-unboxed value : 99
+```
+
+**Conclusion:**
+
+An enum is a named constant object. A type wrapper is an object with a value inside.
+Auto-boxing and auto-unboxing move values between the two forms.
+
+Source: *JuneJuly2025-Makeup, Q.10(a) - 5 marks*.
+
+---
 ## Q4. Explain with syntax values( ) and values of ( ) methods in Java.
 
 ### Definition
@@ -203,6 +365,44 @@ Write the two signatures first, then the three line example. 5 minutes for 5 mar
 
 ---
 
+### Program (programs/Q4/ValuesValueOfDemo.java)
+
+```java
+enum Apple { A, B, C, D, E }
+
+public class ValuesValueOfDemo {
+    public static void main(String[] args) {
+        Apple[] all = Apple.values();
+        for (int i = 0; i < all.length; i++) {
+            System.out.println(i + " -> " + all[i]);
+        }
+
+        Apple ap = Apple.valueOf("D");
+        System.out.println("valueOf(\"D\") = " + ap);
+        System.out.println("same object as Apple.D ? " + (ap == Apple.D));
+    }
+}
+```
+
+**Output:**
+```
+0 -> A
+1 -> B
+2 -> C
+3 -> D
+4 -> E
+valueOf("D") = D
+same object as Apple.D ? true
+```
+
+**Conclusion:**
+
+`values()` gives the whole list in order.
+`valueOf()` turns a constant name back into the constant object.
+
+Source: *JuneJuly2025-Makeup, Q.10(b) - 5 marks*.
+
+---
 ## Q5. With suitable example, explain values( ) and valueOf( ) method in enumeration.
 
 ### Definition
@@ -243,6 +443,53 @@ Write the loop first, then `valueOf` with one output line. 5 minutes for 6 marks
 
 ---
 
+### Program (programs/Q5/EnumValueOfExample.java)
+
+```java
+enum Season {
+    SUMMER(45), RAINY(28), WINTER(18);
+
+    private int temp;
+
+    Season(int t) {
+        temp = t;
+    }
+
+    int getTemp() {
+        return temp;
+    }
+}
+
+public class EnumValueOfExample {
+    public static void main(String[] args) {
+        for (Season s : Season.values()) {
+            System.out.println(s + " average temperature " + s.getTemp());
+        }
+
+        Season s = Season.valueOf("RAINY");
+        System.out.println("valueOf(\"RAINY\") temperature = " + s.getTemp());
+        System.out.println("name of s = " + s.name() + ", ordinal = " + s.ordinal());
+    }
+}
+```
+
+**Output:**
+```
+SUMMER average temperature 45
+RAINY average temperature 28
+WINTER average temperature 18
+valueOf("RAINY") temperature = 28
+name of s = RAINY, ordinal = 1
+```
+
+**Conclusion:**
+
+`values()` walks the whole enum in declaration order.
+`valueOf()` turns a name string into the constant object.
+
+Source: *Dec2025-Jan2026, Q.9(c) - 6 marks*.
+
+---
 ## Q6. Demonstrates the usage of compareTo( ) and equals( ) method with enumeration constants.
 
 ### Definition
@@ -283,6 +530,53 @@ Write negative, zero and positive first, then the -2 line. 6 minutes for 7 marks
 
 ---
 
+### Program (programs/Q6/EnumCompareToEquals.java)
+
+```java
+enum Apple { A, B, C, D, E }
+enum Fruit { APPLE, MANGO }
+
+public class EnumCompareToEquals {
+    public static void main(String[] args) {
+        Apple a1 = Apple.B, a2 = Apple.D;
+
+        System.out.println("B.compareTo(D) = " + a1.compareTo(a2));
+        System.out.println("D.compareTo(B) = " + a2.compareTo(a1));
+        System.out.println("B.compareTo(B) = " + a1.compareTo(a1));
+
+        System.out.println("B.equals(B)     = " + a1.equals(Apple.B));
+        System.out.println("B.equals(D)     = " + a1.equals(a2));
+        System.out.println("B.equals(MANGO) = " + a1.equals(Fruit.MANGO));
+
+        int before = 0, after = 0;
+        for (Apple a : Apple.values()) {
+            if (a.compareTo(Apple.C) < 0) before++;
+            if (a.compareTo(Apple.C) > 0) after++;
+        }
+        System.out.println("constants before C = " + before + ", constants after C = " + after);
+    }
+}
+```
+
+**Output:**
+```
+B.compareTo(D) = -2
+D.compareTo(B) = 2
+B.compareTo(B) = 0
+B.equals(B)     = true
+B.equals(D)     = false
+B.equals(MANGO) = false
+constants before C = 2, constants after C = 2
+```
+
+**Conclusion:**
+
+`compareTo()` orders constants by their declaration position.
+`equals()` checks identity, so enums are safe to sort and search.
+
+Source: *Dec2025-Jan2026, Q.10(b) - 7 marks*.
+
+---
 ## Q7. Discuss values() and value Of() methods in Enumerations with suitable examples.
 
 ### Definition
@@ -323,6 +617,54 @@ Write the loop and the lookup, then one output line. 5 minutes for 6 marks.
 
 ---
 
+### Program (programs/Q7/EnumValuesDiscuss.java)
+
+```java
+enum Month { JAN, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC }
+
+public class EnumValuesDiscuss {
+    public static void main(String[] args) {
+        Month[] months = Month.values();
+        System.out.println("Number of months = " + months.length);
+
+        System.out.print("All constants    : ");
+        for (Month m : months) {
+            System.out.print(m + " ");
+        }
+        System.out.println();
+
+        Month m = Month.valueOf("AUG");
+        System.out.println("valueOf(\"AUG\") ordinal = " + m.ordinal());
+
+        switch (m) {
+            case DEC:
+            case JAN:
+            case FEB:
+                System.out.println("Season is winter");
+                break;
+            default:
+                System.out.println("Season is not winter");
+        }
+    }
+}
+```
+
+**Output:**
+```
+Number of months = 12
+All constants    : JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC 
+valueOf("AUG") ordinal = 7
+Season is not winter
+```
+
+**Conclusion:**
+
+`values()` shows the full constant list in declaration order.
+`valueOf()` turns a name string back into its constant, which menus need.
+
+Source: *ModelSet1, Q.9(c) - 6 marks*.
+
+---
 ## Q8. With Syntax, explain values () and value of( ) methods.
 
 ### Definition
@@ -363,6 +705,43 @@ Write both signatures with placeholders first, then the example. 4 minutes for 6
 
 ---
 
+### Program (programs/Q8/EnumSyntaxDemo.java)
+
+```java
+enum Direction { NORTH, EAST, SOUTH, WEST }
+
+public class EnumSyntaxDemo {
+    public static void main(String[] args) {
+        // general form: enum-type[] array = enum-type.values();
+        Direction[] dirs = Direction.values();
+        System.out.println("values() length = " + dirs.length);
+
+        // general form: enum-type constant = enum-type.valueOf("NAME");
+        Direction d = Direction.valueOf("SOUTH");
+        System.out.println("valueOf gives " + d + " at index " + d.ordinal());
+
+        System.out.println("First constant = " + dirs[0]);
+        System.out.println("Last constant  = " + dirs[dirs.length - 1]);
+    }
+}
+```
+
+**Output:**
+```
+values() length = 4
+valueOf gives SOUTH at index 2
+First constant = NORTH
+Last constant  = WEST
+```
+
+**Conclusion:**
+
+The syntax is short. `enum-type[] a = enum-type.values()` gives the whole list.
+`enum-type c = enum-type.valueOf("NAME")` gives one constant.
+
+Source: *BCS306A11, Q.10(a) - 6 marks*.
+
+---
 ## Q9. Summarize the type wrappers supported in Java.
 
 ### Definition
@@ -403,6 +782,56 @@ Write the eight names in a row first, then two methods. 5 minutes for 6 marks.
 
 ---
 
+### Program (programs/Q9/TypeWrappersSummary.java)
+
+```java
+public class TypeWrappersSummary {
+    public static void main(String[] args) {
+        Byte b = Byte.valueOf((byte) 12);
+        Short s = Short.valueOf((short) 32000);
+        Integer i = Integer.valueOf(2000000);
+        Long l = Long.valueOf(9000000000L);
+        Float f = Float.valueOf(3.25f);
+        Double d = Double.valueOf(99.99);
+        Character c = Character.valueOf('J');
+        Boolean bool = Boolean.valueOf(true);
+
+        System.out.println("Byte      : " + b);
+        System.out.println("Short     : " + s);
+        System.out.println("Integer   : " + i);
+        System.out.println("Long      : " + l);
+        System.out.println("Float     : " + f);
+        System.out.println("Double    : " + d);
+        System.out.println("Character : " + c);
+        System.out.println("Boolean   : " + bool);
+        System.out.println("int range : " + Integer.MIN_VALUE + " to " + Integer.MAX_VALUE);
+        System.out.println("char range: " + (int) Character.MIN_VALUE + " to " + (int) Character.MAX_VALUE);
+    }
+}
+```
+
+**Output:**
+```
+Byte      : 12
+Short     : 32000
+Integer   : 2000000
+Long      : 9000000000
+Float     : 3.25
+Double    : 99.99
+Character : J
+Boolean   : true
+int range : -2147483648 to 2147483647
+char range: 0 to 65535
+```
+
+**Conclusion:**
+
+Java has eight type wrappers, one for each simple type.
+Each one stores a value as an object and gives conversion methods.
+
+Source: *Dec2023-Jan2024, Q.10(a) - 6 marks*.
+
+---
 ## Q10. Explain the use of Type wrappers in Java with example.
 
 ### Definition
@@ -443,6 +872,51 @@ Write the generics reason first, then three helper methods. 5 minutes for 6 mark
 
 ---
 
+### Program (programs/Q10/TypeWrapperUseDemo.java)
+
+```java
+public class TypeWrapperUseDemo {
+    public static void main(String[] args) {
+        int n = Integer.parseInt("123");
+        double d = Double.parseDouble("4.75");
+
+        System.out.println("parseInt      : " + n);
+        System.out.println("parseDouble   : " + d);
+        System.out.println("10 in binary  : " + Integer.toBinaryString(10));
+        System.out.println("255 in hex    : " + Integer.toHexString(255));
+
+        Character c = Character.valueOf('a');
+        System.out.println("isDigit('7')  : " + Character.isDigit('7'));
+        System.out.println("isLetter('a') : " + Character.isLetter(c));
+        System.out.println("toUpperCase   : " + Character.toUpperCase(c));
+
+        System.out.println("parseBoolean  : " + Boolean.parseBoolean("true"));
+        System.out.println("Integer MAX   : " + Integer.MAX_VALUE);
+    }
+}
+```
+
+**Output:**
+```
+parseInt      : 123
+parseDouble   : 4.75
+10 in binary  : 1010
+255 in hex    : ff
+isDigit('7')  : true
+isLetter('a') : true
+toUpperCase   : A
+parseBoolean  : true
+Integer MAX   : 2147483647
+```
+
+**Conclusion:**
+
+Type wrappers turn simple values into objects.
+They also give ready made conversion and testing methods.
+
+Source: *JuneJuly2024, Q.9(c) - 6 marks*.
+
+---
 ## Q11. Explain about type wrappers and auto boxing.
 
 ### Definition
@@ -483,6 +957,45 @@ Write wrapper, boxing, unboxing in three lines, then the cache point. 8 minutes 
 
 ---
 
+### Program (programs/Q11/TypeWrappersAndAutobox.java)
+
+```java
+public class TypeWrappersAndAutobox {
+    public static void main(String[] args) {
+        // old style: boxing and unboxing done by hand
+        Integer manual = Integer.valueOf(100);
+        int x = manual.intValue();
+
+        // new style: Java does it automatically
+        Integer auto = 200;
+        int y = auto;
+
+        System.out.println("manually boxed value   : " + manual);
+        System.out.println("manually unboxed value : " + x);
+        System.out.println("auto boxed value       : " + auto);
+        System.out.println("auto unboxed value     : " + y);
+        System.out.println("used in expression     : " + (auto + 50));
+    }
+}
+```
+
+**Output:**
+```
+manually boxed value   : 100
+manually unboxed value : 100
+auto boxed value       : 200
+auto unboxed value     : 200
+used in expression     : 250
+```
+
+**Conclusion:**
+
+Type wrappers give a simple value an object form.
+Auto-boxing and auto-unboxing move values between the two forms.
+
+Source: *Dec2024-Jan2025, Q.10(b) - 10 marks*.
+
+---
 ## Q12. List and Discuss the Numeric type wrappers methods.
 
 ### Definition
@@ -523,6 +1036,59 @@ Write the six value methods in one line, then parse and limits. 5 minutes for 6 
 
 ---
 
+### Program (programs/Q12/NumericWrapperMethods.java)
+
+```java
+public class NumericWrapperMethods {
+    public static void main(String[] args) {
+        Integer iOb = Integer.valueOf(100);
+
+        System.out.println("intValue()    : " + iOb.intValue());
+        System.out.println("doubleValue() : " + iOb.doubleValue());
+        System.out.println("byteValue()   : " + iOb.byteValue());
+        System.out.println("toString()    : " + iOb.toString());
+        System.out.println("MAX_VALUE     : " + Integer.MAX_VALUE);
+        System.out.println("MIN_VALUE     : " + Integer.MIN_VALUE);
+        System.out.println("parseInt()    : " + Integer.parseInt("250"));
+        System.out.println("compare(10,20): " + Integer.compare(10, 20));
+        System.out.println("equals()      : " + Integer.valueOf(5).equals(Integer.valueOf(5)));
+
+        Double dOb = Double.valueOf(45.67);
+        System.out.println("doubleValue() : " + dOb.doubleValue());
+        System.out.println("intValue()    : " + dOb.intValue());
+
+        Long lOb = Long.valueOf(7000L);
+        System.out.println("longValue()   : " + lOb.longValue());
+        System.out.println("floatValue()  : " + lOb.floatValue());
+    }
+}
+```
+
+**Output:**
+```
+intValue()    : 100
+doubleValue() : 100.0
+byteValue()   : 100
+toString()    : 100
+MAX_VALUE     : 2147483647
+MIN_VALUE     : -2147483648
+parseInt()    : 250
+compare(10,20): -1
+equals()      : true
+doubleValue() : 45.67
+intValue()    : 45
+longValue()   : 7000
+floatValue()  : 7000.0
+```
+
+**Conclusion:**
+
+The numeric wrappers share the `xxxValue()` methods.
+They add parsing, formatting, comparison and limit constants of their own.
+
+Source: *BCS306A11, Q.10(b) - 6 marks*.
+
+---
 ## Q13. Develop a Java program for automatic conversion of wrapper class type into corresponding primitive type that demonstrates unboxing.
 
 ### Definition
@@ -563,6 +1129,53 @@ Write the definition, then the program with two output lines. 7 minutes for 8 ma
 
 ---
 
+### Program (programs/Q13/UnboxingDemo.java)
+
+```java
+public class UnboxingDemo {
+    public static void main(String[] args) {
+        Integer iOb = Integer.valueOf(500);
+        Double dOb = Double.valueOf(9.75);
+        Character cOb = Character.valueOf('K');
+        Boolean bOb = Boolean.valueOf(true);
+
+        int i = iOb;
+        double d = dOb;
+        char c = cOb;
+        boolean b = bOb;
+
+        System.out.println("Integer   " + iOb + " -> int     " + i);
+        System.out.println("Double    " + dOb + " -> double  " + d);
+        System.out.println("Character " + cOb + " -> char    " + c);
+        System.out.println("Boolean   " + bOb + " -> boolean " + b);
+
+        int old = iOb.intValue();
+        System.out.println("intValue() gives " + old);
+
+        int sum = iOb + 20;
+        System.out.println("after adding 20  " + sum);
+    }
+}
+```
+
+**Output:**
+```
+Integer   500 -> int     500
+Double    9.75 -> double  9.75
+Character K -> char    K
+Boolean   true -> boolean true
+intValue() gives 500
+after adding 20  520
+```
+
+**Conclusion:**
+
+Unboxing takes the simple value out of a wrapper.
+Since JDK 5 the compiler does it wherever a simple value is needed.
+
+Source: *Dec2023-Jan2024, Q.9(c) - 8 marks*.
+
+---
 ## Q14. Explain Autoboxing/Unboxing that occurs in expressions and operators.
 
 ### Definition
@@ -604,6 +1217,52 @@ Write the three steps (unbox, operate, box) first, then the example. 5 minutes f
 
 ---
 
+### Program (programs/Q14/AutoboxExpressions.java)
+
+```java
+public class AutoboxExpressions {
+    public static void main(String[] args) {
+        Integer iOb = 100;
+        System.out.println("start         : " + iOb);
+
+        ++iOb;
+        System.out.println("after ++iOb   : " + iOb);
+
+        Integer iOb2 = iOb + (iOb / 3);
+        System.out.println("iOb + iOb/3   : " + iOb2);
+
+        iOb *= 2;
+        System.out.println("after iOb *= 2: " + iOb);
+
+        int i = iOb + 5;
+        System.out.println("mixed with int: " + i);
+
+        if (iOb > 150) {
+            System.out.println("iOb is greater than 150");
+        }
+    }
+}
+```
+
+**Output:**
+```
+start         : 100
+after ++iOb   : 101
+iOb + iOb/3   : 134
+after iOb *= 2: 202
+mixed with int: 207
+iOb is greater than 150
+```
+
+**Conclusion:**
+
+In an expression Java unboxes the operands first.
+It runs the operator on plain values.
+Then it boxes the result if it goes into a wrapper.
+
+Source: *Dec2023-Jan2024, Q.10(b) - 6 marks*.
+
+---
 ## Q15. Explain the concept of autoboxing/unboxing in expressions and methods.
 
 ### Definition
@@ -644,6 +1303,50 @@ Write one method that takes a wrapper, one that returns it. 5 minutes for 6 mark
 
 ---
 
+### Program (programs/Q15/AutoboxExpressionsMethods.java)
+
+```java
+public class AutoboxExpressionsMethods {
+    static int square(Integer v) {
+        return v * v;
+    }
+
+    static Integer makeBox(int v) {
+        return v;
+    }
+
+    public static void main(String[] args) {
+        Integer iOb = 7;
+
+        System.out.println("square(7)   : " + square(iOb));
+        Integer boxed = makeBox(25);
+        System.out.println("makeBox(25) : " + boxed);
+
+        int plain = boxed + 5;
+        System.out.println("boxed + 5   : " + plain);
+
+        Double dOb = 2.5;
+        System.out.println("dOb * 4     : " + (dOb * 4));
+    }
+}
+```
+
+**Output:**
+```
+square(7)   : 49
+makeBox(25) : 25
+boxed + 5   : 30
+dOb * 4     : 10.0
+```
+
+**Conclusion:**
+
+Auto-boxing and auto-unboxing let simple values and wrappers mix freely.
+The compiler inserts every conversion for you.
+
+Source: *JuneJuly2024, Q.10(c) - 6 marks*.
+
+---
 ## Q16. What is Autoboxing? Write a Java Program that demonstrates autoboxing/unboxing occurs inside expressions.
 
 ### Definition
@@ -685,6 +1388,52 @@ Write the definition and the three step rule first. 8 minutes for 10 marks.
 
 ---
 
+### Program (programs/Q16/AutoboxInsideExpressions.java)
+
+```java
+public class AutoboxInsideExpressions {
+    public static void main(String[] args) {
+        Integer a = 10, b = 3;
+
+        Integer sum = a + b;
+        Integer diff = a - b;
+        Integer prod = a * b;
+
+        System.out.println("sum  = " + sum);
+        System.out.println("diff = " + diff);
+        System.out.println("prod = " + prod);
+
+        Boolean big = (a > b);
+        System.out.println("a > b is " + big);
+
+        Character ch = 'A';
+        char next = (char) (ch + 1);
+        System.out.println("ch = " + ch + ", next = " + next);
+
+        int total = sum + prod + diff;
+        System.out.println("total = " + total);
+    }
+}
+```
+
+**Output:**
+```
+sum  = 13
+diff = 7
+prod = 30
+a > b is true
+ch = A, next = B
+total = 50
+```
+
+**Conclusion:**
+
+Autoboxing is the automatic value to wrapper conversion.
+Inside an expression it lets wrappers join ordinary arithmetic.
+
+Source: *JuneJuly2025, Q.10(b) - 10 marks*.
+
+---
 ## Q17. Implement Java code to demonstrate auto-boxing and auto-unboxing of type wrappers.
 
 ### Definition
@@ -726,6 +1475,48 @@ Write the array loop first, because it shows both steps. 8 minutes for 10 marks.
 
 ---
 
+### Program (programs/Q17/AutoboxUnboxWrappers.java)
+
+```java
+public class AutoboxUnboxWrappers {
+    public static void main(String[] args) {
+        Integer[] nums = {10, 20, 30};
+        int total = 0;
+        for (Integer n : nums) {
+            total = total + n;
+        }
+        System.out.println("total = " + total);
+
+        Double price = 99.5;
+        double gst = price * 0.18;
+        Double bill = price + gst;
+        System.out.println("price = " + price);
+        System.out.println("gst   = " + gst);
+        System.out.println("bill  = " + bill);
+
+        Character grade = 'B';
+        System.out.println("grade is a letter : " + Character.isLetter(grade));
+    }
+}
+```
+
+**Output:**
+```
+total = 60
+price = 99.5
+gst   = 17.91
+bill  = 117.41
+grade is a letter : true
+```
+
+**Conclusion:**
+
+Auto-boxing and auto-unboxing work with every wrapper class.
+They also work wherever a simple value and an object type meet.
+
+Source: *JuneJuly2025-Makeup, Q.9(c) - 10 marks*.
+
+---
 ## Q18. Explain autoboxing / unboxing in expressions.
 
 ### Definition
@@ -767,6 +1558,53 @@ Write unbox, operate, box in one line, then the example. 5 minutes for 6 marks.
 
 ---
 
+### Program (programs/Q18/AutoboxExprOperators.java)
+
+```java
+public class AutoboxExprOperators {
+    public static void main(String[] args) {
+        Integer iOb = 10;
+
+        iOb++;
+        System.out.println("after iOb++  : " + iOb);
+
+        iOb += 5;
+        System.out.println("after iOb += 5: " + iOb);
+
+        Integer res = iOb * 2;
+        System.out.println("iOb * 2      : " + res);
+
+        boolean bigger = res > 25;
+        System.out.println("res > 25     : " + bigger);
+
+        Integer small = (res > 25) ? res : 0;
+        System.out.println("ternary      : " + small);
+
+        iOb--;
+        System.out.println("after iOb--  : " + iOb);
+    }
+}
+```
+
+**Output:**
+```
+after iOb++  : 11
+after iOb += 5: 16
+iOb * 2      : 32
+res > 25     : true
+ternary      : 32
+after iOb--  : 15
+```
+
+**Conclusion:**
+
+In an expression Java unboxes the wrapper operands first.
+It runs the operator on plain values.
+Then it boxes the result if it is stored in a wrapper.
+
+Source: *Dec2025-Jan2026, Q.10(c) - 6 marks*.
+
+---
 ## Q19. Explain auto-boxing/unboxing in expressions.
 
 ### Definition
@@ -808,6 +1646,47 @@ Write the mixed type line first, because it shows both steps. 5 minutes for 6 ma
 
 ---
 
+### Program (programs/Q19/AutoboxExpressionsDemo.java)
+
+```java
+public class AutoboxExpressionsDemo {
+    public static void main(String[] args) {
+        Integer iOb = 5;
+        Double dOb = 2.5;
+
+        double total = iOb + dOb;
+        System.out.println("iOb + dOb   : " + total);
+
+        Double boxed = iOb + dOb;
+        System.out.println("boxed result: " + boxed);
+
+        Integer half = iOb / 2;
+        System.out.println("iOb / 2     : " + half);
+
+        System.out.println("iOb * dOb   : " + (iOb * dOb));
+        System.out.println("dOb > iOb   : " + (dOb > iOb));
+    }
+}
+```
+
+**Output:**
+```
+iOb + dOb   : 7.5
+boxed result: 7.5
+iOb / 2     : 2
+iOb * dOb   : 12.5
+dOb > iOb   : false
+```
+
+**Conclusion:**
+
+In expressions the wrapper objects are unboxed first.
+The arithmetic follows the normal simple rules.
+The result is boxed only for a wrapper.
+
+Source: *ModelSet1, Q.10(c) - 6 marks*.
+
+---
 ## Q20. Write a program to demonstrate the following: (i) A type wrapper (ii) Autoboxing/Unboxing
 
 ### Definition
@@ -849,6 +1728,46 @@ Write the object proof line first, then the two auto lines. 7 minutes for 8 mark
 
 ---
 
+### Program (programs/Q20/TypeWrapperAndBoxing.java)
+
+```java
+public class TypeWrapperAndBoxing {
+    public static void main(String[] args) {
+        // (i) a type wrapper
+        Integer iOb = Integer.valueOf(75);
+        System.out.println("(i) wrapper object : " + iOb);
+        System.out.println("    class name     : " + iOb.getClass().getName());
+        System.out.println("    intValue()     : " + iOb.intValue());
+
+        // (ii) autoboxing and unboxing
+        Integer auto = 75;
+        int plain = auto;
+        System.out.println("(ii) autoboxed     : " + auto);
+        System.out.println("     auto-unboxed  : " + plain);
+        System.out.println("     auto + 25     : " + (auto + 25));
+    }
+}
+```
+
+**Output:**
+```
+(i) wrapper object : 75
+    class name     : java.lang.Integer
+    intValue()     : 75
+(ii) autoboxed     : 75
+     auto-unboxed  : 75
+     auto + 25     : 100
+```
+
+**Conclusion:**
+
+A type wrapper holds a simple value as an object.
+Autoboxing and unboxing move values between the two forms.
+No manual calls are needed.
+
+Source: *BCS306A11, Q.10(c) - 8 marks*.
+
+---
 ## Q21. Autoboxing and unboxing of Boolean and Character values
 
 ### Definition
@@ -890,6 +1809,53 @@ Write the two wrapper names and their value methods first. 4 minutes.
 
 ---
 
+### Program (programs/Q21/BooleanCharacterBoxing.java)
+
+```java
+public class BooleanCharacterBoxing {
+    public static void main(String[] args) {
+        Boolean flag = true;
+        Character ch = 'x';
+
+        boolean plainFlag = flag;
+        char plainCh = ch;
+
+        System.out.println("flag      : " + flag);
+        System.out.println("plainFlag : " + plainFlag);
+        System.out.println("ch        : " + ch);
+        System.out.println("plainCh   : " + plainCh);
+
+        Boolean fromText = Boolean.valueOf("false");
+        System.out.println("valueOf(\"false\") : " + fromText);
+
+        Character upper = Character.valueOf((char) (ch - 32));
+        System.out.println("uppercase : " + upper);
+        System.out.println("isLetter  : " + Character.isLetter(ch));
+        System.out.println("flag && !fromText : " + (flag && !fromText));
+    }
+}
+```
+
+**Output:**
+```
+flag      : true
+plainFlag : true
+ch        : x
+plainCh   : x
+valueOf("false") : false
+uppercase : X
+isLetter  : true
+flag && !fromText : true
+```
+
+**Conclusion:**
+
+`Boolean` and `Character` box like the numeric wrappers.
+They give `booleanValue()` and `charValue()` instead of the `Number` methods.
+
+Source: *Syllabus sub topic, not printed as a separate question in these eight papers*.
+
+---
 ## Q22. Explain a simple generics example (generic class with one type parameter)
 
 ### Definition
@@ -932,6 +1898,57 @@ Write the class with three T lines first, then one object. 8 minutes.
 
 ---
 
+### Program (programs/Q22/SimpleGenericsDemo.java)
+
+```java
+class Gen<T> {
+    T ob;
+
+    Gen(T o) {
+        ob = o;
+    }
+
+    T getOb() {
+        return ob;
+    }
+
+    void showType() {
+        System.out.println("Type of T is " + ob.getClass().getName());
+    }
+}
+
+public class SimpleGenericsDemo {
+    public static void main(String[] args) {
+        Gen<Integer> iOb = new Gen<>(88);
+        iOb.showType();
+        int v = iOb.getOb();
+        System.out.println("value : " + v);
+
+        Gen<String> strOb = new Gen<>("Generics Test");
+        strOb.showType();
+        String s = strOb.getOb();
+        System.out.println("value : " + s);
+    }
+}
+```
+
+**Output:**
+```
+Type of T is java.lang.Integer
+value : 88
+Type of T is java.lang.String
+value : Generics Test
+```
+
+**Conclusion:**
+
+A generic class takes a type parameter.
+The same class then works with any object type.
+The compiler checks every use.
+
+Source: *Syllabus topic, not printed in these eight papers*.
+
+---
 ## Q23. Explain a generic class with two type parameters
 
 ### Definition
@@ -973,6 +1990,67 @@ Write the class line with two parameters first, then the object. 8 minutes.
 
 ---
 
+### Program (programs/Q23/TwoTypeParams.java)
+
+```java
+class TwoGen<T, V> {
+    T ob1;
+    V ob2;
+
+    TwoGen(T o1, V o2) {
+        ob1 = o1;
+        ob2 = o2;
+    }
+
+    void showTypes() {
+        System.out.println("Type of T is " + ob1.getClass().getName());
+        System.out.println("Type of V is " + ob2.getClass().getName());
+    }
+
+    T getOb1() {
+        return ob1;
+    }
+
+    V getOb2() {
+        return ob2;
+    }
+}
+
+public class TwoTypeParams {
+    public static void main(String[] args) {
+        TwoGen<Integer, String> tg = new TwoGen<>(88, "Generics");
+        tg.showTypes();
+        System.out.println("value of T : " + tg.getOb1());
+        System.out.println("value of V : " + tg.getOb2());
+
+        TwoGen<String, Double> tg2 = new TwoGen<>("Price", 45.5);
+        tg2.showTypes();
+        System.out.println("value of T : " + tg2.getOb1());
+        System.out.println("value of V : " + tg2.getOb2());
+    }
+}
+```
+
+**Output:**
+```
+Type of T is java.lang.Integer
+Type of V is java.lang.String
+value of T : 88
+value of V : Generics
+Type of T is java.lang.String
+Type of V is java.lang.Double
+value of T : Price
+value of V : 45.5
+```
+
+**Conclusion:**
+
+A generic class can take two type parameters.
+Each object then supplies its own pair of type arguments in the same order.
+
+Source: *Syllabus topic, not printed in these eight papers*.
+
+---
 ## Q24. Explain the general form of a generic class
 
 ### Definition
@@ -1034,3 +2112,80 @@ Write the general form line first, then one bound. 8 minutes.
 
 Read the Remember letters first, then say the points.
 That order works in the exam hall.
+
+### Program (programs/Q24/GenericClassGeneralForm.java)
+
+```java
+class Stats<T extends Number> {
+    T[] nums;
+
+    Stats(T[] o) {
+        nums = o;
+    }
+
+    double average() {
+        double sum = 0.0;
+        for (T n : nums) {
+            sum += n.doubleValue();
+        }
+        return sum / nums.length;
+    }
+}
+
+public class GenericClassGeneralForm {
+    public static void main(String[] args) {
+        Integer[] ints = {1, 2, 3, 4, 5};
+        Stats<Integer> s1 = new Stats<>(ints);
+        System.out.println("Integer average = " + s1.average());
+
+        Double[] dbls = {1.5, 2.5, 3.5};
+        Stats<Double> s2 = new Stats<>(dbls);
+        System.out.println("Double average  = " + s2.average());
+    }
+}
+```
+
+**Output:**
+```
+Integer average = 3.0
+Double average  = 2.5
+```
+
+**Conclusion:**
+
+The general form is `class name<T1, T2>`.
+The bounds are optional and use `extends`.
+The type arguments at object creation decide the real types.
+
+Source: *Syllabus topic, not printed in these eight papers*.
+
+---
+
+## Last minute revision
+
+A quick list to recall the key terms.
+
+- An enumeration is a class with a fixed list of constants.
+- `values()` has the form `public static enum-type[] values()`.
+- `valueOf()` has the form `public static enum-type valueOf(String)`.
+- `ordinal()` gives the position of a constant, starting at 0.
+- `compareTo()` compares two constants by their ordinal.
+- `equals()` checks identity, and it acts like `==`.
+- A type wrapper is a class that holds one simple value.
+- Java has eight wrappers, and all of them live in `java.lang`.
+- `Number` is the parent of the six numeric wrappers.
+- Boxing turns a simple value into a wrapper object.
+- Unboxing turns a wrapper object back into a simple value.
+- Auto-boxing means the compiler does the boxing for you.
+- Auto-unboxing means the compiler does the unboxing for you.
+- A generic class is written as `class Gen<T> { }`.
+- Two type parameters are written as `class TwoGen<T, V> { }`.
+- Type erasure removes generic type information at compile time.
+
+Three short lines cover most of the module.
+An enum is a class with a fixed set of constant objects.
+It also gives two free methods, `values()` and `valueOf()`.
+A type wrapper is the object form of a simple value.
+Autoboxing and unboxing move values between the two forms.
+A generic class takes its type as a parameter.
+That gives compile time type safety and removes casts.

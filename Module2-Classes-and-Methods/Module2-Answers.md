@@ -151,7 +151,7 @@ Like five forms on one shop clipboard, all filled the same way.
 
 ### Points
 1. **Class** = plan with four fields (data items).
-2. **Fields** = name, designation, id and salary.
+2. **Fields** = name, designation, id and salary, read in that order.
 3. **Read** = one method takes input for one object.
 4. **Write** = one method prints one object row.
 5. **Array** = five slots, `new Employee[5]`.
@@ -847,7 +847,7 @@ Like two mirrors facing each other.
 7. **Chain** = `fact(5)` goes down to `fact(1)`, then 120 comes back.
 8. **Short** = the code stays close to the maths.
 9. **Cost** = every waiting call uses stack memory.
-10. **Overflow** = a missing base case throws `StackOverflowError`.
+10. **Overflow** = a missing base case throws `StackOverflowError`, so use `long`.
 
 ### Syntax
 ```java
@@ -1152,7 +1152,7 @@ Like a job advertisement that lists duties, not the person.
 7. **Static** = a nested interface is static by default.
 8. **Access** = it can be public, protected, private or default.
 9. **Many** = one class can implement several interfaces.
-10. **Inner** = an inner class needs `outer.new Inner()`.
+10. **Inner** = `outer.new Inner()` for inner, nothing for static.
 
 ### Syntax
 ```java

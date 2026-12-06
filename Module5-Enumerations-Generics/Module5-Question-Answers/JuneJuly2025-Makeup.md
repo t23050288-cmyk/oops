@@ -46,6 +46,49 @@ Write the array loop first, because it shows both steps. 8 minutes for 10 marks.
 
 ---
 
+### Program (programs/Q17/AutoboxUnboxWrappers.java)
+
+```java
+public class AutoboxUnboxWrappers {
+    public static void main(String[] args) {
+        Integer[] nums = {10, 20, 30};
+        int total = 0;
+        for (Integer n : nums) {
+            total = total + n;
+        }
+        System.out.println("total = " + total);
+
+        Double price = 99.5;
+        double gst = price * 0.18;
+        Double bill = price + gst;
+        System.out.println("price = " + price);
+        System.out.println("gst   = " + gst);
+        System.out.println("bill  = " + bill);
+
+        Character grade = 'B';
+        System.out.println("grade is a letter : " + Character.isLetter(grade));
+    }
+}
+```
+
+**Output:**
+```
+total = 60
+price = 99.5
+gst   = 17.91
+bill  = 117.41
+grade is a letter : true
+```
+
+**Conclusion:**
+
+Auto-boxing and auto-unboxing work with every wrapper class.
+They also work wherever a simple value and an object type meet.
+
+Source: *JuneJuly2025-Makeup, Q.9(c) - 10 marks*.
+
+---
+
 ---
 
 ## Q.10(a) Define inter-thread communication, enumeration, type wrappers, auto-boxing and auto-unboxing in Java.
@@ -89,6 +132,43 @@ Write five names with one line each, then the four line example. 6 minutes for 5
 
 ---
 
+### Program (programs/Q3/Module5TermsDemo.java)
+
+```java
+enum Color { RED, GREEN, BLUE }
+
+public class Module5TermsDemo {
+    public static void main(String[] args) {
+        Color c = Color.GREEN;
+        Integer iOb = Integer.valueOf(25);
+        Integer auto = 99;
+        int plain = auto;
+
+        System.out.println("enum constant      : " + c + " at position " + c.ordinal());
+        System.out.println("type wrapper       : " + iOb + " of class " + iOb.getClass().getSimpleName());
+        System.out.println("auto-boxed value   : " + auto);
+        System.out.println("auto-unboxed value : " + plain);
+    }
+}
+```
+
+**Output:**
+```
+enum constant      : GREEN at position 1
+type wrapper       : 25 of class Integer
+auto-boxed value   : 99
+auto-unboxed value : 99
+```
+
+**Conclusion:**
+
+An enum is a named constant object. A type wrapper is an object with a value inside.
+Auto-boxing and auto-unboxing move values between the two forms.
+
+Source: *JuneJuly2025-Makeup, Q.10(a) - 5 marks*.
+
+---
+
 ---
 
 ## Q.10(b) Explain with syntax values( ) and values of ( ) methods in Java.
@@ -128,6 +208,45 @@ System.out.println(all[0] + " " + ap);
 
 ### Exam tip
 Write the two signatures first, then the three line example. 5 minutes for 5 marks.
+
+---
+
+### Program (programs/Q4/ValuesValueOfDemo.java)
+
+```java
+enum Apple { A, B, C, D, E }
+
+public class ValuesValueOfDemo {
+    public static void main(String[] args) {
+        Apple[] all = Apple.values();
+        for (int i = 0; i < all.length; i++) {
+            System.out.println(i + " -> " + all[i]);
+        }
+
+        Apple ap = Apple.valueOf("D");
+        System.out.println("valueOf(\"D\") = " + ap);
+        System.out.println("same object as Apple.D ? " + (ap == Apple.D));
+    }
+}
+```
+
+**Output:**
+```
+0 -> A
+1 -> B
+2 -> C
+3 -> D
+4 -> E
+valueOf("D") = D
+same object as Apple.D ? true
+```
+
+**Conclusion:**
+
+`values()` gives the whole list in order.
+`valueOf()` turns a constant name back into the constant object.
+
+Source: *JuneJuly2025-Makeup, Q.10(b) - 5 marks*.
 
 ---
 
