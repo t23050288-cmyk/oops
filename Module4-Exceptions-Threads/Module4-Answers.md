@@ -298,7 +298,7 @@ Write the ten terms as a list with one line each. 6 minutes.
 
 ---
 
-## Q5. Define package, access protection, import packages, exception and exception types in Java.
+## Q5. Exception and exception types in Java (package and access protection part: see Module 3, Q23 and Q25)
 
 *June/July 2025 Makeup, Q.7(a), 5 marks.*
 
@@ -307,7 +307,7 @@ An exception is a sudden error while the program runs.
 Every exception type belongs to one of three baskets.
 Like three hospital wards: general, serious and emergency.
 
-Package and access protection belong to the packages set.
+Package and access protection are answered in Module 3 (Q23 and Q25).
 
 ### Remember
 **C-U-E** = Checked, Unchecked, Error.
@@ -1154,7 +1154,7 @@ NullPointerException means we used nothing as an object. ArithmeticException mea
 we divided a whole number by zero. Both are unchecked and easy to catch.
 
 ---
-## Q16. Explain the following terms with respect to packages (i) Built-in Exceptions (ii) Access protection for packages
+## Q16. Built-in exceptions (part i; access protection for packages, part ii: see Module 3, Q22)
 
 *June/July 2025, Q.8(b), 10 marks.*
 
@@ -1163,7 +1163,7 @@ Built in exceptions sit in packages (folders that group classes).
 Most of them live in `java.lang`.
 Like books already on the library shelf, sorted by subject.
 
-Part (i) is answered here, part (ii) belongs to the packages set.
+Part (i) is answered here. Part (ii), access protection, is answered in Module 3 (Q22).
 
 ### Remember
 **L-T-R-C-O** = lang, Throwable, RuntimeException, Checked, Other packages.
